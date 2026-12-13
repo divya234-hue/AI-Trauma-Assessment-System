@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from ai_engine.nlp.indicator_detection import detect_indicators
+from ai_engine.nlp.emotion_analysis import analyze_emotion_cues
 from ai_engine.nlp.text_preprocessing import normalize_text, tokenize_text
 
 
@@ -64,6 +65,34 @@ class IndicatorDetectionTests(unittest.TestCase):
                     msg=f"Expected illustrative indicators were not detected for "
                     f"{case['case_id']}",
                 )
+
+
+class EmotionAnalysisTests(unittest.TestCase):
+    def test_finds_english_distress_and_supportive_cues(self) -> None:
+        result = analyze_emotion_cues("I feel worried, but hopeful.")
+
+        self.assertEqual(result["method"], "bilingual_keyword_heuristic")
+        self.assertEqual(
+            result["cues"],
+            [
+                {"category": "distress_related", "evidence": ["worried"]},
+                {"category": "supportive", "evidence": ["hopeful"]},
+            ],
+        )
+
+    def test_finds_hindi_cues_and_ignores_simple_negation(self) -> None:
+        result = analyze_emotion_cues("मुझे डर नहीं लग रहा, पर मैं उदास हूँ।")
+
+        self.assertEqual(
+            result["cues"],
+            [{"category": "distress_related", "evidence": ["उदास"]}],
+        )
+
+    def test_no_cues_does_not_claim_wellbeing(self) -> None:
+        result = analyze_emotion_cues("The weather is clear.")
+
+        self.assertEqual(result["cues"], [])
+        self.assertIn("absence of a cue does not indicate wellbeing", result["limitations"])
 
 
 if __name__ == "__main__":

@@ -46,17 +46,22 @@ All processing is intended to remain on the local machine. The diagram does not 
 
 ### Text assessment
 
-1. An operator enters fictional or synthetic text in the React interface.
-2. The FastAPI route validates the request and passes it to a backend service.
-3. The service calls the AI engine's text preprocessing and explainable indicator detection modules.
-4. The assessment modules produce an experimental SVI, review-priority category, evidence, uncertainty, and possible support options.
-5. The backend stores the synthetic case and assessment in local SQLite and returns the result to the interface.
-6. The interface displays the result as uncertain and awaiting human review. A trained professional can review, correct, or reject it.
+1. The current backend exposes fixed fictional text examples through the synthetic-case routes; it does not accept arbitrary case text.
+2. The FastAPI route calls the backend service and transparent indicator detector.
+3. The existing experimental indicator count is returned with matched evidence and limitations. It assigns no risk category.
+
+### Questionnaire
+
+1. The API returns optional English or Hindi present-focused questions.
+2. The caller must submit explicit processing consent and only synthetic demonstration answers.
+3. Optional follow-up questions are selected from the person's numerical answers. The questionnaire does not ask for event details.
+4. The API reports only specific self-reported observations, optional bilingual keyword cues, and the percentage of questions answered.
+5. Questionnaire answers and reflection text are processed for the request only; they are not saved to SQLite. Response completeness is not model confidence.
 
 ### Audio assessment
 
-1. An operator submits a fictional or synthetic recording.
-2. The backend validates the request and passes the audio to local speech processing.
+1. The API accepts only the two bundled synthetic English/Hindi sample recordings; it does not accept arbitrary uploads.
+2. The backend validates the selected sample and passes it to local speech processing.
 3. Local speech-to-text produces a transcription for operator review and correction. Processing failures must be shown clearly.
 4. Local audio-feature extraction may report duration, pauses, speech rate, and pitch as uncertain observations only.
 5. The corrected text may proceed through the text-assessment flow. Assessment output still requires human review.
@@ -93,6 +98,21 @@ Fictional/synthetic text or audio
 ```
 
 The AI does not diagnose, determine safety, make legal or medical decisions, contact police, or initiate a support pathway.
+
+## Phase 1 API routes
+
+All routes are under `/api/v1/assessments`:
+
+| Method and path | Behavior |
+|---|---|
+| `GET /questionnaire?language=en` | Return localized core questions (`en` or `hi`). |
+| `POST /questionnaire/follow-ups` | Return conditional, optional follow-up prompts. |
+| `POST /questionnaire/assess` | Return self-reported observations, heuristic language cues, completeness, and limitations; requires explicit consent. |
+| `POST /transcriptions/synthetic` | Transcribe one of the bundled synthetic audio samples locally. |
+| `GET /synthetic-cases` and `GET /{case_id}` | Preserve the original fixed synthetic-case API. |
+
+The frontend source directory is currently empty. These routes therefore
+provide backend functionality but are not yet connected to a React UI.
 
 ## 5. Component and folder responsibilities
 
