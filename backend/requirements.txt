@@ -1,2 +1,7 @@
-# No third-party packages are needed for the current setup step.
-# Add each dependency when its implementation step requires it.
+faster-whisper==1.2.1
+av==15.1.0
+librosa==1.0.1
+fastapi==0.168.0
+pydantic==2.14.4
+uvicorn==0.56.0
+httpx==0.29.0

@@ -16,6 +16,28 @@ __pycache__/
 data/processed/*
 !data/processed/.gitkeep
 
+# Audio recordings (only explicitly synthetic examples may be tracked)
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.aac
+*.wma
+*.aiff
+*.aif
+!data/synthetic/**/*.wav
+!data/synthetic/**/*.mp3
+!data/synthetic/**/*.m4a
+!data/synthetic/**/*.flac
+!data/synthetic/**/*.ogg
+!data/synthetic/**/*.opus
+!data/synthetic/**/*.aac
+!data/synthetic/**/*.wma
+!data/synthetic/**/*.aiff
+!data/synthetic/**/*.aif
+
 # Model weights and downloaded artifacts
 ai_engine/models/*
 !ai_engine/models/.gitkeep
