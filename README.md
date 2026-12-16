@@ -2,10 +2,6 @@
 
 An academic, local-first AI-assisted support prototype for exploring wellbeing responses, potential distress indicators, and human-reviewed support pathways.
 
-> **Important:** This is an academic prototype, not a clinical diagnostic system. It does not determine anyone's safety, diagnose PTSD or any other condition, or make decisions about real people. Use synthetic examples only.
-
----
-
 ## Project Overview
 
 The AI Trauma Assessment System explores how Artificial Intelligence, Natural Language Processing, and speech processing can assist in organizing wellbeing-related information for human review.
@@ -460,9 +456,8 @@ GitHub: [divya234-hue](https://github.com/divya234-hue)
 ---
 
 **Project Type:** Academic AI/ML Prototype
+This project is developed for academic and research purposes.
 
-<<<<<<< HEAD
-**Development Status:** In Progress
-=======
-**Development Status:** In Progress
->>>>>>> 387063f5f3205dfc0f736779a2ae7264e13a6b10
+It is an experimental AI-assisted support and triage prototype. Its outputs are not medical diagnoses, clinical assessments, or verified risk predictions.
+
+Any real-world use would require appropriate professional oversight, validation, privacy safeguards, and institutional approval.
