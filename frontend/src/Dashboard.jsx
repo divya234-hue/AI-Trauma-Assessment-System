@@ -1,4 +1,3 @@
-```jsx
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import "./Dashboard.css";
@@ -35,10 +34,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
   const [selectedCase, setSelectedCase] = useState(null);
   const [reviewNote, setReviewNote] = useState("");
 
-  // -------------------------
   // LOAD DASHBOARD DATA
-  // -------------------------
-
   const loadDashboard = async () => {
     setLoading(true);
 
@@ -84,10 +80,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     loadDashboard();
   }, []);
 
-  // -------------------------
   // NAVIGATION
-  // -------------------------
-
   const navigation = [
     { name: "Overview", icon: "▦" },
     { name: "Case Explorer", icon: "▤" },
@@ -97,12 +90,9 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     { name: "Settings", icon: "⚙" },
   ];
 
-  // -------------------------
   // CASE HELPERS
-  // -------------------------
-
   const getCaseId = (item, index) =>
-    String(item.case_id || item.id || `synthetic-${index}`);
+    String(item.case_id || item.id || `synthetic-${index + 1}`);
 
   const getCaseTitle = (item, index) =>
     item.title ||
@@ -143,10 +133,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     return "Unknown";
   };
 
-  // -------------------------
   // REVIEW MANAGEMENT
-  // -------------------------
-
   const saveReview = (id, updatedData, action) => {
     setReviewData((current) => {
       const previous = {
@@ -162,7 +149,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
             action,
             timestamp: new Date().toLocaleString(),
           },
-          ...previous.history,
+          ...(previous.history || []),
         ],
       };
 
@@ -225,7 +212,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
   };
 
   const openReviewCase = (item, index) => {
-    const id = getCaseId(item, index);
+    const id = item.reviewId || getCaseId(item, index);
 
     setSelectedCase({
       ...item,
@@ -235,10 +222,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     setReviewNote("");
   };
 
-  // -------------------------
   // REVIEW STATISTICS
-  // -------------------------
-
   const reviewCases = useMemo(
     () =>
       cases.map((item, index) => {
@@ -271,10 +255,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
       ? Math.round((reviewedCount / cases.length) * 100)
       : 0;
 
-  // -------------------------
-  // ADVANCED FILTERS
-  // -------------------------
-
+  // FILTERS
   const filteredCases = reviewCases.filter((item) => {
     const searchableText = JSON.stringify(item).toLowerCase();
 
@@ -303,10 +284,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     setLanguageFilter("All");
   };
 
-  // -------------------------
   // CSV EXPORT
-  // -------------------------
-
   const exportCSV = () => {
     const headers = [
       "Case ID",
@@ -335,10 +313,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
         .join(" | "),
     ]);
 
-    const csvContent = [
-      headers,
-      ...rows,
-    ]
+    const csvContent = [headers, ...rows]
       .map((row) => row.map(escapeCSV).join(","))
       .join("\n");
 
@@ -360,18 +335,13 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     URL.revokeObjectURL(url);
   };
 
-  // -------------------------
   // OVERVIEW
-  // -------------------------
-
   const renderOverview = () => (
     <>
       <div className="dashboard-heading">
         <div>
           <h1>Dashboard Overview</h1>
-          <p>
-            Monitor your synthetic assessment environment.
-          </p>
+          <p>Monitor your synthetic assessment environment.</p>
         </div>
 
         <button
@@ -541,18 +511,13 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     </>
   );
 
-  // -------------------------
   // CASE EXPLORER
-  // -------------------------
-
   const renderCaseExplorer = () => (
     <>
       <div className="dashboard-heading">
         <div>
           <h1>Case Explorer</h1>
-          <p>
-            Search and filter fictional demonstration cases.
-          </p>
+          <p>Search and filter fictional demonstration cases.</p>
         </div>
 
         <button
@@ -576,9 +541,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
           <select
             className="search-input"
             value={statusFilter}
-            onChange={(event) =>
-              setStatusFilter(event.target.value)
-            }
+            onChange={(event) => setStatusFilter(event.target.value)}
           >
             <option value="All">All statuses</option>
             <option value="Pending">Pending</option>
@@ -589,9 +552,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
           <select
             className="search-input"
             value={languageFilter}
-            onChange={(event) =>
-              setLanguageFilter(event.target.value)
-            }
+            onChange={(event) => setLanguageFilter(event.target.value)}
           >
             <option value="All">All languages</option>
             <option value="English">English</option>
@@ -655,10 +616,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     </>
   );
 
-  // -------------------------
   // CASE DETAILS
-  // -------------------------
-
   const renderCaseDetails = () => {
     const review = getReview(selectedCase.reviewId);
 
@@ -713,10 +671,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     );
   };
 
-  // -------------------------
   // HUMAN REVIEW
-  // -------------------------
-
   const renderHumanReview = () => {
     const selectedReview = selectedCase
       ? getReview(selectedCase.reviewId)
@@ -727,9 +682,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
         <div className="dashboard-heading">
           <div>
             <h1>Human Review & Case Management</h1>
-            <p>
-              Organize synthetic cases for human review.
-            </p>
+            <p>Organize synthetic cases for human review.</p>
           </div>
 
           <button
@@ -892,9 +845,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
               placeholder="Enter synthetic demonstration review notes..."
               value={reviewNote}
               maxLength={500}
-              onChange={(event) =>
-                setReviewNote(event.target.value)
-              }
+              onChange={(event) => setReviewNote(event.target.value)}
             />
 
             <small>{reviewNote.length}/500 characters</small>
@@ -902,9 +853,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
             <button
               className="primary-button"
               disabled={!reviewNote.trim()}
-              onClick={() =>
-                addReviewerNote(selectedCase.reviewId)
-              }
+              onClick={() => addReviewerNote(selectedCase.reviewId)}
             >
               Save Reviewer Note
             </button>
@@ -916,10 +865,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
                 <p>No reviewer notes added yet.</p>
               ) : (
                 selectedReview.notes.map((note, index) => (
-                  <div
-                    className="review-history-item"
-                    key={index}
-                  >
+                  <div className="review-history-item" key={index}>
                     <p>{note.text}</p>
                     <small>{note.timestamp}</small>
                   </div>
@@ -934,10 +880,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
                 <p>No review activity yet.</p>
               ) : (
                 selectedReview.history.map((event, index) => (
-                  <div
-                    className="review-history-item"
-                    key={index}
-                  >
+                  <div className="review-history-item" key={index}>
                     <p>{event.action}</p>
                     <small>{event.timestamp}</small>
                   </div>
@@ -956,10 +899,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     );
   };
 
-  // -------------------------
   // ANALYTICS
-  // -------------------------
-
   const renderAnalytics = () => {
     const getPercentage = (count) =>
       cases.length
@@ -989,9 +929,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
         <div className="dashboard-heading">
           <div>
             <h1>Dashboard Analytics</h1>
-            <p>
-              Overview of synthetic case review activity.
-            </p>
+            <p>Overview of synthetic case review activity.</p>
           </div>
 
           <button
@@ -1055,8 +993,8 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
             <strong>{completionPercentage}%</strong>
 
             <p>
-              {reviewedCount} of {cases.length} synthetic
-              cases marked as reviewed.
+              {reviewedCount} of {cases.length} synthetic cases
+              marked as reviewed.
             </p>
           </div>
         </div>
@@ -1100,33 +1038,135 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     );
   };
 
-  // -------------------------
-  // PLACEHOLDER
-  // -------------------------
+  // AI ANALYSIS - transparent project information
+  const renderAIAnalysis = () => (
+    <>
+      <div className="dashboard-heading">
+        <div>
+          <h1>AI Analysis</h1>
+          <p>
+            Understand the project's explainable NLP and speech-analysis
+            components.
+          </p>
+        </div>
+      </div>
 
-  const renderPlaceholder = () => (
-    <div className="dashboard-panel placeholder-panel">
-      <div className="placeholder-icon">⚙</div>
+      <div className="dashboard-panel">
+        <h3>Text Indicator Analysis</h3>
+        <p>
+          The NLP component identifies predefined language indicators
+          in synthetic text examples and provides matched evidence.
+        </p>
 
-      <h2>{activePage}</h2>
+        <div className="system-row">
+          <span>Supported languages</span>
+          <strong>English, Hindi and Roman Hindi</strong>
+        </div>
 
-      <p>
-        This module is planned but is not active yet.
-      </p>
+        <div className="system-row">
+          <span>Analysis approach</span>
+          <strong>Rule-based language indicators</strong>
+        </div>
 
-      <button
-        className="primary-button"
-        onClick={() => setActivePage("Overview")}
-      >
-        Back to Overview
-      </button>
-    </div>
+        <div className="system-row">
+          <span>Explainability</span>
+          <strong>Matched text evidence</strong>
+        </div>
+      </div>
+
+      <div className="dashboard-panel">
+        <h3>Speech Feature Analysis</h3>
+        <p>
+          The speech component can extract acoustic measurements
+          from supported synthetic audio examples.
+        </p>
+
+        <div className="system-row">
+          <span>Pause measurements</span>
+          <strong>Experimental</strong>
+        </div>
+
+        <div className="system-row">
+          <span>Speech rate</span>
+          <strong>Experimental</strong>
+        </div>
+
+        <div className="system-row">
+          <span>Pitch measurements</span>
+          <strong>Experimental</strong>
+        </div>
+      </div>
+
+      <div className="notice-card">
+        <div>
+          <h3>Important limitations</h3>
+          <p>
+            These indicators are not a diagnosis of trauma, stress,
+            emotional state, truthfulness or personal safety.
+            They can be inaccurate and require human interpretation.
+            No automated emergency or clinical decisions are made.
+          </p>
+        </div>
+      </div>
+    </>
   );
 
-  // -------------------------
-  // MAIN DASHBOARD
-  // -------------------------
+  // SETTINGS
+  const renderSettings = () => (
+    <>
+      <div className="dashboard-heading">
+        <div>
+          <h1>Settings</h1>
+          <p>Application environment information.</p>
+        </div>
+      </div>
 
+      <div className="dashboard-panel">
+        <h3>System Configuration</h3>
+
+        <div className="system-row">
+          <span>Backend API</span>
+          <strong>{apiStatus}</strong>
+        </div>
+
+        <div className="system-row">
+          <span>Data Environment</span>
+          <strong>Synthetic Only</strong>
+        </div>
+
+        <div className="system-row">
+          <span>Review Storage</span>
+          <strong>Browser localStorage</strong>
+        </div>
+
+        <div className="system-row">
+          <span>Clinical Validation</span>
+          <strong>Not Validated</strong>
+        </div>
+
+        <button
+          className="secondary-button"
+          onClick={loadDashboard}
+          disabled={loading}
+        >
+          Refresh Connection
+        </button>
+      </div>
+
+      <div className="notice-card">
+        <div>
+          <h3>Privacy notice</h3>
+          <p>
+            This academic prototype is intended for fictional
+            demonstration data. Do not enter real personal or
+            trauma-related information.
+          </p>
+        </div>
+      </div>
+    </>
+  );
+
+  // MAIN DASHBOARD
   return (
     <div className="dashboard-layout">
       <aside className="dashboard-sidebar">
@@ -1134,7 +1174,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
           <div className="brand-logo">✧</div>
 
           <div>
-            <h2>TraumaCare AI</h2>
+            <h2>Sahaara</h2>
             <small>Support & Assessment</small>
           </div>
         </div>
@@ -1200,16 +1240,13 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 
           {activePage === "Case Explorer" && renderCaseExplorer()}
 
+          {activePage === "AI Analysis" && renderAIAnalysis()}
+
           {activePage === "Human Review" && renderHumanReview()}
 
           {activePage === "Analytics" && renderAnalytics()}
 
-          {![
-            "Overview",
-            "Case Explorer",
-            "Human Review",
-            "Analytics",
-          ].includes(activePage) && renderPlaceholder()}
+          {activePage === "Settings" && renderSettings()}
         </div>
 
         <footer className="dashboard-footer">
@@ -1227,4 +1264,3 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 }
 
 export default Dashboard;
-```
