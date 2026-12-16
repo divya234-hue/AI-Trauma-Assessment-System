@@ -461,4 +461,8 @@ GitHub: [divya234-hue](https://github.com/divya234-hue)
 
 **Project Type:** Academic AI/ML Prototype
 
+<<<<<<< HEAD
 **Development Status:** In Progress
+=======
+**Development Status:** In Progress
+>>>>>>> 387063f5f3205dfc0f736779a2ae7264e13a6b10
