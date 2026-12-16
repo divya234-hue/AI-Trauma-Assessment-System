@@ -2,8 +2,8 @@
 
 from fastapi import FastAPI
 
-from backend.app.api.routes.assessment import router as assessment_router
-from backend.app.schemas.assessment import HealthResponse
+from app.api.routes.assessment import router as assessment_router
+from app.schemas.assessment import HealthResponse
 
 
 app = FastAPI(
@@ -15,9 +15,12 @@ app = FastAPI(
     version="0.1.0",
 )
 
+
+# Register assessment routes
 app.include_router(assessment_router, prefix="/api/v1")
 
 
+# Health check endpoint
 @app.get("/health", response_model=HealthResponse, tags=["health"])
 def health_check() -> HealthResponse:
     return HealthResponse(
