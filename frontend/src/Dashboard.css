@@ -1,27 +1,27 @@
-/* =====================================
-   DASHBOARD MAIN LAYOUT
-===================================== */
+/* =========================================
+   AI TRAUMA ASSESSMENT - DASHBOARD
+   Responsive UI
+========================================= */
 
 .dashboard-layout {
   --primary: #326b53;
   --primary-dark: #244e3c;
   --sidebar: #173d32;
-  --bg: #f5f7f6;
+  --background: #f5f7f6;
   --surface: #ffffff;
-  --border: #e6ece8;
-  --text: #24372f;
+  --border: #e5ece7;
+  --text: #263a30;
   --heading: #294638;
-  --muted: #66756c;
-  --accent: #4f8261;
-  --accent-soft: #eaf3ec;
-  --radius: 12px;
-  --shadow: 0 3px 12px rgba(30, 60, 40, 0.04);
+  --muted: #718077;
+  --soft-green: #eaf3ec;
+  --radius: 13px;
+  --shadow: 0 4px 15px rgba(30, 60, 40, 0.05);
 
   min-height: 100vh;
   display: flex;
-  background: var(--bg);
+  background: var(--background);
   color: var(--text);
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .dashboard-layout * {
@@ -39,19 +39,19 @@
   cursor: pointer;
 }
 
-/* =====================================
+/* =========================================
    SIDEBAR
-===================================== */
+========================================= */
 
 .dashboard-sidebar {
   width: 255px;
   min-width: 255px;
   min-height: 100vh;
+  padding: 25px 16px;
   background: var(--sidebar);
-  color: #ffffff;
+  color: white;
   display: flex;
   flex-direction: column;
-  padding: 25px 16px;
 }
 
 .sidebar-brand {
@@ -65,7 +65,7 @@
   width: 43px;
   height: 43px;
   border-radius: 12px;
-  background: #ffffff;
+  background: white;
   color: var(--primary);
   display: flex;
   align-items: center;
@@ -77,15 +77,14 @@
 .sidebar-brand h2 {
   font-size: 17px;
   margin: 0;
-  color: #ffffff;
-  font-weight: 700;
+  color: white;
 }
 
 .sidebar-brand small {
   display: block;
+  margin-top: 4px;
   font-size: 11px;
   color: #b6c9bd;
-  margin-top: 4px;
 }
 
 .sidebar-section {
@@ -93,12 +92,12 @@
 }
 
 .sidebar-label {
-  color: #9eb7a7;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  font-weight: 700;
   padding: 0 12px;
   margin-bottom: 15px;
+  color: #9eb7a7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
 .sidebar-link {
@@ -118,55 +117,58 @@
 }
 
 .sidebar-link span {
-  font-size: 18px;
   width: 22px;
   text-align: center;
+  font-size: 18px;
 }
 
 .sidebar-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
 }
 
 .sidebar-link.active {
-  background: #ffffff;
+  background: white;
   color: var(--primary-dark);
   font-weight: 700;
 }
 
 .sidebar-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 20px;
   margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .sidebar-status {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 10px;
+  padding: 12px;
   background: rgba(255, 255, 255, 0.07);
   border-radius: 9px;
 }
 
-.sidebar-status strong {
+.sidebar-status strong,
+.sidebar-status small {
   display: block;
+}
+
+.sidebar-status strong {
   font-size: 12px;
 }
 
 .sidebar-status small {
-  display: block;
+  margin-top: 3px;
   color: #b6c9bd;
   font-size: 11px;
-  margin-top: 3px;
 }
 
 .status-dot {
   width: 9px;
   height: 9px;
-  background: #56d58a;
-  border-radius: 50%;
   flex-shrink: 0;
+  border-radius: 50%;
+  background: #56d58a;
 }
 
 .status-dot.offline {
@@ -174,15 +176,15 @@
 }
 
 .sidebar-bottom > p {
+  margin-top: 18px;
   color: #9eb7a7;
   font-size: 10px;
   text-align: center;
-  margin-top: 18px;
 }
 
-/* =====================================
+/* =========================================
    MAIN CONTENT
-===================================== */
+========================================= */
 
 .dashboard-main {
   flex: 1;
@@ -194,7 +196,7 @@
 .dashboard-topbar {
   height: 75px;
   padding: 0 35px;
-  background: var(--surface);
+  background: white;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -202,8 +204,8 @@
 }
 
 .dashboard-topbar > div:first-child {
-  font-size: 13px;
   color: var(--muted);
+  font-size: 13px;
 }
 
 .dashboard-topbar strong {
@@ -217,10 +219,10 @@
 }
 
 .environment-badge {
-  background: var(--accent-soft);
-  color: var(--primary);
   padding: 8px 12px;
   border-radius: 20px;
+  background: var(--soft-green);
+  color: var(--primary);
   font-size: 11px;
   font-weight: 600;
 }
@@ -228,9 +230,9 @@
 .profile-avatar {
   width: 36px;
   height: 36px;
+  border-radius: 50%;
   background: var(--primary);
   color: white;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -245,9 +247,9 @@
   flex: 1;
 }
 
-/* =====================================
+/* =========================================
    PAGE HEADING
-===================================== */
+========================================= */
 
 .dashboard-heading {
   display: flex;
@@ -258,38 +260,38 @@
 }
 
 .dashboard-heading h1 {
-  font-size: 25px;
-  color: var(--heading);
   margin: 0 0 8px;
+  color: var(--heading);
+  font-size: 25px;
   font-weight: 750;
 }
 
 .dashboard-heading p {
+  margin: 0;
   color: var(--muted);
   font-size: 13px;
-  margin: 0;
   line-height: 1.6;
 }
 
-/* =====================================
+/* =========================================
    BUTTONS
-===================================== */
+========================================= */
 
 .primary-button {
+  padding: 12px 19px;
   border: none;
+  border-radius: 8px;
   background: var(--primary);
   color: white;
-  padding: 12px 19px;
-  border-radius: 8px;
   font-size: 12px;
   font-weight: 650;
-  transition: 0.2s ease;
   white-space: nowrap;
+  transition: 0.2s ease;
 }
 
 .primary-button:hover {
   background: var(--primary-dark);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .primary-button:disabled {
@@ -299,8 +301,8 @@
 }
 
 .text-button {
-  background: transparent;
   border: none;
+  background: transparent;
   color: var(--primary);
   font-size: 12px;
   font-weight: 700;
@@ -310,9 +312,9 @@
   text-decoration: underline;
 }
 
-/* =====================================
-   STATISTICS CARDS
-===================================== */
+/* =========================================
+   STATISTICS
+========================================= */
 
 .stats-grid {
   display: grid;
@@ -322,43 +324,43 @@
 }
 
 .stat-card {
-  background: var(--surface);
+  min-width: 0;
+  padding: 21px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 21px;
+  background: white;
   box-shadow: var(--shadow);
-  min-width: 0;
   transition: 0.2s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 7px 20px rgba(30, 60, 40, 0.07);
+  box-shadow: 0 8px 22px rgba(30, 60, 40, 0.08);
 }
 
 .stat-icon {
   width: 40px;
   height: 40px;
+  margin-bottom: 17px;
   border-radius: 10px;
-  background: var(--accent-soft);
+  background: var(--soft-green);
   color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  margin-bottom: 17px;
 }
 
 .stat-card p {
+  margin: 0 0 8px;
   color: var(--muted);
   font-size: 12px;
-  margin: 0 0 8px;
 }
 
 .stat-card h2 {
+  margin: 0 0 7px;
   color: var(--heading);
   font-size: 23px;
-  margin: 0 0 7px;
   font-weight: 750;
   overflow-wrap: anywhere;
 }
@@ -376,9 +378,9 @@
   color: #c45b51 !important;
 }
 
-/* =====================================
+/* =========================================
    DASHBOARD PANELS
-===================================== */
+========================================= */
 
 .dashboard-panels {
   display: grid;
@@ -388,13 +390,13 @@
 }
 
 .dashboard-panel {
-  background: var(--surface);
+  min-width: 0;
+  margin-bottom: 22px;
+  padding: 23px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 23px;
+  background: white;
   box-shadow: var(--shadow);
-  margin-bottom: 22px;
-  min-width: 0;
 }
 
 .dashboard-panels .dashboard-panel {
@@ -410,20 +412,20 @@
 }
 
 .panel-header h3 {
+  margin: 0 0 6px;
   color: var(--heading);
   font-size: 15px;
-  margin: 0 0 6px;
 }
 
 .panel-header p {
+  margin: 0;
   color: var(--muted);
   font-size: 11px;
-  margin: 0;
 }
 
-/* =====================================
+/* =========================================
    SYSTEM INFORMATION
-===================================== */
+========================================= */
 
 .system-row {
   display: flex;
@@ -449,9 +451,9 @@
   text-align: right;
 }
 
-/* =====================================
+/* =========================================
    QUICK ACTIONS
-===================================== */
+========================================= */
 
 .quick-action {
   width: 100%;
@@ -471,21 +473,21 @@
 }
 
 .quick-action:hover {
-  background: #f5f9f6;
   border-radius: 8px;
+  background: #f5f9f6;
 }
 
 .quick-action > span:first-child {
   width: 37px;
   height: 37px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--soft-green);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent-soft);
-  color: var(--primary);
-  border-radius: 9px;
   font-size: 17px;
-  flex-shrink: 0;
 }
 
 .quick-action > div {
@@ -493,15 +495,18 @@
   min-width: 0;
 }
 
-.quick-action strong {
+.quick-action strong,
+.quick-action small {
   display: block;
+}
+
+.quick-action strong {
+  margin-bottom: 5px;
   color: var(--heading);
   font-size: 11px;
-  margin-bottom: 5px;
 }
 
 .quick-action small {
-  display: block;
   color: var(--muted);
   font-size: 10px;
 }
@@ -511,9 +516,9 @@
   font-size: 18px;
 }
 
-/* =====================================
+/* =========================================
    CASE LIST
-===================================== */
+========================================= */
 
 .case-list {
   display: flex;
@@ -537,46 +542,49 @@
   min-width: 0;
 }
 
-.case-row strong {
+.case-row strong,
+.case-row small {
   display: block;
+}
+
+.case-row strong {
+  margin-bottom: 5px;
   color: var(--heading);
   font-size: 12px;
-  margin-bottom: 5px;
   overflow-wrap: anywhere;
 }
 
 .case-row small {
-  display: block;
   color: var(--muted);
   font-size: 10px;
   line-height: 1.5;
 }
 
 .case-label {
-  background: var(--accent-soft);
-  color: var(--primary);
+  flex-shrink: 0;
   padding: 6px 10px;
   border-radius: 20px;
+  background: var(--soft-green);
+  color: var(--primary);
   font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
-/* =====================================
-   SEARCH INPUT
-===================================== */
+/* =========================================
+   SEARCH
+========================================= */
 
 .search-input {
   width: 100%;
+  margin-bottom: 20px;
   padding: 13px 15px;
   border: 1px solid var(--border);
   border-radius: 8px;
   outline: none;
-  font-size: 12px;
-  color: var(--text);
   background: #fbfcfb;
-  margin-bottom: 20px;
+  color: var(--text);
+  font-size: 12px;
   transition: 0.2s ease;
 }
 
@@ -589,23 +597,24 @@
   color: #9aa69e;
 }
 
-/* =====================================
-   EMPTY STATES
-===================================== */
+/* =========================================
+   EMPTY STATE
+========================================= */
 
 .empty-state {
-  text-align: center;
   padding: 35px 15px;
-  color: var(--muted);
-  font-size: 12px;
-  background: #fafcfb;
   border: 1px dashed var(--border);
   border-radius: 9px;
+  background: #fafcfb;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.7;
 }
 
-/* =====================================
+/* =========================================
    PLACEHOLDER MODULES
-===================================== */
+========================================= */
 
 .placeholder-panel {
   min-height: 350px;
@@ -619,58 +628,38 @@
 .placeholder-icon {
   width: 65px;
   height: 65px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: var(--soft-green);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent-soft);
-  color: var(--primary);
-  border-radius: 18px;
   font-size: 27px;
-  margin-bottom: 18px;
 }
 
 .placeholder-panel h2 {
+  margin: 0 0 10px;
   color: var(--heading);
   font-size: 21px;
-  margin: 0 0 10px;
 }
 
 .placeholder-panel p {
   max-width: 400px;
+  margin-bottom: 22px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.7;
-  margin-bottom: 22px;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
-
-.dashboard-footer {
-  padding: 17px 35px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
-
-.dashboard-footer p {
-  color: var(--muted);
-  font-size: 10px;
-  margin: 0;
-}
-
-/* =====================================
-   HUMAN REVIEW MODULE
-===================================== */
+/* =========================================
+   HUMAN REVIEW
+========================================= */
 
 .review-case-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 15px;
   padding: 18px 0;
   border-bottom: 1px solid var(--border);
@@ -681,10 +670,10 @@
 }
 
 .review-case-row > div {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 7px;
-  min-width: 0;
 }
 
 .review-case-row strong {
@@ -703,10 +692,10 @@
   width: fit-content;
   padding: 5px 10px;
   border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
   background: #fff3d9;
   color: #946200;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .review-status.in-review {
@@ -724,17 +713,17 @@
 }
 
 .review-detail-box {
+  margin-bottom: 20px;
   padding: 16px;
-  background: #f6f9f7;
   border: 1px solid var(--border);
   border-radius: 9px;
-  margin-bottom: 20px;
+  background: #f6f9f7;
 }
 
 .review-detail-box h3 {
+  margin: 0 0 12px;
   color: var(--heading);
   font-size: 14px;
-  margin: 0 0 12px;
 }
 
 .review-detail-box p {
@@ -750,10 +739,10 @@
 
 .review-label {
   display: block;
+  margin: 15px 0 8px;
   color: var(--heading);
   font-size: 12px;
   font-weight: 700;
-  margin: 15px 0 8px;
 }
 
 .review-details .search-input {
@@ -763,15 +752,15 @@
 .review-textarea {
   width: 100%;
   min-height: 110px;
+  margin-bottom: 15px;
   padding: 13px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  resize: vertical;
   outline: none;
-  color: var(--text);
+  resize: vertical;
   background: #fbfcfb;
+  color: var(--text);
   font-size: 12px;
-  margin-bottom: 15px;
   transition: 0.2s ease;
 }
 
@@ -789,9 +778,9 @@
 }
 
 .review-history h3 {
+  margin-bottom: 12px;
   color: var(--heading);
   font-size: 14px;
-  margin-bottom: 12px;
 }
 
 .review-history > p {
@@ -800,18 +789,18 @@
 }
 
 .review-history-item {
-  padding: 13px;
-  background: #f7faf8;
-  border-left: 3px solid var(--primary);
   margin-bottom: 10px;
+  padding: 13px;
+  border-left: 3px solid var(--primary);
   border-radius: 5px;
+  background: #f7faf8;
   overflow-wrap: anywhere;
 }
 
 .review-history-item p {
+  margin: 0 0 6px;
   color: var(--text);
   font-size: 12px;
-  margin: 0 0 6px;
   line-height: 1.6;
 }
 
@@ -821,16 +810,36 @@
 }
 
 .review-disclaimer {
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.6;
   margin: 20px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
 }
 
-/* =====================================
+/* =========================================
+   FOOTER
+========================================= */
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 35px;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+.dashboard-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* =========================================
    TABLET RESPONSIVE
-===================================== */
+========================================= */
 
 @media (max-width: 1100px) {
   .dashboard-sidebar {
@@ -851,9 +860,9 @@
   }
 }
 
-/* =====================================
+/* =========================================
    MOBILE RESPONSIVE
-===================================== */
+========================================= */
 
 @media (max-width: 750px) {
   .dashboard-layout {
@@ -884,14 +893,14 @@
 
   .sidebar-link {
     width: auto;
-    padding: 9px 11px;
     margin: 0;
+    padding: 9px 11px;
     font-size: 11px;
   }
 
   .sidebar-link span {
-    font-size: 14px;
     width: auto;
+    font-size: 14px;
   }
 
   .sidebar-bottom {
@@ -917,9 +926,9 @@
   }
 
   .dashboard-footer {
-    padding: 15px;
-    flex-direction: column;
     align-items: flex-start;
+    flex-direction: column;
+    padding: 15px;
   }
 
   .review-case-row {
@@ -932,9 +941,9 @@
   }
 }
 
-/* =====================================
+/* =========================================
    SMALL MOBILE
-===================================== */
+========================================= */
 
 @media (max-width: 420px) {
   .stats-grid {
@@ -951,8 +960,8 @@
   }
 
   .environment-badge {
-    font-size: 9px;
     padding: 7px 9px;
+    font-size: 9px;
   }
 
   .dashboard-heading h1 {

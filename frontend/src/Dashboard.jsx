@@ -1,8 +1,16 @@
-import { useEffect, useState } from "react";
+```jsx
+import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import "./Dashboard.css";
 
 const API_URL = "http://127.0.0.1:8000";
+
+const DEFAULT_REVIEW = {
+  status: "Pending",
+  notes: [],
+  supportPathway: "Not selected",
+  history: [],
+};
 
 function Dashboard({ onStartAssessment, onOpenSupport }) {
   const [apiStatus, setApiStatus] = useState("Checking...");
@@ -11,7 +19,9 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
 
-  // Human Review States
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [languageFilter, setLanguageFilter] = useState("All");
+
   const [reviewData, setReviewData] = useState(() => {
     try {
       return JSON.parse(
@@ -24,53 +34,60 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 
   const [selectedCase, setSelectedCase] = useState(null);
   const [reviewNote, setReviewNote] = useState("");
-  const [supportPathway, setSupportPathway] = useState(
-    "Not selected"
-  );
 
-  // Load backend health and synthetic cases
+  // -------------------------
+  // LOAD DASHBOARD DATA
+  // -------------------------
+
+  const loadDashboard = async () => {
+    setLoading(true);
+
+    try {
+      const healthResponse = await axios.get(
+        `${API_URL}/health`
+      );
+
+      setApiStatus(
+        healthResponse.data.status === "ok"
+          ? "Online"
+          : "Unavailable"
+      );
+    } catch {
+      setApiStatus("Offline");
+    }
+
+    try {
+      const response = await axios.get(
+        `${API_URL}/api/v1/assessments/synthetic-cases`
+      );
+
+      const data = response.data;
+
+      const caseList = Array.isArray(data)
+        ? data
+        : data.cases ||
+          data.items ||
+          data.synthetic_cases ||
+          data.results ||
+          [];
+
+      setCases(Array.isArray(caseList) ? caseList : []);
+    } catch (error) {
+      console.error("Case loading error:", error);
+      setCases([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const loadDashboard = async () => {
-      try {
-        const healthResponse = await axios.get(
-          `${API_URL}/health`
-        );
-
-        if (healthResponse.data.status === "ok") {
-          setApiStatus("Online");
-        } else {
-          setApiStatus("Unavailable");
-        }
-
-        const casesResponse = await axios.get(
-          `${API_URL}/api/v1/assessments/synthetic-cases`
-        );
-
-        const data = casesResponse.data;
-
-        if (Array.isArray(data)) {
-          setCases(data);
-        } else {
-          setCases(
-            data.cases ||
-              data.items ||
-              data.synthetic_cases ||
-              data.results ||
-              []
-          );
-        }
-      } catch (error) {
-        console.error("Dashboard API Error:", error);
-        setApiStatus("Offline");
-      } finally {
-        setLoading(false);
-      }
-    };
-
     loadDashboard();
   }, []);
 
-  // Navigation
+  // -------------------------
+  // NAVIGATION
+  // -------------------------
+
   const navigation = [
     { name: "Overview", icon: "▦" },
     { name: "Case Explorer", icon: "▤" },
@@ -80,58 +97,93 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     { name: "Settings", icon: "⚙" },
   ];
 
-  // Search cases
-  const filteredCases = cases.filter((item) =>
-    JSON.stringify(item)
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+  // -------------------------
+  // CASE HELPERS
+  // -------------------------
 
-  // Generate stable case identifier
   const getCaseId = (item, index) =>
     String(item.case_id || item.id || `synthetic-${index}`);
 
-  // Get review information
-  const getReview = (id) =>
-    reviewData[id] || {
-      status: "Pending",
-      notes: [],
-      supportPathway: "Not selected",
-      history: [],
-    };
+  const getCaseTitle = (item, index) =>
+    item.title ||
+    item.case_id ||
+    item.id ||
+    `Synthetic Case ${index + 1}`;
 
-  // Save review information
+  const getReview = (id) => ({
+    ...DEFAULT_REVIEW,
+    ...(reviewData[id] || {}),
+    notes: reviewData[id]?.notes || [],
+    history: reviewData[id]?.history || [],
+  });
+
+  const getLanguage = (item) => {
+    const value =
+      item.language ||
+      item.lang ||
+      item.locale ||
+      "";
+
+    const normalized = String(value).toLowerCase();
+
+    if (
+      normalized.includes("hi") ||
+      normalized.includes("hindi")
+    ) {
+      return "Hindi";
+    }
+
+    if (
+      normalized.includes("en") ||
+      normalized.includes("english")
+    ) {
+      return "English";
+    }
+
+    return "Unknown";
+  };
+
+  // -------------------------
+  // REVIEW MANAGEMENT
+  // -------------------------
+
   const saveReview = (id, updatedData, action) => {
-    const previous = getReview(id);
-
-    const updated = {
-      ...previous,
-      ...updatedData,
-      history: [
-        {
-          action,
-          timestamp: new Date().toLocaleString(),
-        },
-        ...previous.history,
-      ],
-    };
-
     setReviewData((current) => {
+      const previous = {
+        ...DEFAULT_REVIEW,
+        ...(current[id] || {}),
+      };
+
+      const updated = {
+        ...previous,
+        ...updatedData,
+        history: [
+          {
+            action,
+            timestamp: new Date().toLocaleString(),
+          },
+          ...previous.history,
+        ],
+      };
+
       const next = {
         ...current,
         [id]: updated,
       };
 
-      localStorage.setItem(
-        "trauma_review_data",
-        JSON.stringify(next)
-      );
+      try {
+        localStorage.setItem(
+          "trauma_review_data",
+          JSON.stringify(next)
+        );
+      } catch (error) {
+        console.error("Could not save review data:", error);
+      }
 
       return next;
     });
   };
 
-  // Update review status
   const updateReviewStatus = (id, status) => {
     saveReview(
       id,
@@ -140,7 +192,6 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     );
   };
 
-  // Add reviewer note
   const addReviewerNote = (id) => {
     const note = reviewNote.trim();
 
@@ -165,10 +216,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     setReviewNote("");
   };
 
-  // Update support pathway
   const updateSupportPathway = (id, pathway) => {
-    setSupportPathway(pathway);
-
     saveReview(
       id,
       { supportPathway: pathway },
@@ -176,10 +224,8 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     );
   };
 
-  // Open selected case
   const openReviewCase = (item, index) => {
     const id = getCaseId(item, index);
-    const review = getReview(id);
 
     setSelectedCase({
       ...item,
@@ -187,12 +233,136 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     });
 
     setReviewNote("");
-    setSupportPathway(review.supportPathway);
   };
 
-  // =========================
+  // -------------------------
+  // REVIEW STATISTICS
+  // -------------------------
+
+  const reviewCases = useMemo(
+    () =>
+      cases.map((item, index) => {
+        const id = getCaseId(item, index);
+
+        return {
+          ...item,
+          reviewId: id,
+          review: getReview(id),
+          language: getLanguage(item),
+        };
+      }),
+    [cases, reviewData]
+  );
+
+  const pendingCount = reviewCases.filter(
+    (item) => item.review.status === "Pending"
+  ).length;
+
+  const inReviewCount = reviewCases.filter(
+    (item) => item.review.status === "In Review"
+  ).length;
+
+  const reviewedCount = reviewCases.filter(
+    (item) => item.review.status === "Reviewed"
+  ).length;
+
+  const completionPercentage =
+    cases.length > 0
+      ? Math.round((reviewedCount / cases.length) * 100)
+      : 0;
+
+  // -------------------------
+  // ADVANCED FILTERS
+  // -------------------------
+
+  const filteredCases = reviewCases.filter((item) => {
+    const searchableText = JSON.stringify(item).toLowerCase();
+
+    const matchesSearch = searchableText.includes(
+      search.toLowerCase()
+    );
+
+    const matchesStatus =
+      statusFilter === "All" ||
+      item.review.status === statusFilter;
+
+    const matchesLanguage =
+      languageFilter === "All" ||
+      item.language === languageFilter;
+
+    return (
+      matchesSearch &&
+      matchesStatus &&
+      matchesLanguage
+    );
+  });
+
+  const clearFilters = () => {
+    setSearch("");
+    setStatusFilter("All");
+    setLanguageFilter("All");
+  };
+
+  // -------------------------
+  // CSV EXPORT
+  // -------------------------
+
+  const exportCSV = () => {
+    const headers = [
+      "Case ID",
+      "Title",
+      "Description",
+      "Language",
+      "Review Status",
+      "Support Pathway",
+      "Reviewer Notes",
+    ];
+
+    const escapeCSV = (value) => {
+      const text = String(value ?? "");
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+
+    const rows = reviewCases.map((item) => [
+      item.reviewId,
+      getCaseTitle(item),
+      item.description || "",
+      item.language,
+      item.review.status,
+      item.review.supportPathway,
+      item.review.notes
+        .map((note) => note.text)
+        .join(" | "),
+    ]);
+
+    const csvContent = [
+      headers,
+      ...rows,
+    ]
+      .map((row) => row.map(escapeCSV).join(","))
+      .join("\n");
+
+    const blob = new Blob(
+      ["\uFEFF" + csvContent],
+      { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "synthetic-case-review-report.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+  };
+
+  // -------------------------
   // OVERVIEW
-  // =========================
+  // -------------------------
 
   const renderOverview = () => (
     <>
@@ -200,7 +370,6 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
         <div>
           <h1>Dashboard Overview</h1>
           <p>
-            Welcome to AI Trauma Assessment System.
             Monitor your synthetic assessment environment.
           </p>
         </div>
@@ -224,32 +393,22 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
         <div className="stat-card">
           <div className="stat-icon">◉</div>
           <p>Backend Status</p>
-
-          <h2
-            className={
-              apiStatus === "Online"
-                ? "status-online"
-                : "status-offline"
-            }
-          >
-            {apiStatus}
-          </h2>
-
+          <h2>{apiStatus}</h2>
           <span>API connection</span>
         </div>
 
         <div className="stat-card">
           <div className="stat-icon">♙</div>
-          <p>Human Review</p>
-          <h2>Required</h2>
-          <span>For all assessment outputs</span>
+          <p>Pending Reviews</p>
+          <h2>{pendingCount}</h2>
+          <span>Awaiting human review</span>
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon">◈</div>
-          <p>Data Mode</p>
-          <h2>Synthetic</h2>
-          <span>Fictional demonstration data</span>
+          <div className="stat-icon">✓</div>
+          <p>Review Completion</p>
+          <h2>{completionPercentage}%</h2>
+          <span>Reviewed cases</span>
         </div>
       </div>
 
@@ -293,24 +452,36 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 
           <button
             className="quick-action"
-            onClick={onStartAssessment}
+            onClick={() => setActivePage("Case Explorer")}
           >
-            <span>✧</span>
+            <span>▤</span>
             <div>
-              <strong>Start Wellbeing Check-in</strong>
-              <small>Open the questionnaire</small>
+              <strong>Explore Cases</strong>
+              <small>Search synthetic cases</small>
             </div>
             <span>→</span>
           </button>
 
           <button
             className="quick-action"
-            onClick={() => setActivePage("Case Explorer")}
+            onClick={() => setActivePage("Human Review")}
           >
-            <span>▤</span>
+            <span>♙</span>
             <div>
-              <strong>Explore Synthetic Cases</strong>
-              <small>View fictional demonstration cases</small>
+              <strong>Human Review</strong>
+              <small>Manage review information</small>
+            </div>
+            <span>→</span>
+          </button>
+
+          <button
+            className="quick-action"
+            onClick={() => setActivePage("Analytics")}
+          >
+            <span>▥</span>
+            <div>
+              <strong>View Analytics</strong>
+              <small>Review dashboard statistics</small>
             </div>
             <span>→</span>
           </button>
@@ -322,7 +493,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
             <span>♡</span>
             <div>
               <strong>Support Resources</strong>
-              <small>Explore available support pathways</small>
+              <small>Explore support pathways</small>
             </div>
             <span>→</span>
           </button>
@@ -333,7 +504,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
         <div className="panel-header">
           <div>
             <h3>Recent Synthetic Cases</h3>
-            <p>Fictional cases available in the backend</p>
+            <p>Fictional demonstration cases</p>
           </div>
 
           <button
@@ -352,22 +523,12 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
           </div>
         ) : (
           <div className="case-list">
-            {cases.slice(0, 5).map((item, index) => (
-              <div
-                className="case-row"
-                key={getCaseId(item, index)}
-              >
+            {reviewCases.slice(0, 5).map((item, index) => (
+              <div className="case-row" key={item.reviewId}>
                 <div>
-                  <strong>
-                    {item.title ||
-                      item.case_id ||
-                      item.id ||
-                      `Synthetic Case ${index + 1}`}
-                  </strong>
-
+                  <strong>{getCaseTitle(item, index)}</strong>
                   <small>
-                    {item.description ||
-                      "Fictional demonstration case"}
+                    {item.description || "Synthetic demonstration case"}
                   </small>
                 </div>
 
@@ -380,29 +541,75 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     </>
   );
 
-  // =========================
+  // -------------------------
   // CASE EXPLORER
-  // =========================
+  // -------------------------
 
   const renderCaseExplorer = () => (
     <>
       <div className="dashboard-heading">
         <div>
           <h1>Case Explorer</h1>
-          <p>Explore fictional demonstration cases.</p>
+          <p>
+            Search and filter fictional demonstration cases.
+          </p>
         </div>
+
+        <button
+          className="secondary-button"
+          onClick={loadDashboard}
+          disabled={loading}
+        >
+          ↻ Refresh Data
+        </button>
       </div>
 
       <div className="dashboard-panel">
-        <input
-          className="search-input"
-          type="text"
-          placeholder="Search synthetic cases..."
-          value={search}
-          onChange={(event) =>
-            setSearch(event.target.value)
-          }
-        />
+        <div className="filter-grid">
+          <input
+            className="search-input"
+            placeholder="Search by case ID or description..."
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+
+          <select
+            className="search-input"
+            value={statusFilter}
+            onChange={(event) =>
+              setStatusFilter(event.target.value)
+            }
+          >
+            <option value="All">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Review">In Review</option>
+            <option value="Reviewed">Reviewed</option>
+          </select>
+
+          <select
+            className="search-input"
+            value={languageFilter}
+            onChange={(event) =>
+              setLanguageFilter(event.target.value)
+            }
+          >
+            <option value="All">All languages</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+
+          <button
+            className="secondary-button"
+            onClick={clearFilters}
+          >
+            Clear Filters
+          </button>
+        </div>
+
+        <div className="filter-summary">
+          Showing {filteredCases.length} of {cases.length} cases
+        </div>
 
         {loading ? (
           <p>Loading cases...</p>
@@ -413,60 +620,104 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
         ) : (
           <div className="case-list">
             {filteredCases.map((item, index) => (
-              <div
-                className="case-row"
-                key={getCaseId(item, index)}
-              >
+              <div className="review-case-row" key={item.reviewId}>
                 <div>
-                  <strong>
-                    {item.title ||
-                      item.case_id ||
-                      item.id ||
-                      `Synthetic Case ${index + 1}`}
-                  </strong>
+                  <strong>{getCaseTitle(item, index)}</strong>
 
                   <small>
-                    {item.description ||
-                      "Fictional demonstration case"}
+                    {item.description || "Fictional demonstration case"}
                   </small>
+
+                  <span
+                    className={`review-status ${item.review.status
+                      .toLowerCase()
+                      .replace(" ", "-")}`}
+                  >
+                    {item.review.status}
+                  </span>
+
+                  <small>Language: {item.language}</small>
                 </div>
 
-                <span className="case-label">Synthetic</span>
+                <button
+                  className="primary-button"
+                  onClick={() => openReviewCase(item, index)}
+                >
+                  View Details →
+                </button>
               </div>
             ))}
           </div>
         )}
       </div>
+
+      {selectedCase && renderCaseDetails()}
     </>
   );
 
-  // =========================
+  // -------------------------
+  // CASE DETAILS
+  // -------------------------
+
+  const renderCaseDetails = () => {
+    const review = getReview(selectedCase.reviewId);
+
+    return (
+      <div className="dashboard-panel review-details">
+        <div className="panel-header">
+          <div>
+            <h3>Case Details</h3>
+            <p>{selectedCase.reviewId}</p>
+          </div>
+
+          <button
+            className="text-button"
+            onClick={() => setSelectedCase(null)}
+          >
+            Close ✕
+          </button>
+        </div>
+
+        <div className="review-detail-box">
+          <p>
+            <strong>Title:</strong>{" "}
+            {selectedCase.title || "Not available"}
+          </p>
+
+          <p>
+            <strong>Description:</strong>{" "}
+            {selectedCase.description || "Not available"}
+          </p>
+
+          <p>
+            <strong>Language:</strong>{" "}
+            {getLanguage(selectedCase)}
+          </p>
+
+          <p>
+            <strong>Data Type:</strong> Synthetic / Fictional
+          </p>
+
+          <p>
+            <strong>Review Status:</strong> {review.status}
+          </p>
+        </div>
+
+        <button
+          className="primary-button"
+          onClick={() => setActivePage("Human Review")}
+        >
+          Open Human Review →
+        </button>
+      </div>
+    );
+  };
+
+  // -------------------------
   // HUMAN REVIEW
-  // =========================
+  // -------------------------
 
   const renderHumanReview = () => {
-    const reviewCases = cases.map((item, index) => {
-      const id = getCaseId(item, index);
-
-      return {
-        ...item,
-        reviewId: id,
-        review: getReview(id),
-      };
-    });
-
-    const pendingCount = reviewCases.filter(
-      (item) => item.review.status === "Pending"
-    ).length;
-
-    const inReviewCount = reviewCases.filter(
-      (item) => item.review.status === "In Review"
-    ).length;
-
-    const reviewedCount = reviewCases.filter(
-      (item) => item.review.status === "Reviewed"
-    ).length;
-
     const selectedReview = selectedCase
       ? getReview(selectedCase.reviewId)
       : null;
@@ -477,53 +728,45 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
           <div>
             <h1>Human Review & Case Management</h1>
             <p>
-              Review synthetic assessment cases and manage
-              support pathways.
+              Organize synthetic cases for human review.
             </p>
           </div>
-        </div>
 
-        {/* Review Statistics */}
+          <button
+            className="secondary-button"
+            onClick={exportCSV}
+          >
+            ↓ Export CSV
+          </button>
+        </div>
 
         <div className="stats-grid">
           <div className="stat-card">
-            <div className="stat-icon">◷</div>
             <p>Pending Reviews</p>
             <h2>{pendingCount}</h2>
-            <span>Awaiting review</span>
           </div>
 
           <div className="stat-card">
-            <div className="stat-icon">◉</div>
             <p>In Review</p>
             <h2>{inReviewCount}</h2>
-            <span>Currently being reviewed</span>
           </div>
 
           <div className="stat-card">
-            <div className="stat-icon">✓</div>
             <p>Reviewed</p>
             <h2>{reviewedCount}</h2>
-            <span>Review marked complete</span>
           </div>
 
           <div className="stat-card">
-            <div className="stat-icon">▤</div>
             <p>Total Cases</p>
             <h2>{cases.length}</h2>
-            <span>Synthetic dataset</span>
           </div>
         </div>
-
-        {/* Review Queue */}
 
         <div className="dashboard-panel">
           <div className="panel-header">
             <div>
               <h3>Review Queue</h3>
-              <p>
-                Select a case to open its review details.
-              </p>
+              <p>Select a synthetic case to review.</p>
             </div>
           </div>
 
@@ -531,36 +774,23 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
             <p>Loading cases...</p>
           ) : reviewCases.length === 0 ? (
             <div className="empty-state">
-              No synthetic cases available for review.
-              <br />
-              Check your backend connection.
+              No synthetic cases available.
             </div>
           ) : (
             <div className="case-list">
               {reviewCases.map((item, index) => (
-                <div
-                  className="review-case-row"
-                  key={item.reviewId}
-                >
+                <div className="review-case-row" key={item.reviewId}>
                   <div>
-                    <strong>
-                      {item.title ||
-                        item.case_id ||
-                        item.id ||
-                        `Synthetic Case ${index + 1}`}
-                    </strong>
+                    <strong>{getCaseTitle(item, index)}</strong>
 
                     <small>
-                      {item.description ||
-                        "Fictional demonstration case"}
+                      {item.description || "Synthetic case"}
                     </small>
 
                     <span
-                      className={`review-status ${
-                        item.review.status
-                          .toLowerCase()
-                          .replace(" ", "-")
-                      }`}
+                      className={`review-status ${item.review.status
+                        .toLowerCase()
+                        .replace(" ", "-")}`}
                     >
                       {item.review.status}
                     </span>
@@ -568,9 +798,7 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 
                   <button
                     className="primary-button"
-                    onClick={() =>
-                      openReviewCase(item, index)
-                    }
+                    onClick={() => openReviewCase(item, index)}
                   >
                     Review Case →
                   </button>
@@ -580,19 +808,12 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
           )}
         </div>
 
-        {/* Selected Case Details */}
-
         {selectedCase && selectedReview && (
           <div className="dashboard-panel review-details">
             <div className="panel-header">
               <div>
                 <h3>Case Review Details</h3>
-                <p>
-                  {selectedCase.title ||
-                    selectedCase.case_id ||
-                    selectedCase.id ||
-                    "Synthetic Case"}
-                </p>
+                <p>{selectedCase.reviewId}</p>
               </div>
 
               <button
@@ -603,29 +824,23 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
               </button>
             </div>
 
-            {/* Case Information */}
-
             <div className="review-detail-box">
               <h3>Case Information</h3>
 
               <p>
-                <strong>Case ID: </strong>
-                {selectedCase.reviewId}
+                <strong>Title:</strong>{" "}
+                {selectedCase.title || "Synthetic Case"}
               </p>
 
               <p>
-                <strong>Description: </strong>
-                {selectedCase.description ||
-                  "No description available."}
+                <strong>Description:</strong>{" "}
+                {selectedCase.description || "Not available"}
               </p>
 
               <p>
-                <strong>Data Type: </strong>
-                Synthetic / Fictional
+                <strong>Data Type:</strong> Synthetic
               </p>
             </div>
-
-            {/* Review Status */}
 
             <label className="review-label">
               Review Status
@@ -641,12 +856,10 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
                 )
               }
             >
-              <option value="Pending">Pending</option>
-              <option value="In Review">In Review</option>
-              <option value="Reviewed">Reviewed</option>
+              <option>Pending</option>
+              <option>In Review</option>
+              <option>Reviewed</option>
             </select>
-
-            {/* Support Pathway */}
 
             <label className="review-label">
               Support Pathway
@@ -662,32 +875,13 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
                 )
               }
             >
-              <option value="Not selected">
-                Not selected
-              </option>
-
-              <option value="Counselling">
-                Counselling
-              </option>
-
-              <option value="Legal Aid">
-                Legal Aid
-              </option>
-
-              <option value="Medical Assistance">
-                Medical Assistance
-              </option>
-
-              <option value="Trusted Person">
-                Trusted Person
-              </option>
-
-              <option value="Emergency Support">
-                Emergency Support
-              </option>
+              <option>Not selected</option>
+              <option>Counselling</option>
+              <option>Legal Aid</option>
+              <option>Medical Assistance</option>
+              <option>Trusted Person</option>
+              <option>Emergency Support</option>
             </select>
-
-            {/* Reviewer Notes */}
 
             <label className="review-label">
               Reviewer Notes
@@ -695,24 +889,25 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 
             <textarea
               className="review-textarea"
-              placeholder="Enter review observations..."
+              placeholder="Enter synthetic demonstration review notes..."
               value={reviewNote}
+              maxLength={500}
               onChange={(event) =>
                 setReviewNote(event.target.value)
               }
             />
 
+            <small>{reviewNote.length}/500 characters</small>
+
             <button
               className="primary-button"
+              disabled={!reviewNote.trim()}
               onClick={() =>
                 addReviewerNote(selectedCase.reviewId)
               }
-              disabled={!reviewNote.trim()}
             >
               Save Reviewer Note
             </button>
-
-            {/* Previous Notes */}
 
             <div className="review-history">
               <h3>Reviewer Notes History</h3>
@@ -731,8 +926,6 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
                 ))
               )}
             </div>
-
-            {/* Audit History */}
 
             <div className="review-history">
               <h3>Review Activity History</h3>
@@ -756,16 +949,160 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 
         <p className="review-disclaimer">
           Academic prototype using synthetic data only.
-          Human review is required. This system does not
-          provide clinical diagnosis or automated safety decisions.
+          This interface does not make clinical diagnoses
+          or automated safety decisions.
         </p>
       </>
     );
   };
 
-  // =========================
+  // -------------------------
+  // ANALYTICS
+  // -------------------------
+
+  const renderAnalytics = () => {
+    const getPercentage = (count) =>
+      cases.length
+        ? Math.round((count / cases.length) * 100)
+        : 0;
+
+    const analytics = [
+      {
+        label: "Pending",
+        count: pendingCount,
+        percentage: getPercentage(pendingCount),
+      },
+      {
+        label: "In Review",
+        count: inReviewCount,
+        percentage: getPercentage(inReviewCount),
+      },
+      {
+        label: "Reviewed",
+        count: reviewedCount,
+        percentage: getPercentage(reviewedCount),
+      },
+    ];
+
+    return (
+      <>
+        <div className="dashboard-heading">
+          <div>
+            <h1>Dashboard Analytics</h1>
+            <p>
+              Overview of synthetic case review activity.
+            </p>
+          </div>
+
+          <button
+            className="secondary-button"
+            onClick={exportCSV}
+          >
+            ↓ Export Report
+          </button>
+        </div>
+
+        <div className="stats-grid">
+          <div className="stat-card">
+            <p>Total Cases</p>
+            <h2>{cases.length}</h2>
+          </div>
+
+          <div className="stat-card">
+            <p>Pending</p>
+            <h2>{pendingCount}</h2>
+          </div>
+
+          <div className="stat-card">
+            <p>In Review</p>
+            <h2>{inReviewCount}</h2>
+          </div>
+
+          <div className="stat-card">
+            <p>Reviewed</p>
+            <h2>{reviewedCount}</h2>
+          </div>
+        </div>
+
+        <div className="dashboard-panel">
+          <div className="panel-header">
+            <div>
+              <h3>Review Status Distribution</h3>
+              <p>Distribution of review statuses</p>
+            </div>
+          </div>
+
+          {analytics.map((item) => (
+            <div className="analytics-item" key={item.label}>
+              <div className="analytics-info">
+                <strong>{item.label}</strong>
+                <span>
+                  {item.count} cases ({item.percentage}%)
+                </span>
+              </div>
+
+              <div className="analytics-track">
+                <div
+                  className="analytics-fill"
+                  style={{ width: `${item.percentage}%` }}
+                />
+              </div>
+            </div>
+          ))}
+
+          <div className="analytics-completion">
+            <h3>Review Completion</h3>
+            <strong>{completionPercentage}%</strong>
+
+            <p>
+              {reviewedCount} of {cases.length} synthetic
+              cases marked as reviewed.
+            </p>
+          </div>
+        </div>
+
+        <div className="dashboard-panel">
+          <h3>Language Distribution</h3>
+
+          <div className="system-row">
+            <span>English</span>
+            <strong>
+              {reviewCases.filter(
+                (item) => item.language === "English"
+              ).length}
+            </strong>
+          </div>
+
+          <div className="system-row">
+            <span>Hindi</span>
+            <strong>
+              {reviewCases.filter(
+                (item) => item.language === "Hindi"
+              ).length}
+            </strong>
+          </div>
+
+          <div className="system-row">
+            <span>Unknown</span>
+            <strong>
+              {reviewCases.filter(
+                (item) => item.language === "Unknown"
+              ).length}
+            </strong>
+          </div>
+        </div>
+
+        <p className="review-disclaimer">
+          These are descriptive counts of synthetic demonstration
+          data, not clinical statistics or model-performance metrics.
+        </p>
+      </>
+    );
+  };
+
+  // -------------------------
   // PLACEHOLDER
-  // =========================
+  // -------------------------
 
   const renderPlaceholder = () => (
     <div className="dashboard-panel placeholder-panel">
@@ -775,7 +1112,6 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 
       <p>
         This module is planned but is not active yet.
-        It will be implemented in a future development phase.
       </p>
 
       <button
@@ -787,15 +1123,12 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
     </div>
   );
 
-  // =========================
+  // -------------------------
   // MAIN DASHBOARD
-  // =========================
+  // -------------------------
 
   return (
     <div className="dashboard-layout">
-
-      {/* Sidebar */}
-
       <aside className="dashboard-sidebar">
         <div className="sidebar-brand">
           <div className="brand-logo">✧</div>
@@ -842,11 +1175,9 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
             </div>
           </div>
 
-          <p>Academic Prototype · v1.0</p>
+          <p>Academic Prototype · v1.1</p>
         </div>
       </aside>
-
-      {/* Main Content */}
 
       <main className="dashboard-main">
         <header className="dashboard-topbar">
@@ -865,19 +1196,19 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
         </header>
 
         <div className="dashboard-content">
-          {activePage === "Overview" &&
-            renderOverview()}
+          {activePage === "Overview" && renderOverview()}
 
-          {activePage === "Case Explorer" &&
-            renderCaseExplorer()}
+          {activePage === "Case Explorer" && renderCaseExplorer()}
 
-          {activePage === "Human Review" &&
-            renderHumanReview()}
+          {activePage === "Human Review" && renderHumanReview()}
+
+          {activePage === "Analytics" && renderAnalytics()}
 
           {![
             "Overview",
             "Case Explorer",
             "Human Review",
+            "Analytics",
           ].includes(activePage) && renderPlaceholder()}
         </div>
 
@@ -896,3 +1227,4 @@ function Dashboard({ onStartAssessment, onOpenSupport }) {
 }
 
 export default Dashboard;
+```
