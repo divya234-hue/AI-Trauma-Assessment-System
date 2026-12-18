@@ -1,62 +1,149 @@
-# Sahaara – AI-Assisted Trauma Support and Case Review Platform
+# Sahaara
 
-An academic, local-first prototype that shows how simple, explainable language rules can help a human reviewer organize case information. It is inspired by India's National Helpline Against Atrocities (14566) and is not connected to it.
+**AI-Assisted Trauma Support and Case Review Platform**
 
-> **Not a clinical or safety tool.** Sahaara does not diagnose anyone, assess risk, or decide whether a person is safe or may get help. Use fictional data only. In immediate danger in India, call **112**.
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
+![SQLite](https://img.shields.io/badge/SQLite-encrypted_text-003B57?logo=sqlite&logoColor=white)
+![Whisper](https://img.shields.io/badge/Whisper-runs_locally-5B4BC4)
+![Status](https://img.shields.io/badge/status-academic_prototype-orange)
 
-![Overview page](docs/screenshots/overview.png)
+Sahaara helps a human reviewer organize difficult case accounts written or spoken in English, Hindi and Hinglish. It points to phrases worth a second look, shows the exact sentence behind each one, and leaves every conclusion to a person. Everything runs on one computer, with no paid or cloud AI services.
 
-## The problem
+> [!IMPORTANT]
+> Sahaara is an academic prototype for **fictional data only**. It is not a clinical, diagnostic or emergency tool. It is inspired by India's National Helpline Against Atrocities (14566) but is **not affiliated with it or with any government body**. In immediate danger in India, call **112**.
 
-Helpline staff read long, emotional accounts in several languages and must record them consistently. Automated tools can point at phrases worth a second look, but they miss context and are easy to over-trust. Sahaara explores one answer: show the exact evidence, state the uncertainty, and keep the human conclusion separate and final.
+![Overview page with case counts, recent cases and recent activity](docs/screenshots/overview.png)
+
+**Contents:** [Why it exists](#why-it-exists) · [Features](#features) · [Screenshots](#screenshots) · [Technology](#technology) · [Architecture](#architecture) · [AI approach](#ai-approach) · [Privacy and security](#privacy-and-security) · [Getting started](#getting-started) · [Testing](#testing) · [Project structure](#project-structure) · [Limitations](#limitations) · [Documentation](#documentation)
+
+## Why it exists
+
+**The problem.** Helpline staff read and hear long, emotional accounts in several languages, and must record them consistently. Automated tools can speed this up, but they miss context and are easy to trust too much. In this setting, a confident wrong answer can do harm.
+
+**The idea.** Treat AI output as a suggestion that has to prove itself. Show the evidence, say what is uncertain, and keep the human conclusion separate and final.
+
+**Objectives**
+
+- Make every AI observation traceable to the words that caused it.
+- Support English, Hindi and Hinglish, in text and speech.
+- Require a written human conclusion before any case is completed.
+- Keep data on the local machine and encrypt saved text.
+- State limitations openly, in the app as well as in the documentation.
 
 ## Features
 
 | Area | What it does |
 |---|---|
-| Overview | Live counts, recent cases and activity, system health |
-| Case Explorer | Search, filter, sort and page through fictional cases |
-| AI Analysis | English, Hindi and Hinglish text; matched phrases with their sentences, possible negation, uncertainty and limitations. Text can be saved as a case |
-| Human Review | Status workflow, indicator corrections, conclusion, support options, notes and a stored history |
-| Audio Transcription | Upload a fictional recording or use a bundled sample in English, Hindi or Hinglish; transcribed locally with Whisper; the machine transcript is kept beside your correction |
-| Wellbeing Check-in | Optional questions in English and Hindi with consent, follow-ups and an answer review. Nothing is stored |
-| Analytics | Charts of the app's own synthetic records with date filters and table views |
-| Support Resources | Public Indian services, each linked to a government source |
-| Deletion | Delete a case or transcript after a confirmation that lists what goes and what stays |
-| Privacy notice | What is and is not stored, in English and Hindi |
-| Settings | Language, light/dark theme and model information |
+| **Overview** | Live counts, recent cases and activity, system health |
+| **Case Explorer** | Search, filter, sort and page through fictional cases |
+| **AI Analysis** | Finds listed phrases in English, Hindi or Hinglish text, with the source sentence, possible negation and reasons for uncertainty |
+| **Human Review** | Review stages, indicator corrections, conclusion, support options, notes and history |
+| **Audio Transcription** | Transcribes a fictional recording locally. The machine transcript stays next to your correction |
+| **Wellbeing Check-in** | Optional questions in English and Hindi, with consent. Answers are not stored |
+| **Analytics** | Charts of the app's own synthetic records, with date filters and table views |
+| **Support Resources** | Public Indian services, each linked to an official source |
+| **Privacy and deletion** | Plain-language privacy notice, and confirmed permanent deletion of cases and transcripts |
+| **Settings** | Language, light or dark theme, model information |
 
-![Case review page](docs/screenshots/case-review.png)
+## Screenshots
 
-![Analytics page](docs/screenshots/analytics.png)
+Taken from the running app with fictional data. Select one to enlarge it.
+
+| AI Analysis: evidence and uncertainty | Human Review: corrections and conclusion |
+|---|---|
+| [![AI Analysis page](docs/screenshots/ai-analysis.png)](docs/screenshots/ai-analysis.png) | [![Case review page](docs/screenshots/case-review.png)](docs/screenshots/case-review.png) |
+| **Audio Transcription: Hindi recording** | **Analytics** |
+| [![Audio Transcription page](docs/screenshots/audio-transcription.png)](docs/screenshots/audio-transcription.png) | [![Analytics page](docs/screenshots/analytics.png)](docs/screenshots/analytics.png) |
+
+<details>
+<summary><strong>More: Case Explorer, Support Resources, Privacy notice</strong></summary>
+
+![Case Explorer page](docs/screenshots/case-explorer.png)
+
+![Support Resources page](docs/screenshots/support-resources.png)
+
+![Privacy notice page](docs/screenshots/privacy-notice.png)
+
+</details>
 
 ## Technology
 
-- **Backend:** Python 3.12, FastAPI, SQLAlchemy, Alembic, SQLite, AES-256-GCM encryption (`cryptography`)
-- **AI engine:** keyword rules (no trained text model), faster-whisper `large-v3-turbo`, librosa
-- **Frontend:** React, Vite, React Router, Recharts, Axios, Lucide icons
+| Layer | Tools |
+|---|---|
+| **Frontend** | React 19, Vite, React Router, Recharts, Axios, Lucide icons |
+| **Backend** | Python 3.12, FastAPI, Pydantic, Uvicorn |
+| **Data** | SQLite, SQLAlchemy, Alembic migrations |
+| **Speech** | faster-whisper (`large-v3-turbo`), PyAV, librosa |
+| **Text analysis** | Hand-written Python rules; no trained text model |
+| **Security** | AES-256-GCM from the `cryptography` package |
+| **Testing** | `unittest`, Vitest, Testing Library |
 
-## Folder structure
+## Architecture
 
-```text
-ai_engine/
-  assessment/      analysis pipeline, indicator count, check-in questions
-  nlp/             text cleanup, language, indicator and emotion-word rules
-  speech/          audio decoding, transcription, sound measurements
-backend/
-  app/             FastAPI routes, services, schemas, models, database
-  migrations/      Alembic schema migrations
-  tests/
-data/synthetic/    fictional cases and recordings
-docs/              architecture, API, AI methodology, security, ethics
-frontend/src/
-  components/  pages/  test/
-scripts/           keys and backups, sample data, evaluations
+```mermaid
+flowchart TD
+    User([User or reviewer]) <--> UI[React frontend]
+    UI <-->|JSON over HTTP| API[FastAPI backend]
+    API <--> Services[Application services]
+    Services <--> AI[AI engine<br/>text rules and local speech model]
+    Services <--> Crypto[Encrypt on write,<br/>decrypt on read]
+    Crypto <--> DB[(SQLite)]
 ```
 
-## Installation
+The AI engine knows nothing about HTTP or the database, so it can be tested and replaced on its own. [Architecture](docs/architecture.md) shows every service, the review process, the support workflow and the reasons behind the main design choices.
 
-You need Python 3.12, Node.js 22.12 or later, and Git.
+### How a case moves through the app
+
+1. **Enter** fictional text, or transcribe a fictional recording and correct the transcript.
+2. **Analyze** it. The rules return matched phrases, their sentences and the reasons for uncertainty.
+3. **Save** it as a case. The text is encrypted before it is stored.
+4. **Review** it. A person confirms, rejects or adds indicators and chooses support options to discuss.
+5. **Conclude.** The review cannot be completed without a written human conclusion.
+
+## AI approach
+
+| Task | Method | Trained for this project? |
+|---|---|---|
+| Indicators: fear, distress, threat, isolation, helplessness, urgent request | Phrase matching | No |
+| Language identification | Script and common-word rules | No |
+| Emotion-related words | Word lists that skip nearby negations | No |
+| Speech to text | Whisper `large-v3-turbo`, used unchanged | No |
+| Sound measurements: duration, pauses, pitch, speaking rate | Signal processing | Not applicable |
+
+### Explainability
+
+The rules are transparent by design, so explanations are exact and not added afterwards. Every result shows:
+
+- the matched phrase and the sentence it came from;
+- a warning when a negation is nearby, as in "I am **not** afraid";
+- the reasons for uncertainty in words. There is no confidence percentage, because the rules do not produce a probability;
+- the engine version, so a saved result can be traced to the rules that made it.
+
+### What has been measured
+
+**Transcription:** with the language selected, 3.4–7.3% of words were wrong across 120 computer-generated Hindi and Hinglish recordings. Real speech would be worse and has not been measured.
+
+**Text rules:** accuracy on unseen text has not been measured. They are only checked against the 12 bundled examples they were written with.
+
+[AI methodology](docs/ai-methodology.md) has the full results, test conditions and known weaknesses.
+
+## Privacy and security
+
+- Case text, analyses, conclusions, notes and transcripts are encrypted with AES-256-GCM.
+- Audio, check-in answers and one-off analyses are not saved.
+- The server answers only requests addressed to this computer, and refuses changes requested by other websites.
+- Logs and error messages leave out submitted text.
+- Backups are encrypted and made automatically before every database upgrade.
+
+There is **no login**, and the encryption key is on the same computer as the data. [Security and privacy](docs/security-and-privacy.md) explains what this does and does not protect against.
+
+## Getting started
+
+You need **Python 3.12**, **Node.js 22.12 or later** and **Git**. The commands are for Windows PowerShell.
+
+### 1. Set up the backend
 
 ```powershell
 git clone https://github.com/divya234-hue/AI-Trauma-Assessment-System.git
@@ -65,11 +152,12 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
 python scripts/manage_database.py generate-key
-cd frontend
-npm install
 ```
 
-`generate-key` writes an encryption key to `.env`. **Keep a copy of it somewhere safe. If it is lost, the saved data cannot be recovered.**
+The last command writes an encryption key to `.env`, which Git ignores.
+
+> [!WARNING]
+> Keep a copy of the key somewhere safe. If it is lost, the saved data cannot be recovered by anyone.
 
 Optional, for much faster transcription on an NVIDIA GPU (about 2 GB):
 
@@ -77,26 +165,46 @@ Optional, for much faster transcription on an NVIDIA GPU (about 2 GB):
 pip install -r backend/requirements-gpu.txt
 ```
 
-## Running
-
-Use two terminals, both starting in the project root.
+### 2. Set up the frontend
 
 ```powershell
+cd frontend
+npm install
+```
+
+### 3. Run the app
+
+Use two terminals, both starting in the project folder.
+
+```powershell
+# Terminal 1: backend
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload
 ```
 
 ```powershell
+# Terminal 2: frontend
 cd frontend
 npm run dev
 ```
 
-Open <http://localhost:5173>. API documentation is at <http://127.0.0.1:8000/docs>.
+Open <http://localhost:5173>. Interactive API documentation is at <http://127.0.0.1:8000/docs>.
 
-On startup the backend creates or upgrades `data/processed/assessment.sqlite3` and adds any missing bundled cases. It makes an encrypted backup before every upgrade and keeps existing records. The first transcription downloads the speech model (about 1.6 GB).
+The first transcription downloads the speech model (about 1.6 GB).
 
-## Configuration
+### Database
 
-Only the encryption key is required. Backend settings can be environment variables or lines in `.env`; see `.env.example`.
+There is nothing to set up. When the backend starts, it creates or upgrades `data/processed/assessment.sqlite3` and adds the 12 bundled fictional cases. Existing records are kept.
+
+```powershell
+python scripts/manage_database.py status
+python scripts/manage_database.py backup
+```
+
+Restoring backups and changing the key are covered in [Security and privacy](docs/security-and-privacy.md).
+
+### Configuration
+
+Only the encryption key is required. Backend settings can be environment variables or lines in `.env`; see [.env.example](.env.example).
 
 | Variable | Used by | Default |
 |---|---|---|
@@ -109,17 +217,6 @@ Only the encryption key is required. Backend settings can be environment variabl
 | `SAHAARA_LOG_LEVEL` | Backend | `INFO` |
 | `VITE_API_URL` | Frontend | `http://127.0.0.1:8000` |
 
-## Backups and keys
-
-```powershell
-python scripts/manage_database.py status
-python scripts/manage_database.py backup
-python scripts/manage_database.py restore <file name> --yes
-python scripts/manage_database.py rotate-key
-```
-
-Stop the backend before `restore` and `rotate-key`. Details are in [Security and privacy](docs/security-and-privacy.md).
-
 ## Testing
 
 ```powershell
@@ -130,37 +227,76 @@ npm test
 npm run build
 ```
 
-Backend tests use temporary databases and a test key, and never touch your own. Speech accuracy is measured separately with `scripts/evaluate_transcription.py`.
+Backend tests cover the API, text rules, audio handling, encryption, migrations, backups and deletion. They use temporary databases and a test key, never your own. Frontend tests cover the main pages, error messages and confirmation steps.
 
-## Documentation
+Speech accuracy is measured separately with `scripts/evaluate_transcription.py`.
 
-- [Architecture](docs/architecture.md)
-- [API](docs/api-documentation.md)
-- [AI methodology](docs/ai-methodology.md)
-- [Security and privacy](docs/security-and-privacy.md)
-- [Security audit](docs/security-audit.md)
-- [Hindi translation review](docs/translation-review.md)
-- [Support resource verification](docs/support-resource-verification.md)
-- [Ethical guidelines](docs/ethical_guidelines.md)
-- [Original project requirements](docs/requirements.md)
+## Project structure
+
+```text
+AI-Trauma-Assessment-System/
+├── ai_engine/            Analysis code, independent of the web app
+│   ├── assessment/       Explained results, indicator count, check-in questions
+│   ├── nlp/              Text cleanup, language, indicator and emotion-word rules
+│   └── speech/           Audio decoding, transcription, sound measurements
+├── backend/
+│   ├── app/
+│   │   ├── api/          Routes
+│   │   ├── database/     Connection, startup, backups
+│   │   ├── models/       Database tables
+│   │   ├── schemas/      Request and response validation
+│   │   ├── security/     Encryption
+│   │   └── services/     Application logic
+│   ├── migrations/       Database schema changes
+│   └── tests/
+├── data/synthetic/       Fictional cases and recordings
+├── docs/                 Detailed documentation and screenshots
+├── frontend/src/
+│   ├── components/       Shared interface parts and charts
+│   ├── pages/            One file per screen
+│   └── test/
+└── scripts/              Keys and backups, sample data, evaluations
+```
+
+Your own database and backups go in `data/processed/`, and downloaded speech models in `ai_engine/models/`. Git ignores both.
 
 ## Limitations
 
-- No login or roles. Anyone using the computer can read and change the data, and history entries do not say who made them.
-- Saved text is encrypted, but the key is on the same computer, and case IDs, dates and statuses are readable. Deleted records can remain in earlier backups.
-- Text analysis is keyword matching. It misses context, dialect and unusual spelling, and its accuracy on unseen text has not been measured.
-- Transcription makes mistakes. In a small test with computer-generated voices, 3–7% of Hindi and Hinglish words were wrong. Real speech will be worse, and was not measured.
-- Hindi covers the menu, check-in, support and privacy pages. Reviewer pages are in English, and no fluent speaker has checked the Hindi text.
+- **No login or roles.** Anyone using the computer can read and change the data, and history entries do not say who made them.
+- **Text analysis is phrase matching.** It misses context, sarcasm, dialect and unusual spelling.
+- **Transcription makes mistakes,** and has been measured only with computer-generated voices.
+- **The Hindi text has not been checked by a fluent speaker.** Reviewer pages are in English only.
+- **Encryption has limits.** Case IDs, dates and statuses are readable, and deleted records can remain in earlier backups.
+- **Nothing has been clinically validated.**
 
 ## Possible next steps
 
 - Reviewer accounts and role-based access
+- Evaluation of the text rules on a separate, expert-labelled synthetic dataset
 - Speech evaluation with consenting speakers reading fictional text
-- Evaluation on a separate, expert-labelled synthetic dataset
 - Professional review of the Hindi text
 
-## Author
+## Ethics
 
-**Divya Bharti**, B.Tech — Artificial Intelligence & Data Science · [divya234-hue](https://github.com/divya234-hue)
+The app never diagnoses, scores risk, decides whether someone is safe, or contacts anyone. A person makes every decision, and urgent help must never wait for an AI result. [Ethical guidelines](docs/ethical_guidelines.md) sets out the full principles.
 
-Developed for academic purposes. Any real-world use would need professional oversight, validation, privacy safeguards and institutional approval.
+## Documentation
+
+| Document | Covers |
+|---|---|
+| [Architecture](docs/architecture.md) | Components, data flow, database and design choices |
+| [API](docs/api-documentation.md) | Endpoints, examples and errors |
+| [AI methodology](docs/ai-methodology.md) | Rules, speech pipeline, evaluation and weaknesses |
+| [Security and privacy](docs/security-and-privacy.md) | Encryption, keys, backups, deletion |
+| [Security audit](docs/security-audit.md) | Problems found, fixed and still open |
+| [Ethical guidelines](docs/ethical_guidelines.md) | Principles and limits on use |
+| [Support resource verification](docs/support-resource-verification.md) | Official source for each contact |
+| [Hindi translation review](docs/translation-review.md) | Text awaiting a fluent reviewer |
+| [Original requirements](docs/requirements.md) | Initial goals, including parts not built |
+| [Contributing](CONTRIBUTING.md) | Setup checks, project rules and screenshots |
+
+## Author and disclaimer
+
+**Divya Bharti**, B.Tech in Artificial Intelligence & Data Science · [divya234-hue](https://github.com/divya234-hue)
+
+Developed for academic purposes. Never enter a real person's information. Any real-world use would need professional oversight, clinical and technical validation, privacy safeguards and institutional approval.

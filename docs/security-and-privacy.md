@@ -75,7 +75,7 @@ Stop the backend before restoring. The current database is backed up first, so a
 | Bundled sample text | It is part of the project's source code | Not needed; it is fictional |
 | Possible traces on the disk | SSDs and Windows keep old copies outside the app's control | Full-disk encryption |
 
-**Automatic deletion** is off. Set `SAHAARA_RETENTION_DAYS=30` in `.env` to delete cases and transcripts you added after 30 days without a change. It runs when the backend starts, keeps bundled samples and does not touch backups. To run it once: `python scripts/manage_database.py purge --days 30`.
+**Automatic deletion** is off. Set `SAHAARA_RETENTION_DAYS=30` in `.env` to delete cases and transcripts you added after 30 days without a change. Running an analysis, reviewing a case or correcting a transcript counts as a change. The deletion runs when the backend starts, keeps bundled samples and does not touch backups. To run it once: `python scripts/manage_database.py purge --days 30`.
 
 ## Data collected
 

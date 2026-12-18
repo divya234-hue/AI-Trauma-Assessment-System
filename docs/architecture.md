@@ -5,16 +5,56 @@ This describes the code as it is. For the original goals, including parts not bu
 ## Overview
 
 ```mermaid
-flowchart LR
-    UI[React app] -->|HTTP, JSON| API[FastAPI routes]
-    API --> Services
-    Services --> Rules[Text rules]
-    Services --> Speech[Local speech model]
-    Services --> DB[(SQLite)]
-    Reviewer[Human reviewer] --> UI
+flowchart TD
+    User([User or reviewer]) <--> UI[React frontend]
+    UI <-->|JSON over HTTP| API[FastAPI routes]
+
+    API <--> Services
+    subgraph Services[Application services]
+        Cases[Case management<br/>and human review]
+        Assess[Assessment<br/>original sample endpoints]
+        Quest[Questionnaire]
+        Trans[Transcription]
+        Stats[Analytics]
+        Del[Deletion]
+    end
+
+    Cases --> Explain
+    Assess --> Indicators
+    Quest --> Emotion
+    Trans --> Speech
+    Trans --> Sound
+
+    subgraph Engine[AI engine]
+        Explain[Explainability<br/>evidence and uncertainty]
+        Indicators[Indicator detection]
+        Language[Language detection]
+        Emotion[Emotion-word lists]
+        Speech[Speech to text<br/>local Whisper model]
+        Sound[Audio measurements]
+        Explain --> Indicators
+        Explain --> Language
+        Explain --> Emotion
+    end
+
+    Cases & Trans & Stats & Del <--> Crypto[Encryption layer]
+    Crypto <--> DB[(SQLite<br/>encrypted text)]
 ```
 
-Everything runs on one computer. The only outside connection is the one-time speech model download.
+- **The AI engine never touches the database.** It returns a result, and the service decides whether to store it.
+- **The questionnaire and assessment services store nothing,** so they have no line to the database.
+
+Everything runs on one computer. The app's only outside connection is the one-time speech model download. The optional `/docs` page also loads its scripts from a public CDN.
+
+## Design choices
+
+| Choice | Reason | Cost |
+|---|---|---|
+| Rules instead of a trained text model | Every match can be explained exactly, and no suitable labelled data was available | Misses meaning that is not in the phrase lists |
+| Speech model on the local machine | Recordings never leave the computer | Large download; slow without a GPU |
+| Encrypt single columns, not the whole file | Uses a standard library and still allows filtering and counting | Dates, IDs and statuses stay readable |
+| Corrections stored beside AI output | The original result can always be compared with the human decision | More records per case |
+| SQLite | No server to install | One computer, one user |
 
 ## Layers
 
@@ -24,6 +64,8 @@ Everything runs on one computer. The only outside connection is the one-time spe
 | API client | `frontend/src/api.js` | All requests, error messages and the `useApi` loading hook |
 | Routes | `backend/app/api/routes/` | `assessment.py`: check-in and original sample endpoints. `workspace.py`: everything else |
 | Services | `backend/app/services/` | Workflow rules, queries and calls to the AI engine |
+| Security | `backend/app/security/encryption.py` | Keys, encryption and decryption |
+| Startup | `backend/app/database/` | Connection, backups, migrations and sample cases |
 | Schemas | `backend/app/schemas/` | Request and response validation |
 | Models | `backend/app/models/case.py` | Database tables |
 | AI engine | `ai_engine/` | Text rules and speech processing; knows nothing about HTTP or the database |
@@ -63,7 +105,27 @@ stateDiagram-v2
     reviewed --> in_review
 ```
 
+| Stage | What the reviewer can do |
+|---|---|
+| `pending` | Read the case, run the analysis, add notes, start the review |
+| `in_review` | Also confirm, reject or add indicators, choose support options and write a conclusion |
+| `further_review` | Flagged for a second look; reopen it to continue |
+| `reviewed` | Finished; can be reopened |
+
 Conclusions and corrections can be edited only while a case is in review. Completing a review needs a written human conclusion. AI output never changes a status.
+
+## Support resource workflow
+
+```mermaid
+flowchart LR
+    Review[Reviewer reads<br/>text and evidence] --> Choose[Reviewer chooses<br/>support options]
+    Choose --> Save[(Saved with<br/>the review)]
+    Choose --> Page[Support Resources page]
+    Checkin[Wellbeing check-in] --> Page
+    Page --> Person([A person decides<br/>whether to call])
+```
+
+The analysis never selects or ranks a support option, and the app never contacts a service. The contacts are a fixed list in `frontend/src/supportResources.js`, so the page works even when the backend is down. [Support resource verification](support-resource-verification.md) records the official source for each one.
 
 ## What is stored
 

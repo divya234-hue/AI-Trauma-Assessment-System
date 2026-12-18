@@ -1,10 +1,12 @@
-# Ethical Guidelines
+# Ethical guidelines
 
 ## Purpose and scope
 
-This project is an academic AI-assisted support and triage prototype for trained helpline professionals. It is not a clinical diagnostic tool, an official service, or a clinical product.
+This project is an academic prototype that explores how AI could assist trained helpline professionals. It is not a clinical product, an official service, or affiliated with any government body.
 
-The prototype may organize information and suggest support options for a human professional to consider. It must not replace professional judgment or established helpline procedures.
+These are principles for anyone using or changing the project. The notes marked **In the app** say how the current version applies them.
+
+The prototype may organize information and list support options for a human professional to consider. It must not replace professional judgment or established helpline procedures.
 
 ## No diagnosis or proof
 
@@ -12,19 +14,23 @@ The prototype may organize information and suggest support options for a human p
 - Text indicators, sentiment, pitch, pauses, crying, speech rate, and other audio features are uncertain signals. They cannot prove a person's condition, experiences, truthfulness, or safety.
 - Outputs must describe possible indicators and show the supporting evidence and uncertainty. They must not present model output as fact.
 
-## Experimental Stress Vulnerability Index
+**In the app:** each indicator is shown with its sentence and the reasons for uncertainty. No confidence percentage is shown, because the rules do not produce one.
 
-- The Stress Vulnerability Index (SVI) is an experimental academic score, not a clinical measure.
-- Its thresholds and review categories are not clinically validated. Qualified mental-health professionals would need to evaluate any proposed use before real-world use.
-- A Low, Moderate, High, or Critical label is only an experimental review-priority label. It is not a diagnosis and must not be presented as a judgment about a person.
-- The system must show that a human review is required and must not imply certainty.
+## No risk score
+
+- The system must not assign a severity, risk, or priority level to a person.
+- Any future score would need evaluation by qualified mental-health professionals before real-world use.
+
+**In the app:** the only number is a count of how many of the six indicator types matched. The original plan called this an experimental Stress Vulnerability Index (SVI), and the code still uses that name. The Low, Moderate, High, and Critical labels in that plan were deliberately not built.
 
 ## Human review and urgent help
 
 - A trained human professional must review every assessment before any action is considered.
 - The AI must never decide whether someone is safe, make legal or medical decisions, contact police, or take action on a person's behalf.
-- The AI may suggest support pathways—such as counselling, legal aid, medical assistance, police intervention, witness protection, or emergency support—for a trained professional to consider.
+- Support options such as counselling, legal aid, medical assistance, police, witness protection, or emergency support are for a professional to choose.
 - Urgent help must never wait for an AI result. Professionals must follow applicable helpline procedures and use their judgment.
+
+**In the app:** a review cannot be completed without a written human conclusion. The analysis does not suggest support options; the reviewer selects them.
 
 ## Data restrictions
 
@@ -38,14 +44,15 @@ The prototype may organize information and suggest support options for a human p
 - Show that results are uncertain, experimental, and awaiting human review.
 - Use neutral, non-stigmatizing language. Do not frighten, shame, or label a person based on a model output.
 - Present the evidence behind each indicator so a reviewer can check, correct, or reject it.
-- Do not display a review-priority category as a diagnosis or a determination of immediate safety.
 
 ## Security and accountability
 
 - Keep credentials, passwords, API keys, and `.env` files out of source control.
 - Limit access to project data and keep the prototype local.
-- Record human review and changes where audit logging is available, without storing real victim information.
+- Record human review and changes without storing real victim information.
 - Stop using the prototype if it is being applied outside its synthetic-data academic scope.
+
+**In the app:** saved text is encrypted and actions are recorded with a time. There is no login, so the history does not show who acted. See [Security and privacy](security-and-privacy.md).
 
 ## Limitations
 

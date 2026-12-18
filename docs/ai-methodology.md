@@ -6,11 +6,31 @@ Text analysis is a set of hand-written keyword rules named `sahaara-rules`. No t
 
 ## Text pipeline
 
+```mermaid
+flowchart LR
+    T[Text] --> C[Cleanup] --> L[Language]
+    C --> I[Indicators]
+    C --> E[Emotion-related words]
+    L & I & E --> X[Explanation:<br/>evidence, negation,<br/>uncertainty]
+    X --> H([Human reviewer])
+```
+
 1. **Cleanup** (`nlp/text_preprocessing.py`): Unicode normalization, lowercase, straight apostrophes, word splitting that keeps Hindi vowel signs.
 2. **Language** (`nlp/language_detection.py`): mostly Devanagari words means Hindi. Mixed scripts, or enough common romanized Hindi words, means Hinglish. Other Latin-script text is labelled English, so French or German would be mislabelled.
 3. **Indicators** (`nlp/indicator_detection.py`): exact phrase matches for fear, distress, threat, isolation, helplessness and urgent request.
 4. **Emotion-related words** (`nlp/emotion_analysis.py`): a separate list of distress-related and supportive words. Words near a negation are skipped.
 5. **Explanation** (`assessment/explanation.py`): links each match to its sentence, marks matches that may be negated, and lists reasons for uncertainty.
+
+### Example
+
+For the fictional sentence *“Koi mera peecha karta hai, lekin mujhe darr nahi lagta”* (“someone follows me, but I do not feel afraid”), the engine returns:
+
+| Indicator | Phrase | Possibly negated |
+|---|---|---|
+| threat | peecha | No |
+| fear | darr | Yes, because of *nahi* |
+
+Both are shown to the reviewer. A negated match is marked, not hidden, because the rule can be wrong.
 
 The result includes a count of matched indicator types. It is **not** a severity or risk score.
 

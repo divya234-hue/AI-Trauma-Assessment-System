@@ -17,7 +17,7 @@ Paths below start with `/api/v1`, except `/health`.
 | GET | `/cases/{case_id}` | Case, latest analysis, review and history |
 | DELETE | `/cases/{case_id}` | Permanently delete a case and everything linked to it |
 | POST | `/cases/{case_id}/assessments` | Run and store an analysis |
-| PATCH | `/cases/{case_id}/review` | Change `status`, `conclusion` or `support_pathways` |
+| PATCH | `/cases/{case_id}/review` | Change `status`, `conclusion` or `support_pathways`; see the [allowed stages](architecture.md#review-workflow) |
 | POST | `/cases/{case_id}/review/notes` | Add a note |
 | PUT | `/cases/{case_id}/review/corrections/{indicator}` | Confirm, reject or add an indicator |
 | POST | `/analysis/text` | Analyze text without storing it |
@@ -34,9 +34,15 @@ Paths below start with `/api/v1`, except `/health`.
 
 ### `GET /cases` parameters
 
-`search` (part of a case ID), `language`, `status`, `date_from`, `date_to`, `sort` (`case_id`, `created_at`, `language`, `status`), `order` (`asc`, `desc`), `page`, `page_size` (up to 100).
+`search` (part of a case ID), `language`, `status`, `date_from`, `date_to`, `sort` (`case_id`, `created_at`, `language`, `status`), `order` (`asc`, `desc`), `page`, `page_size` (up to 100). Dates are whole days in UTC.
 
 ## Examples
+
+Check that the backend is running, from PowerShell:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+```
 
 Analyze text:
 
@@ -69,7 +75,7 @@ PATCH /api/v1/cases/SYN-EN-001/review
 {"status": "reviewed", "conclusion": "Discuss legal options.", "support_pathways": ["legal"]}
 ```
 
-`POST /transcriptions` takes form data: `confirm_synthetic=true`, then either `file` or `sample_id`, and optionally `language` (`en`, `hi`, `hinglish`) and `save`.
+`POST /transcriptions` takes form data: `confirm_synthetic=true`, then either `file` or `sample_id`, and optionally `language` (`en`, `hi`, `hinglish`) and `save`. Files can be WAV, MP3, M4A, FLAC, OGG or WebM, up to 10 MB and 120 seconds.
 
 Deleting a case returns status 200 and what was removed:
 
