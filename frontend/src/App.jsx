@@ -1,8 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Route, Routes } from "react-router";
 
 import Layout from "./components/Layout.jsx";
-import { Skeleton } from "./components/ui.jsx";
 import { PreferencesProvider } from "./preferences.jsx";
 import { ToastProvider } from "./toast.jsx";
 import Analysis from "./pages/Analysis.jsx";
@@ -24,24 +23,22 @@ export default function App() {
   return (
     <PreferencesProvider>
       <ToastProvider>
-        <Suspense fallback={<Skeleton rows={4} />}>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<Overview />} />
-              <Route path="cases" element={<Cases />} />
-              <Route path="cases/:caseId" element={<CaseDetail />} />
-              <Route path="analysis" element={<Analysis />} />
-              <Route path="reviews" element={<Reviews />} />
-              <Route path="check-in" element={<CheckIn />} />
-              <Route path="audio" element={<Audio />} />
-              <Route path="analytics" element={<Analytics />} />
-              <Route path="support" element={<Support />} />
-              <Route path="privacy" element={<Privacy />} />
-              <Route path="settings" element={<Settings />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </Suspense>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Overview />} />
+            <Route path="cases" element={<Cases />} />
+            <Route path="cases/:caseId" element={<CaseDetail />} />
+            <Route path="analysis" element={<Analysis />} />
+            <Route path="reviews" element={<Reviews />} />
+            <Route path="check-in" element={<CheckIn />} />
+            <Route path="audio" element={<Audio />} />
+            <Route path="analytics" element={<Analytics />} />
+            <Route path="support" element={<Support />} />
+            <Route path="privacy" element={<Privacy />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
       </ToastProvider>
     </PreferencesProvider>
   );

@@ -63,7 +63,7 @@ Database = Annotated[Session, Depends(get_db)]
 
 def _check_dates(date_from: date | None, date_to: date | None) -> None:
     if date_from and date_to and date_from > date_to:
-        raise HTTPException(422, "date_from must not be after date_to")
+        raise HTTPException(422, "The start date must not be after the end date")
 
 
 @router.get("/system", response_model=SystemResponse, tags=["system"])

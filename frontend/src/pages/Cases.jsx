@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
@@ -42,12 +42,33 @@ export default function Cases() {
     );
 
   // Search after a short pause instead of on every key press.
-  const [search, setSearch] = useState(get("search"));
+  const urlSearch = get("search");
+  const [search, setSearch] = useState(urlSearch);
+  const ownSearch = useRef(urlSearch);
   useEffect(() => {
-    if (search === get("search")) return undefined;
-    const timer = setTimeout(() => update("search", search), 250);
+    // The address changed some other way, such as the menu or Back button.
+    if (urlSearch !== ownSearch.current) {
+      ownSearch.current = urlSearch;
+      setSearch(urlSearch);
+    }
+  }, [urlSearch]);
+  useEffect(() => {
+    if (search === urlSearch) return undefined;
+    const timer = setTimeout(() => {
+      ownSearch.current = search;
+      update("search", search);
+    }, 250);
     return () => clearTimeout(timer);
-  }, [search]);
+    // `params` restarts the timer, so it cannot undo a filter just chosen.
+  }, [search, params]);
+
+  // Deleting cases or an old link can leave the address past the last page.
+  useEffect(() => {
+    const { data } = cases;
+    if (!data || data.page !== page) return;
+    const lastPage = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
+    if (page > lastPage) update("page", String(lastPage));
+  }, [cases.data, page]);
 
   const filtered = FILTERS.some((name) => get(name));
 

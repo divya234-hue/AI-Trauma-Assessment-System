@@ -534,6 +534,17 @@ class DeletionTests(APITestCase):
         self.assertEqual(self.client.get(old).status_code, 404)
         self.assertEqual(self.client.get(recent).status_code, 200)
 
+    def test_running_an_analysis_restarts_the_retention_period(self) -> None:
+        path = self.create_reviewed_case()
+        with Session(self.engine) as session:
+            session.execute(
+                update(Review).values(updated_at=utc_now() - timedelta(days=40))
+            )
+            session.commit()
+        self.assertEqual(self.client.post(f"{path}/assessments").status_code, 201)
+        with Session(self.engine) as session:
+            self.assertEqual(purge_expired(session, 30), (0, 0))
+
     def test_retention_setting_is_validated(self) -> None:
         for value, expected in (("", 0), ("0", 0), ("30", 30)):
             with patch.dict(os.environ, {"DAYS": value}):

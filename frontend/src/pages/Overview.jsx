@@ -149,10 +149,13 @@ export default function Overview() {
         )}
       </Loadable>
       {dashboard.error && (
-        <p className="hint center">
-          <Database size={14} aria-hidden /> No figures are shown while the
-          backend is unavailable.
-        </p>
+        <>
+          <p className="hint center">
+            <Database size={14} aria-hidden /> No figures are shown because they
+            could not be loaded.
+          </p>
+          <SystemHealth system={system} />
+        </>
       )}
     </>
   );

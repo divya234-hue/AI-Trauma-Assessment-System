@@ -73,6 +73,7 @@ const STRINGS = {
     errorTitle: "Something went wrong",
     tryAgain: "Try again",
     errorFailed: "The request could not be completed. Please try again.",
+    errorPage: "This page could not be shown. Please try again.",
     errorOffline: "The app’s server cannot be reached. Check that it is running.",
 
     privacy: "Privacy notice",
@@ -179,6 +180,7 @@ const STRINGS = {
     errorTitle: "कुछ गड़बड़ हो गई",
     tryAgain: "फिर से कोशिश करें",
     errorFailed: "यह काम पूरा नहीं हो सका। कृपया फिर से कोशिश करें।",
+    errorPage: "यह पेज नहीं दिखाया जा सका। कृपया फिर से कोशिश करें।",
     errorOffline: "ऐप के सर्वर से संपर्क नहीं हो पा रहा। देखें कि सर्वर चल रहा है या नहीं।",
 
     privacy: "गोपनीयता सूचना",

@@ -211,6 +211,8 @@ def assess_case(session: Session, case_id: str) -> CaseDetail:
     case.assessments.append(
         Assessment(engine_version=result["engine_version"], result=dict(result))
     )
+    # Counts as a change for "recent cases" and the retention limit.
+    case.review.updated_at = utc_now()
     record_event(
         session,
         "analysis_run",

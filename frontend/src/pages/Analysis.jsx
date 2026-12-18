@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { Save, ScanText } from "lucide-react";
 
@@ -27,6 +27,7 @@ export default function Analysis() {
   const [confirmed, setConfirmed] = useState(false);
   const [analysis, setAnalysis] = useState({ status: "idle" });
   const [saving, setSaving] = useState(false);
+  const latestRun = useRef(0);
 
   // A transcript arrives through the browser history; do not leave it there.
   useEffect(() => {
@@ -36,11 +37,13 @@ export default function Analysis() {
   // A result always belongs to the exact text it was made from.
   const edit = (setter) => (value) => {
     setter(value);
+    latestRun.current += 1; // Ignore an answer that is still on its way.
     setAnalysis({ status: "idle" });
   };
 
   async function analyze(event) {
     event?.preventDefault();
+    const run = ++latestRun.current;
     setAnalysis({ status: "loading" });
     try {
       const result = await api.analyzeText({
@@ -48,9 +51,11 @@ export default function Analysis() {
         text,
         language,
       });
-      setAnalysis({ status: "done", result });
+      if (run === latestRun.current) setAnalysis({ status: "done", result });
     } catch (error) {
-      setAnalysis({ status: "error", message: errorMessage(error) });
+      if (run === latestRun.current) {
+        setAnalysis({ status: "error", message: errorMessage(error) });
+      }
     }
   }
 
@@ -139,7 +144,10 @@ export default function Analysis() {
           )}
           {analysis.status === "loading" && <Skeleton rows={5} />}
           {analysis.status === "error" && (
-            <ErrorState message={analysis.message} onRetry={analyze} />
+            <ErrorState
+              message={analysis.message}
+              onRetry={ready ? analyze : undefined}
+            />
           )}
           {analysis.status === "done" && (
             <AnalysisView result={analysis.result} />

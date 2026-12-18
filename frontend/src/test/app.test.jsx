@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 
@@ -136,6 +136,14 @@ describe("overview", () => {
     await user.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(api.dashboard).toHaveBeenCalledTimes(2));
   });
+
+  it("still shows system health when only the dashboard fails", async () => {
+    api.dashboard.mockRejectedValue(httpError(500, { detail: "Broken" }));
+    api.system.mockResolvedValue({ ...SYSTEM, database: "unavailable" });
+    open("/");
+    expect(await screen.findByText("System health")).toBeInTheDocument();
+    expect(await screen.findByText("Unavailable")).toBeInTheDocument();
+  });
 });
 
 describe("navigation and preferences", () => {
@@ -165,6 +173,24 @@ describe("navigation and preferences", () => {
     open("/nope");
     expect(screen.getByText("Page not found")).toBeInTheDocument();
   });
+
+  it("replaces a crashed page with an error and keeps the menu", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    api.cases.mockResolvedValue({
+      items: [{ ...CASE, review_status: "unknown" }],
+      total: 1,
+      page: 1,
+      page_size: 8,
+    });
+    const user = open("/cases");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "This page could not be shown"
+    );
+    await user.click(screen.getByRole("link", { name: "Support Resources" }));
+    expect(
+      screen.getByRole("heading", { name: "Support Resources" })
+    ).toBeInTheDocument();
+  });
 });
 
 describe("case explorer", () => {
@@ -190,6 +216,34 @@ describe("case explorer", () => {
       expect(api.cases.mock.lastCall[0]).not.toHaveProperty("language")
     );
   });
+
+  it("keeps a filter chosen right after typing, and clears the box from the menu", async () => {
+    api.cases.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 8 });
+    const user = open("/cases");
+    const box = screen.getByLabelText("Search by case ID");
+    await user.type(box, "HI");
+    await user.selectOptions(screen.getByLabelText("Language"), "Hindi");
+    await waitFor(() =>
+      expect(api.cases).toHaveBeenLastCalledWith(
+        expect.objectContaining({ search: "HI", language: "Hindi" })
+      )
+    );
+    await user.click(screen.getByRole("link", { name: "Case Explorer" }));
+    await waitFor(() => expect(box).toHaveValue(""));
+    expect(api.cases.mock.lastCall[0]).not.toHaveProperty("search");
+  });
+
+  it("goes to the last page when the address is past it", async () => {
+    api.cases.mockImplementation(async ({ page }) => ({
+      items: page > 2 ? [] : [CASE],
+      total: 12,
+      page,
+      page_size: 8,
+    }));
+    open("/cases?page=9");
+    expect(await screen.findByText(/page 2 of 2/)).toBeInTheDocument();
+    expect(screen.getByText("SYN-EN-001")).toBeInTheDocument();
+  });
 });
 
 describe("AI analysis", () => {
@@ -207,6 +261,23 @@ describe("AI analysis", () => {
     ).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/Fictional text/), " More.");
+    expect(screen.queryByText("Possibly negated")).not.toBeInTheDocument();
+  });
+
+  it("drops an answer for text that was edited while waiting", async () => {
+    let answer;
+    api.analyzeText.mockReturnValue(
+      new Promise((resolve) => {
+        answer = resolve;
+      })
+    );
+    const user = open("/analysis");
+    await user.type(screen.getByLabelText(/Fictional text/), "I am not afraid.");
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Analyze" }));
+    await user.type(screen.getByLabelText(/Fictional text/), " More.");
+    await act(async () => answer(ANALYSIS));
+    expect(screen.getByText("No result yet")).toBeInTheDocument();
     expect(screen.queryByText("Possibly negated")).not.toBeInTheDocument();
   });
 
@@ -340,6 +411,12 @@ describe("audio", () => {
     expect(api.transcribe.mock.calls[0][0].get("sample_id")).toBe(
       "synthetic_whisper_smoke_test.wav"
     );
+
+    // Without a file there is nothing to retry.
+    await user.selectOptions(screen.getByLabelText("Source"), "upload");
+    expect(
+      screen.queryByRole("button", { name: "Try again" })
+    ).not.toBeInTheDocument();
   });
 });
 

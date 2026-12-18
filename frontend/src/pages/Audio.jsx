@@ -128,14 +128,14 @@ function TranscriptEditor({ machineText, initial, savedId, onSaved }) {
   );
 }
 
-function SavedTranscript({ item, onChanged }) {
+function SavedTranscript({ item, onChanged, onDeleted }) {
   const toast = useToast();
   const [deleting, setDeleting] = useState(false);
 
   async function remove() {
     await api.deleteTranscription(item.id);
     toast(`Transcript ${item.id} was deleted`);
-    onChanged();
+    onDeleted(item.id);
   }
 
   return (
@@ -206,9 +206,20 @@ export default function Audio() {
       const result = await api.transcribe(form);
       setJob({ status: "done", result, id: Date.now() });
       if (result.saved_id) saved.reload();
+      if (!system.data?.speech_model_downloaded) system.reload();
     } catch (error) {
       setJob({ status: "error", message: errorMessage(error) });
     }
+  }
+
+  function forget(id) {
+    saved.reload();
+    // The same transcript may still be open above; it is now unsaved.
+    setJob((current) =>
+      current.result?.saved_id === id
+        ? { ...current, result: { ...current.result, saved_id: null } }
+        : current
+    );
   }
 
   return (
@@ -294,7 +305,10 @@ export default function Audio() {
           )}
           {working && <Skeleton rows={4} />}
           {job.status === "error" && (
-            <ErrorState message={job.message} onRetry={transcribe} />
+            <ErrorState
+              message={job.message}
+              onRetry={ready ? transcribe : undefined}
+            />
           )}
           {job.status === "done" && (
             <div className="stack" key={job.id}>
@@ -337,6 +351,7 @@ export default function Audio() {
                   key={`${item.id}-${item.corrected_at}`}
                   item={item}
                   onChanged={saved.reload}
+                  onDeleted={forget}
                 />
               ))
             )

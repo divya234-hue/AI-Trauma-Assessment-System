@@ -1,6 +1,6 @@
 # Hindi translation review
 
-> **Status: no fluent speaker has checked this text.** Every Hindi string was read and revised with AI help on 18 December 2026. **All 145 strings below need human review** before the app is shown to Hindi-speaking users.
+> **Status: no fluent speaker has checked this text.** Every Hindi string was read and revised with AI help on 18 December 2026. **All 146 strings below need human review** before the app is shown to Hindi-speaking users.
 
 ## What was corrected
 
@@ -97,6 +97,7 @@ A reviewer with experience in trauma support would be the best choice. Record th
 | errorTitle | Something went wrong | कुछ गड़बड़ हो गई |
 | tryAgain | Try again | फिर से कोशिश करें |
 | errorFailed | The request could not be completed. Please try again. | यह काम पूरा नहीं हो सका। कृपया फिर से कोशिश करें। |
+| errorPage | This page could not be shown. Please try again. | यह पेज नहीं दिखाया जा सका। कृपया फिर से कोशिश करें। |
 | errorOffline | The app’s server cannot be reached. Check that it is running. | ऐप के सर्वर से संपर्क नहीं हो पा रहा। देखें कि सर्वर चल रहा है या नहीं। |
 | privacy | Privacy notice | गोपनीयता सूचना |
 | privacyIntro | Sahaara is an academic demonstration that runs on this computer. This page explains what happens to the text and audio you enter. | सहारा एक अकादमिक डेमो है जो इसी कंप्यूटर पर चलता है। यहाँ बताया गया है कि आपके लिखे शब्दों और ऑडियो का क्या होता है। |

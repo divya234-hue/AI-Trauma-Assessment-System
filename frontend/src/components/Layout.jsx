@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import {
   AudioLines,
@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 
 import { usePreferences } from "../preferences.jsx";
+import ErrorBoundary from "./ErrorBoundary.jsx";
+import { Skeleton } from "./ui.jsx";
 
 const NAVIGATION = [
   ["/", "overview", LayoutDashboard],
@@ -123,7 +125,13 @@ export default function Layout() {
         </header>
 
         <main id="content" tabIndex={-1}>
-          <Outlet />
+          {/* Inside the layout, so the menu stays usable; the key clears an
+              error when another page is opened. */}
+          <ErrorBoundary key={pathname}>
+            <Suspense fallback={<Skeleton rows={4} />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
 
         <footer>
