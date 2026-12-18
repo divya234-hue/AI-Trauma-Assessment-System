@@ -1,0 +1,380 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router";
+import { ArrowLeft, Check, Plus, RefreshCw, ScanText, X } from "lucide-react";
+
+import { api, errorMessage, useApi } from "../api.js";
+import AnalysisView from "../components/AnalysisView.jsx";
+import { ActivityList, SOURCE_LABELS } from "../components/CaseParts.jsx";
+import {
+  Card,
+  Checkbox,
+  EmptyState,
+  Field,
+  Loadable,
+  StatusBadge,
+  formatDateTime,
+  humanize,
+} from "../components/ui.jsx";
+import { CATEGORY_LABELS } from "../supportResources.js";
+import { useToast } from "../toast.jsx";
+
+const PATHWAYS = [
+  "counselling",
+  "legal",
+  "medical",
+  "police",
+  "witness_protection",
+  "emergency",
+];
+
+function CorrectionPanel({ detail, indicatorNames, run, busy }) {
+  const [reason, setReason] = useState("");
+  const [missed, setMissed] = useState("");
+  const editable = detail.review.status === "in_review";
+  const detected = Object.keys(
+    detail.latest_assessment?.result.indicators ?? {}
+  );
+  const addable = indicatorNames.filter((name) => !detected.includes(name));
+
+  const correct = (indicator, decision) =>
+    run(
+      () =>
+        api.correctIndicator(detail.case_id, indicator, { decision, reason }),
+      "Correction saved"
+    ).then((saved) => {
+      if (saved) {
+        setReason("");
+        setMissed("");
+      }
+    });
+
+  return (
+    <>
+      <h3>Your corrections</h3>
+      {detail.review.corrections.length === 0 && (
+        <p className="hint">No corrections recorded.</p>
+      )}
+      <ul>
+        {detail.review.corrections.map((item) => (
+          <li key={item.indicator}>
+            <strong>{humanize(item.indicator)}</strong>: {item.decision} by
+            reviewer{item.reason && ` (${item.reason})`}
+          </li>
+        ))}
+      </ul>
+      {editable && (
+        <>
+          <Field label="Reason for the next correction (optional)">
+            <input
+              value={reason}
+              maxLength={2000}
+              onChange={(event) => setReason(event.target.value)}
+            />
+          </Field>
+          {detected.map((name) => (
+            <div className="indicator-head" key={name}>
+              <span>{humanize(name)}</span>
+              <span className="actions">
+                <button
+                  className="button small"
+                  disabled={busy}
+                  onClick={() => correct(name, "confirmed")}
+                  aria-label={`Confirm ${humanize(name)}`}
+                >
+                  <Check size={14} aria-hidden /> Confirm
+                </button>
+                <button
+                  className="button small"
+                  disabled={busy}
+                  onClick={() => correct(name, "rejected")}
+                  aria-label={`Reject ${humanize(name)}`}
+                >
+                  <X size={14} aria-hidden /> Reject
+                </button>
+              </span>
+            </div>
+          ))}
+          <div className="inline-form">
+            <Field label="Add an indicator the AI missed">
+              <select
+                value={missed}
+                onChange={(event) => setMissed(event.target.value)}
+              >
+                <option value="">Choose…</option>
+                {addable.map((name) => (
+                  <option key={name} value={name}>
+                    {humanize(name)}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <button
+              className="button"
+              disabled={busy || !missed}
+              onClick={() => correct(missed, "added")}
+            >
+              <Plus size={16} aria-hidden /> Add
+            </button>
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
+function ReviewPanel({ detail, indicatorNames, run, busy }) {
+  const { review, allowed_statuses: allowed } = detail;
+  const [conclusion, setConclusion] = useState(review.conclusion);
+  const [pathways, setPathways] = useState(review.support_pathways);
+  const [note, setNote] = useState("");
+  const editable = review.status === "in_review";
+
+  const update = (data, message) =>
+    run(() => api.updateReview(detail.case_id, data), message);
+  const draft = { conclusion, support_pathways: pathways };
+
+  return (
+    <Card
+      title="Human review"
+      hint="Kept separate from the AI output"
+      actions={<StatusBadge status={review.status} />}
+      className="human"
+    >
+      {!editable && (
+        <button
+          className="button primary"
+          disabled={busy}
+          onClick={() => update({ status: "in_review" }, "Review opened")}
+        >
+          {review.status === "pending" ? "Start review" : "Reopen review"}
+        </button>
+      )}
+
+      <CorrectionPanel
+        detail={detail}
+        indicatorNames={indicatorNames}
+        run={run}
+        busy={busy}
+      />
+
+      <h3>Your conclusion</h3>
+      {editable ? (
+        <>
+          <Field
+            label="Conclusion in your own words"
+            hint="Required to complete the review"
+          >
+            <textarea
+              value={conclusion}
+              maxLength={2000}
+              onChange={(event) => setConclusion(event.target.value)}
+            />
+          </Field>
+          <fieldset>
+            <legend>Support options to discuss (your choice, not AI)</legend>
+            {PATHWAYS.map((value) => (
+              <Checkbox
+                key={value}
+                checked={pathways.includes(value)}
+                onChange={(checked) =>
+                  setPathways((list) =>
+                    checked
+                      ? [...list, value]
+                      : list.filter((item) => item !== value)
+                  )
+                }
+              >
+                {CATEGORY_LABELS[value].en}
+              </Checkbox>
+            ))}
+          </fieldset>
+          <div className="actions">
+            <button
+              className="button"
+              disabled={busy}
+              onClick={() => update(draft, "Draft saved")}
+            >
+              Save draft
+            </button>
+            <button
+              className="button"
+              disabled={busy || !allowed.includes("further_review")}
+              onClick={() =>
+                update(
+                  { ...draft, status: "further_review" },
+                  "Further review requested"
+                )
+              }
+            >
+              Request further review
+            </button>
+            <button
+              className="button primary"
+              disabled={busy || !conclusion.trim()}
+              onClick={() =>
+                update({ ...draft, status: "reviewed" }, "Review completed")
+              }
+            >
+              Approve and complete
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="prose">{review.conclusion || "Not written yet."}</p>
+          {review.support_pathways.length > 0 && (
+            <p className="hint">
+              Support options:{" "}
+              {review.support_pathways
+                .map((value) => CATEGORY_LABELS[value].en)
+                .join(", ")}{" "}
+              (<Link to="/support">see contacts</Link>)
+            </p>
+          )}
+          {review.completed_at && (
+            <p className="hint">
+              Completed {formatDateTime(review.completed_at)}
+            </p>
+          )}
+        </>
+      )}
+
+      <h3>Reviewer notes</h3>
+      {review.notes.length === 0 && <p className="hint">No notes yet.</p>}
+      <ul>
+        {review.notes.map((item) => (
+          <li key={item.id}>
+            {item.text} <small>{formatDateTime(item.created_at)}</small>
+          </li>
+        ))}
+      </ul>
+      <form
+        className="inline-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          run(() => api.addNote(detail.case_id, note), "Note added").then(
+            (saved) => saved && setNote("")
+          );
+        }}
+      >
+        <Field label="Add a note">
+          <input
+            value={note}
+            maxLength={2000}
+            onChange={(event) => setNote(event.target.value)}
+          />
+        </Field>
+        <button className="button" disabled={busy || !note.trim()}>
+          Add note
+        </button>
+      </form>
+      <p className="hint">
+        This prototype has no login, so entries show a time but not who wrote
+        them.
+      </p>
+    </Card>
+  );
+}
+
+export default function CaseDetail() {
+  const { caseId } = useParams();
+  const state = useApi(() => api.case(caseId), caseId);
+  const system = useApi(api.system);
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+
+  // Run a change, show its outcome, and use the case it returns.
+  async function run(action, message) {
+    setBusy(true);
+    try {
+      state.setData(await action());
+      toast(message);
+      return true;
+    } catch (error) {
+      toast(errorMessage(error), "error");
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <Link className="back" to="/cases">
+        <ArrowLeft size={16} aria-hidden /> Case Explorer
+      </Link>
+      <Loadable state={state} rows={6}>
+        {(detail) => (
+          <>
+            <div className="page-header">
+              <div>
+                <h1>{detail.case_id}</h1>
+                <p>
+                  {detail.language} · {SOURCE_LABELS[detail.source]} ·{" "}
+                  {detail.data_label} data · added{" "}
+                  {formatDateTime(detail.created_at)}
+                </p>
+              </div>
+              <StatusBadge status={detail.review_status} />
+            </div>
+            <div className="grid two">
+              <div className="stack">
+                <Card title="Case text" hint="Fictional">
+                  <p className="prose">{detail.text}</p>
+                </Card>
+                <Card
+                  title="AI observations"
+                  className="ai"
+                  hint={
+                    detail.latest_assessment
+                      ? `Analysis ${detail.assessment_count}, run ${formatDateTime(
+                          detail.latest_assessment.created_at
+                        )}`
+                      : "Not run yet"
+                  }
+                  actions={
+                    <button
+                      className={`button ${detail.latest_assessment ? "" : "primary"}`}
+                      disabled={busy}
+                      onClick={() =>
+                        run(() => api.assessCase(caseId), "Analysis saved")
+                      }
+                    >
+                      {detail.latest_assessment ? (
+                        <RefreshCw size={16} aria-hidden />
+                      ) : (
+                        <ScanText size={16} aria-hidden />
+                      )}
+                      {detail.latest_assessment ? "Run again" : "Run analysis"}
+                    </button>
+                  }
+                >
+                  {detail.latest_assessment ? (
+                    <AnalysisView result={detail.latest_assessment.result} />
+                  ) : (
+                    <EmptyState title="No analysis yet">
+                      Run the rule-based analysis to see possible indicators
+                      with their evidence.
+                    </EmptyState>
+                  )}
+                </Card>
+              </div>
+              <div className="stack">
+                <ReviewPanel
+                  key={detail.case_id}
+                  detail={detail}
+                  indicatorNames={system.data?.indicator_names ?? []}
+                  run={run}
+                  busy={busy}
+                />
+                <Card title="History" hint="Stored audit trail, newest first">
+                  <ActivityList items={detail.history} />
+                </Card>
+              </div>
+            </div>
+          </>
+        )}
+      </Loadable>
+    </>
+  );
+}

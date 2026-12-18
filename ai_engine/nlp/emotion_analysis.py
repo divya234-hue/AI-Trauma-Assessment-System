@@ -2,7 +2,7 @@
 
 from typing import Literal, TypedDict
 
-from ai_engine.nlp.text_preprocessing import tokenize_text
+from ai_engine.nlp.text_preprocessing import NEGATIONS, tokenize_text
 
 
 class EmotionCue(TypedDict):
@@ -40,12 +40,6 @@ _CUE_PHRASES: dict[str, dict[str, tuple[str, ...]]] = {
     },
 }
 
-_NEGATIONS = {
-    "not", "never", "no", "don't", "doesn't", "didn't", "नहीं", "नही",
-    "न", "मत", "nahi", "nahin", "mat",
-}
-
-
 def analyze_emotion_cues(text: str) -> EmotionAnalysis:
     """Extract literal emotion-related words, skipping nearby simple negations."""
     tokens = tokenize_text(text)
@@ -80,7 +74,7 @@ def analyze_emotion_cues(text: str) -> EmotionAnalysis:
             context_after = tokens[end : end + 2]
             matched_text = " ".join(tokens[index:end])
             if (
-                not _NEGATIONS.intersection(context_before + context_after)
+                not NEGATIONS.intersection(context_before + context_after)
                 and matched_text not in seen
             ):
                 evidence.append(matched_text)

@@ -1,0 +1,72 @@
+import { Link } from "react-router";
+
+import { EmptyState, StatusBadge, formatDateTime, humanize } from "./ui.jsx";
+
+export const SOURCE_LABELS = {
+  bundled: "Bundled sample",
+  user_created: "Entered in app",
+};
+
+export function CaseTable({ cases }) {
+  return (
+    <ul className="case-list">
+      {cases.map((item) => (
+        <li key={item.case_id}>
+          <Link to={`/cases/${item.case_id}`}>
+            <span className="case-main">
+              <strong>{item.case_id}</strong>
+              <small>
+                {item.language} · {SOURCE_LABELS[item.source]} · added{" "}
+                {formatDateTime(item.created_at)}
+              </small>
+            </span>
+            <span className="badge">
+              {item.analyzed ? "Analyzed" : "Not analyzed"}
+            </span>
+            <StatusBadge status={item.review_status} />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const ACTIONS = {
+  case_created: "Case created",
+  analysis_run: "AI analysis run",
+  status_changed: "Review status changed",
+  conclusion_saved: "Human conclusion saved",
+  note_added: "Reviewer note added",
+  indicator_corrected: "Indicator corrected",
+  transcription_saved: "Transcription saved",
+  transcription_corrected: "Transcription corrected",
+};
+
+export function ActivityList({ items, showCase = false }) {
+  if (items.length === 0) {
+    return (
+      <EmptyState title="No activity yet">
+        Analyses, reviews and corrections will appear here.
+      </EmptyState>
+    );
+  }
+  return (
+    <ol className="timeline">
+      {items.map((item) => (
+        <li key={item.id}>
+          <strong>{ACTIONS[item.action] ?? humanize(item.action)}</strong>
+          {showCase && item.case_id && (
+            <>
+              {" "}
+              <Link to={`/cases/${item.case_id}`}>{item.case_id}</Link>
+            </>
+          )}
+          {item.detail && <span> · {humanize(item.detail)}</span>}
+          <time dateTime={item.created_at}>
+            {formatDateTime(item.created_at)}
+          </time>
+        </li>
+      ))}
+    </ol>
+  );
+}

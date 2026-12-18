@@ -1,5 +1,6 @@
 """Synthetic sample assessments and transient wellbeing questionnaire routes."""
 
+import logging
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, status
@@ -29,6 +30,8 @@ from backend.app.services.questionnaire_service import (
     get_questionnaire_follow_ups,
 )
 
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/assessments", tags=["assessments"])
 
@@ -122,13 +125,28 @@ def submit_wellbeing_questionnaire(
 @router.post(
     "/transcriptions/synthetic",
     response_model=TranscriptionResponse,
-    responses={422: {"description": "Only bundled synthetic audio is supported"}},
+    responses={
+        422: {"description": "Only bundled synthetic audio is supported"},
+        503: {"description": "Local transcription is unavailable"},
+    },
 )
 def transcribe_synthetic_sample(
     request: SyntheticTranscriptionRequest,
 ) -> TranscriptionResult:
     """Transcribe one bundled recording locally; never accepts arbitrary uploads."""
-    return transcribe_audio(
-        SYNTHETIC_AUDIO_DIR / request.audio_id,
-        language=request.language,
-    )
+    try:
+        return transcribe_audio(
+            SYNTHETIC_AUDIO_DIR / request.audio_id,
+            language=request.language,
+        )
+    except (OSError, RuntimeError, ValueError) as error:
+        # Missing audio, failed model download/load, or undecodable audio.
+        logger.exception("Synthetic transcription failed")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=(
+                "Transcription failed and no transcript was produced. "
+                "The first run needs internet access to download the "
+                "local speech model."
+            ),
+        ) from error

@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal, TypedDict
 
+import numpy as np
 from faster_whisper import WhisperModel
 
 
@@ -60,6 +61,11 @@ def _validate_synthetic_audio_path(audio_path: str | Path) -> Path:
     return path
 
 
+def is_model_downloaded() -> bool:
+    """Report whether the speech model is already cached, without loading it."""
+    return any(MODEL_CACHE_DIR.glob(f"*whisper-{MODEL_SIZE}/snapshots/*/model.bin"))
+
+
 def transcribe_audio(
     audio_path: str | Path,
     language: str | None = None,
@@ -70,14 +76,28 @@ def transcribe_audio(
     for automatic detection. Hinglish transcription is not guaranteed.
     """
     path = _validate_synthetic_audio_path(audio_path)
+    return _transcribe(str(path), language)
 
+
+def transcribe_samples(
+    samples: np.ndarray,
+    language: str | None = None,
+) -> TranscriptionResult:
+    """Transcribe already-decoded 16 kHz mono synthetic audio."""
+    return _transcribe(samples, language)
+
+
+def _transcribe(
+    source: str | np.ndarray,
+    language: str | None,
+) -> TranscriptionResult:
     if language is not None:
         language = language.strip().lower()
         if language not in SUPPORTED_LANGUAGES:
             raise ValueError("language must be 'en', 'hi', or None for auto-detection")
 
     segments, info = _load_model().transcribe(
-        str(path),
+        source,
         language=language,
         task="transcribe",
     )

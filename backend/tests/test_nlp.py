@@ -2,8 +2,10 @@ import json
 import unittest
 from pathlib import Path
 
+from ai_engine.assessment.explanation import analyze_text, split_sentences
 from ai_engine.nlp.indicator_detection import detect_indicators
 from ai_engine.nlp.emotion_analysis import analyze_emotion_cues
+from ai_engine.nlp.language_detection import detect_language
 from ai_engine.nlp.text_preprocessing import normalize_text, tokenize_text
 
 
@@ -17,6 +19,12 @@ class TextPreprocessingTests(unittest.TestCase):
     def test_tokenize_text_preserves_english_negation(self) -> None:
         self.assertEqual(
             tokenize_text("I don't feel afraid."),
+            ["i", "don't", "feel", "afraid"],
+        )
+
+    def test_curly_apostrophe_is_treated_like_a_straight_one(self) -> None:
+        self.assertEqual(
+            tokenize_text("I don’t feel afraid."),
             ["i", "don't", "feel", "afraid"],
         )
 
@@ -88,11 +96,38 @@ class EmotionAnalysisTests(unittest.TestCase):
             [{"category": "distress_related", "evidence": ["उदास"]}],
         )
 
+    def test_negated_supportive_words_are_not_reported_as_supportive(self) -> None:
+        for text in ("I don’t feel safe.", "I can't feel safe.", "This isn't okay."):
+            with self.subTest(text=text):
+                self.assertEqual(analyze_emotion_cues(text)["cues"], [])
+
     def test_no_cues_does_not_claim_wellbeing(self) -> None:
         result = analyze_emotion_cues("The weather is clear.")
 
         self.assertEqual(result["cues"], [])
         self.assertIn("absence of a cue does not indicate wellbeing", result["limitations"])
+
+
+class ExplanationTests(unittest.TestCase):
+    def test_splits_english_and_hindi_sentences(self) -> None:
+        self.assertEqual(
+            split_sentences("मुझे डर है। Help me!\nOk"),
+            ["मुझे डर है।", "Help me!", "Ok"],
+        )
+
+    def test_identifies_dataset_and_unknown_languages(self) -> None:
+        dataset_path = PROJECT_ROOT / "data" / "synthetic" / "sample_cases.json"
+        dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+        examples = [(case["text"], case["language"]) for case in dataset["cases"]]
+        examples += [("", "Undetermined"), ("Привет мир", "Undetermined")]
+        for text, expected in examples:
+            with self.subTest(text=text):
+                self.assertEqual(detect_language(text)["language"], expected)
+
+    def test_no_match_is_not_described_as_safe(self) -> None:
+        result = analyze_text("The weather is clear today.")
+        self.assertEqual(result["evidence"], [])
+        self.assertIn("not evidence that the person is well", result["summary"])
 
 
 if __name__ == "__main__":

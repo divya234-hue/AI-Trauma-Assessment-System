@@ -7,7 +7,7 @@ from backend.app.main import app
 from ai_engine.speech.speech_to_text import SYNTHETIC_AUDIO_DIR
 
 
-client = TestClient(app)
+client = TestClient(app, base_url="http://localhost")
 
 
 class AssessmentAPITests(unittest.TestCase):
@@ -23,6 +23,24 @@ class AssessmentAPITests(unittest.TestCase):
                 "human_review_required": True,
             },
         )
+
+    def test_cors_allows_only_the_local_frontend(self) -> None:
+        for origin, allowed in (
+            ("http://localhost:5173", "http://localhost:5173"),
+            ("https://example.com", None),
+        ):
+            with self.subTest(origin=origin):
+                response = client.options(
+                    "/api/v1/assessments/questionnaire/assess",
+                    headers={
+                        "Origin": origin,
+                        "Access-Control-Request-Method": "POST",
+                        "Access-Control-Request-Headers": "content-type",
+                    },
+                )
+                self.assertEqual(
+                    response.headers.get("access-control-allow-origin"), allowed
+                )
 
     def test_lists_only_synthetic_case_identifiers(self) -> None:
         response = client.get("/api/v1/assessments/synthetic-cases")
@@ -173,6 +191,22 @@ class AssessmentAPITests(unittest.TestCase):
             SYNTHETIC_AUDIO_DIR / "synthetic_hindi_whisper_smoke_test.wav",
             language="hi",
         )
+
+    def test_transcription_failure_is_reported_without_internal_details(self) -> None:
+        with (
+            patch(
+                "backend.app.api.routes.assessment.transcribe_audio",
+                side_effect=RuntimeError("internal model path"),
+            ),
+            self.assertLogs("backend.app.api.routes.assessment", "ERROR"),
+        ):
+            response = client.post(
+                "/api/v1/assessments/transcriptions/synthetic",
+                json={"audio_id": "synthetic_whisper_smoke_test.wav"},
+            )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertNotIn("internal model path", response.text)
 
     def test_synthetic_transcription_route_rejects_arbitrary_audio_path(self) -> None:
         response = client.post(

@@ -7,12 +7,9 @@ from sqlalchemy import URL, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from sqlalchemy.pool import ConnectionPoolEntry
 
-from backend.app.config import PROJECT_ROOT
+from backend.app.config import DATABASE_PATH
 
 
-DATABASE_PATH = (
-    PROJECT_ROOT / "data" / "processed" / "assessment.sqlite3"
-)
 DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 engine = create_engine(

@@ -1,0 +1,285 @@
+"""Case storage, rule-based assessment and the human review workflow."""
+
+from datetime import date, datetime, time
+from typing import Literal
+
+from sqlalchemy import Select, func, select
+from sqlalchemy.orm import Session
+
+from ai_engine.assessment.explanation import TextAnalysis, analyze_text
+from backend.app.models import (
+    Assessment,
+    AuditEvent,
+    Case,
+    IndicatorCorrection,
+    Review,
+    ReviewNote,
+)
+from backend.app.models.case import utc_now
+from backend.app.schemas.workspace import (
+    ActivityItem,
+    AssessmentRecord,
+    CaseCreate,
+    CaseDetail,
+    CaseListItem,
+    CasePage,
+    CorrectionUpdate,
+    ReviewRecord,
+    ReviewUpdate,
+    TextAnalysisRequest,
+)
+
+
+ALLOWED_TRANSITIONS: dict[str, tuple[str, ...]] = {
+    "pending": ("in_review",),
+    "in_review": ("reviewed", "further_review"),
+    "further_review": ("in_review",),
+    "reviewed": ("in_review",),
+}
+
+SortField = Literal["case_id", "created_at", "language", "status"]
+
+
+class CaseNotFoundError(LookupError):
+    """No stored case has the requested ID."""
+
+
+class ReviewConflictError(ValueError):
+    """The change is not valid in the review's current state."""
+
+
+def record_event(
+    session: Session, action: str, detail: str = "", case: Case | None = None
+) -> None:
+    session.add(AuditEvent(case=case, action=action, detail=detail))
+
+
+def to_activity(event: AuditEvent) -> ActivityItem:
+    return ActivityItem(
+        id=event.id,
+        case_id=event.case.case_id if event.case else None,
+        action=event.action,
+        detail=event.detail,
+        created_at=event.created_at,
+    )
+
+
+def day_range(column, date_from: date | None, date_to: date | None) -> list:
+    """Inclusive UTC-day conditions for a timestamp column."""
+    conditions = []
+    if date_from:
+        conditions.append(column >= datetime.combine(date_from, time.min))
+    if date_to:
+        # End of day rather than "next day", which overflows for date.max.
+        conditions.append(column <= datetime.combine(date_to, time.max))
+    return conditions
+
+
+def _get_case(session: Session, case_id: str) -> Case:
+    case = session.scalar(select(Case).where(Case.case_id == case_id))
+    if case is None:
+        raise CaseNotFoundError(case_id)
+    return case
+
+
+def _list_fields(case: Case, status: str, analyzed: bool) -> dict:
+    return {
+        "case_id": case.case_id,
+        "language": case.language,
+        "source": case.source,
+        "data_label": case.data_label,
+        "created_at": case.created_at,
+        "review_status": status,
+        "analyzed": analyzed,
+    }
+
+
+def _case_rows() -> Select:
+    return select(Case, Review.status, Case.assessments.any()).join(Case.review)
+
+
+def list_cases(
+    session: Session,
+    *,
+    search: str = "",
+    language: str | None = None,
+    status: str | None = None,
+    date_from: date | None = None,
+    date_to: date | None = None,
+    sort: SortField = "case_id",
+    descending: bool = False,
+    page: int = 1,
+    page_size: int = 10,
+) -> CasePage:
+    conditions = day_range(Case.created_at, date_from, date_to)
+    if search:
+        conditions.append(Case.case_id.icontains(search, autoescape=True))
+    if language:
+        conditions.append(Case.language == language)
+    if status:
+        conditions.append(Review.status == status)
+
+    total = session.scalar(
+        select(func.count(Case.id)).join(Case.review).where(*conditions)
+    )
+    column = Review.status if sort == "status" else getattr(Case, sort)
+    rows = session.execute(
+        _case_rows()
+        .where(*conditions)
+        .order_by(column.desc() if descending else column, Case.id)
+        .limit(page_size)
+        .offset((page - 1) * page_size)
+    )
+    return CasePage(
+        items=[CaseListItem(**_list_fields(*row)) for row in rows],
+        total=total or 0,
+        page=page,
+        page_size=page_size,
+    )
+
+
+def recent_cases(session: Session, limit: int = 5) -> list[CaseListItem]:
+    rows = session.execute(
+        _case_rows().order_by(Review.updated_at.desc(), Case.id).limit(limit)
+    )
+    return [CaseListItem(**_list_fields(*row)) for row in rows]
+
+
+def get_case_detail(session: Session, case_id: str) -> CaseDetail:
+    case = _get_case(session, case_id)
+    latest = case.assessments[-1] if case.assessments else None
+    return CaseDetail(
+        **_list_fields(case, case.review.status, latest is not None),
+        text=case.text,
+        latest_assessment=(
+            AssessmentRecord.model_validate(latest) if latest else None
+        ),
+        assessment_count=len(case.assessments),
+        review=ReviewRecord.model_validate(case.review),
+        allowed_statuses=list(ALLOWED_TRANSITIONS[case.review.status]),
+        history=[to_activity(event) for event in reversed(case.audit_events)],
+    )
+
+
+def create_case(session: Session, payload: CaseCreate) -> CaseDetail:
+    case = Case(
+        case_id="pending",
+        language=payload.language,
+        text=payload.text,
+        source="user_created",
+        review=Review(),
+    )
+    session.add(case)
+    session.flush()
+    # The primary key makes the public ID unique without a retry loop.
+    case.case_id = f"SYN-USR-{case.id:04d}"
+    record_event(session, "case_created", case=case)
+    session.commit()
+    return get_case_detail(session, case.case_id)
+
+
+def analyze_submission(payload: TextAnalysisRequest) -> TextAnalysis:
+    result = analyze_text(payload.text)
+    detected = result["language"]["language"]
+    if payload.language not in ("auto", detected):
+        result["uncertainty"].append(
+            f"You selected {payload.language}, but the text was identified as "
+            f"{detected}. The same keyword list covers all three languages."
+        )
+    return result
+
+
+def assess_case(session: Session, case_id: str) -> CaseDetail:
+    case = _get_case(session, case_id)
+    result = analyze_text(case.text)
+    case.assessments.append(
+        Assessment(engine_version=result["engine_version"], result=dict(result))
+    )
+    record_event(
+        session,
+        "analysis_run",
+        f"{result['engine_name']} {result['engine_version']}",
+        case,
+    )
+    session.commit()
+    return get_case_detail(session, case_id)
+
+
+def update_review(
+    session: Session, case_id: str, payload: ReviewUpdate
+) -> CaseDetail:
+    case = _get_case(session, case_id)
+    review = case.review
+
+    if payload.conclusion is not None or payload.support_pathways is not None:
+        if review.status != "in_review":
+            raise ReviewConflictError(
+                "Start or reopen the review before editing its conclusion"
+            )
+        if payload.conclusion is not None:
+            review.conclusion = payload.conclusion
+        if payload.support_pathways is not None:
+            review.support_pathways = sorted(set(payload.support_pathways))
+        record_event(session, "conclusion_saved", case=case)
+
+    if payload.status is not None:
+        if payload.status not in ALLOWED_TRANSITIONS[review.status]:
+            raise ReviewConflictError(
+                f"A review cannot move from {review.status} to {payload.status}"
+            )
+        if payload.status == "reviewed" and not review.conclusion:
+            raise ReviewConflictError(
+                "Write a human conclusion before completing the review"
+            )
+        record_event(
+            session, "status_changed", f"{review.status} to {payload.status}", case
+        )
+        review.status = payload.status
+        review.completed_at = utc_now() if payload.status == "reviewed" else None
+
+    review.updated_at = utc_now()
+    session.commit()
+    return get_case_detail(session, case_id)
+
+
+def add_note(session: Session, case_id: str, text: str) -> CaseDetail:
+    case = _get_case(session, case_id)
+    case.review.notes.append(ReviewNote(text=text))
+    case.review.updated_at = utc_now()
+    record_event(session, "note_added", case=case)
+    session.commit()
+    return get_case_detail(session, case_id)
+
+
+def correct_indicator(
+    session: Session, case_id: str, indicator: str, payload: CorrectionUpdate
+) -> CaseDetail:
+    case = _get_case(session, case_id)
+    review = case.review
+    if review.status != "in_review":
+        raise ReviewConflictError(
+            "Start or reopen the review before correcting indicators"
+        )
+    detected = bool(
+        case.assessments and indicator in case.assessments[-1].result["indicators"]
+    )
+    if detected == (payload.decision == "added"):
+        raise ReviewConflictError(
+            "Detected indicators can be confirmed or rejected; "
+            "undetected ones can be added"
+        )
+
+    correction = next(
+        (item for item in review.corrections if item.indicator == indicator), None
+    )
+    if correction is None:
+        correction = IndicatorCorrection(indicator=indicator)
+        review.corrections.append(correction)
+    correction.decision = payload.decision
+    correction.reason = payload.reason
+    correction.updated_at = review.updated_at = utc_now()
+    record_event(
+        session, "indicator_corrected", f"{indicator}: {payload.decision}", case
+    )
+    session.commit()
+    return get_case_detail(session, case_id)

@@ -46,6 +46,15 @@ def extract_audio_features(
     """
     path = _validate_synthetic_audio_path(audio_path)
     audio, sample_rate = librosa.load(path, sr=None, mono=True)
+    return measure_signal(audio, sample_rate, reviewed_transcript)
+
+
+def measure_signal(
+    audio: np.ndarray,
+    sample_rate: float,
+    reviewed_transcript: str | None = None,
+) -> AudioFeatureResult:
+    """Measure already-decoded mono samples; see extract_audio_features."""
     if audio.size == 0:
         raise ValueError("audio file contains no decodable samples")
 

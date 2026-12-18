@@ -1,5 +1,7 @@
 # Project Requirements
 
+> These are the original goals, not a description of the finished app. Login and roles (FR-15) are not built, and the risk categories in FR-09 are deliberately left out. See [architecture.md](architecture.md) for what exists.
+
 ## 1. Purpose
 
 Build a zero-cost, local-first academic prototype that helps trained helpline professionals organize fictional case information and review possible support pathways. It is not a clinical diagnostic tool and is not intended for deployment in a real helpline.

@@ -1,0 +1,250 @@
+"""Cases, human review, analysis, transcription and analytics routes."""
+
+import logging
+from datetime import date
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from ai_engine.assessment.explanation import (
+    ENGINE_NAME,
+    ENGINE_VERSION,
+    TextAnalysis,
+)
+from ai_engine.speech.audio_decoding import (
+    MAX_DURATION_SECONDS,
+    MAX_UPLOAD_BYTES,
+    AudioValidationError,
+)
+from ai_engine.speech.speech_to_text import MODEL_SIZE, is_model_downloaded
+from backend.app.config import APP_VERSION
+from backend.app.database.connection import get_db
+from backend.app.schemas.workspace import (
+    INDICATOR_NAMES,
+    AnalyticsResponse,
+    CaseCreate,
+    CaseDetail,
+    CaseLanguage,
+    CasePage,
+    CorrectionUpdate,
+    DashboardResponse,
+    NoteCreate,
+    ReviewStatus,
+    ReviewUpdate,
+    SystemResponse,
+    TextAnalysisRequest,
+    TranscriptionCorrection,
+    TranscriptionRecord,
+    TranscriptionResult,
+)
+from backend.app.services import (
+    analytics_service,
+    case_service,
+    transcription_service,
+)
+
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter()
+Database = Annotated[Session, Depends(get_db)]
+
+
+def _check_dates(date_from: date | None, date_to: date | None) -> None:
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(422, "date_from must not be after date_to")
+
+
+@router.get("/system", response_model=SystemResponse, tags=["system"])
+def get_system(session: Database) -> SystemResponse:
+    try:
+        session.execute(text("SELECT 1 FROM cases LIMIT 1"))
+        database = "ok"
+    except SQLAlchemyError:
+        logger.exception("Database health check failed")
+        database = "unavailable"
+    return SystemResponse(
+        app_version=APP_VERSION,
+        data_mode="synthetic_only",
+        assessment_mode="non_diagnostic",
+        database=database,
+        engine_name=ENGINE_NAME,
+        engine_version=ENGINE_VERSION,
+        indicator_names=INDICATOR_NAMES,
+        speech_model=f"faster-whisper {MODEL_SIZE}",
+        speech_model_downloaded=is_model_downloaded(),
+        max_upload_mb=MAX_UPLOAD_BYTES // (1024 * 1024),
+        max_audio_seconds=MAX_DURATION_SECONDS,
+        languages=["English", "Hindi", "Hinglish"],
+        authentication="not_implemented",
+    )
+
+
+@router.get("/dashboard", response_model=DashboardResponse, tags=["analytics"])
+def get_dashboard(session: Database) -> DashboardResponse:
+    return analytics_service.get_dashboard(session)
+
+
+@router.get("/analytics", response_model=AnalyticsResponse, tags=["analytics"])
+def get_analytics(
+    session: Database,
+    date_from: date | None = None,
+    date_to: date | None = None,
+) -> AnalyticsResponse:
+    _check_dates(date_from, date_to)
+    return analytics_service.get_analytics(session, date_from, date_to)
+
+
+@router.post("/analysis/text", response_model=TextAnalysis, tags=["analysis"])
+def analyze_text(payload: TextAnalysisRequest) -> TextAnalysis:
+    """Analyze fictional text for this response only; nothing is stored."""
+    return case_service.analyze_submission(payload)
+
+
+@router.get("/cases", response_model=CasePage, tags=["cases"])
+def list_cases(
+    session: Database,
+    search: Annotated[str, Query(max_length=32)] = "",
+    language: CaseLanguage | None = None,
+    status: ReviewStatus | None = None,
+    date_from: date | None = None,
+    date_to: date | None = None,
+    sort: case_service.SortField = "case_id",
+    order: Literal["asc", "desc"] = "asc",
+    page: Annotated[int, Query(ge=1, le=100_000)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 10,
+) -> CasePage:
+    _check_dates(date_from, date_to)
+    return case_service.list_cases(
+        session,
+        search=search.strip(),
+        language=language,
+        status=status,
+        date_from=date_from,
+        date_to=date_to,
+        sort=sort,
+        descending=order == "desc",
+        page=page,
+        page_size=page_size,
+    )
+
+
+@router.post("/cases", response_model=CaseDetail, status_code=201, tags=["cases"])
+def create_case(payload: CaseCreate, session: Database) -> CaseDetail:
+    return case_service.create_case(session, payload)
+
+
+@router.get("/cases/{case_id}", response_model=CaseDetail, tags=["cases"])
+def get_case(case_id: str, session: Database) -> CaseDetail:
+    return case_service.get_case_detail(session, case_id)
+
+
+@router.post(
+    "/cases/{case_id}/assessments",
+    response_model=CaseDetail,
+    status_code=201,
+    tags=["cases"],
+)
+def assess_case(case_id: str, session: Database) -> CaseDetail:
+    return case_service.assess_case(session, case_id)
+
+
+@router.patch("/cases/{case_id}/review", response_model=CaseDetail, tags=["review"])
+def update_review(
+    case_id: str, payload: ReviewUpdate, session: Database
+) -> CaseDetail:
+    return case_service.update_review(session, case_id, payload)
+
+
+@router.post(
+    "/cases/{case_id}/review/notes",
+    response_model=CaseDetail,
+    status_code=201,
+    tags=["review"],
+)
+def add_note(case_id: str, payload: NoteCreate, session: Database) -> CaseDetail:
+    return case_service.add_note(session, case_id, payload.text)
+
+
+@router.put(
+    "/cases/{case_id}/review/corrections/{indicator}",
+    response_model=CaseDetail,
+    tags=["review"],
+)
+def correct_indicator(
+    case_id: str, indicator: str, payload: CorrectionUpdate, session: Database
+) -> CaseDetail:
+    if indicator not in INDICATOR_NAMES:
+        raise HTTPException(422, "Unknown indicator")
+    return case_service.correct_indicator(session, case_id, indicator, payload)
+
+
+@router.post(
+    "/transcriptions", response_model=TranscriptionResult, tags=["transcription"]
+)
+def transcribe(
+    session: Database,
+    confirm_synthetic: Annotated[Literal["true"], Form()],
+    file: Annotated[UploadFile | None, File()] = None,
+    sample_id: Annotated[
+        Literal[
+            "synthetic_whisper_smoke_test.wav",
+            "synthetic_hindi_whisper_smoke_test.wav",
+        ]
+        | None,
+        Form(),
+    ] = None,
+    language: Annotated[Literal["en", "hi"] | None, Form()] = None,
+    save: Annotated[bool, Form()] = False,
+) -> TranscriptionResult:
+    """Transcribe one synthetic upload or bundled sample on this machine."""
+    if (file is None) == (sample_id is None):
+        raise HTTPException(422, "Send either an audio file or a sample_id")
+    upload = file.file.read(MAX_UPLOAD_BYTES + 1) if file else None
+    if upload is not None and len(upload) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "The audio file is larger than 10 MB.")
+    try:
+        return transcription_service.transcribe(
+            session,
+            upload=upload,
+            sample_id=sample_id,
+            language=language,
+            save=save,
+        )
+    except AudioValidationError as error:
+        raise HTTPException(422, str(error)) from error
+    except transcription_service.TranscriptionUnavailableError as error:
+        logger.exception("Transcription failed")
+        raise HTTPException(
+            503,
+            "Transcription failed and no transcript was produced. The first "
+            "run needs internet access to download the local speech model.",
+        ) from error
+
+
+@router.get(
+    "/transcriptions",
+    response_model=list[TranscriptionRecord],
+    tags=["transcription"],
+)
+def list_transcriptions(session: Database) -> list[TranscriptionRecord]:
+    return transcription_service.list_transcriptions(session)
+
+
+@router.patch(
+    "/transcriptions/{transcription_id}",
+    response_model=TranscriptionRecord,
+    tags=["transcription"],
+)
+def correct_transcription(
+    transcription_id: int, payload: TranscriptionCorrection, session: Database
+) -> TranscriptionRecord:
+    try:
+        return transcription_service.correct_transcription(
+            session, transcription_id, payload.corrected_text
+        )
+    except transcription_service.TranscriptionNotFoundError as error:
+        raise HTTPException(404, "Saved transcription not found") from error
