@@ -112,7 +112,7 @@ export default function CheckIn() {
     try {
       await action();
     } catch (error) {
-      setFailed({ message: errorMessage(error), retry: () => run(action) });
+      setFailed({ message: errorMessage(error, language), retry: () => run(action) });
     } finally {
       setBusy(false);
     }
@@ -192,7 +192,9 @@ export default function CheckIn() {
 
       {step === "intro" && (
         <Card>
-          <p>{t("checkInIntro")}</p>
+          <p>
+            {t("checkInIntro")} <Link to="/privacy">{t("privacy")}</Link>
+          </p>
           <Checkbox
             checked={state.consent}
             onChange={(consent) => update({ consent })}

@@ -3,7 +3,6 @@
 from datetime import datetime, timezone
 
 from sqlalchemy import (
-    JSON,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -13,6 +12,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.app.database.connection import Base
+from backend.app.security.encryption import EncryptedJSON, EncryptedText
 
 
 def utc_now() -> datetime:
@@ -32,7 +32,8 @@ class Case(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     case_id: Mapped[str] = mapped_column(String(32), unique=True, index=True)
     language: Mapped[str] = mapped_column(String(32))
-    text: Mapped[str] = mapped_column(String)
+    # Deferred so that listing or deleting cases never decrypts their text.
+    text: Mapped[str] = mapped_column(EncryptedText("cases.text"), deferred=True)
     data_label: Mapped[str] = mapped_column(
         String(16),
         nullable=False,
@@ -68,7 +69,7 @@ class Assessment(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     case_pk: Mapped[int] = mapped_column(ForeignKey("cases.id"), index=True)
     engine_version: Mapped[str] = mapped_column(String(32))
-    result: Mapped[dict] = mapped_column(JSON)
+    result: Mapped[dict] = mapped_column(EncryptedJSON("assessments.result"))
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=utc_now, index=True
     )
@@ -90,8 +91,12 @@ class Review(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     case_pk: Mapped[int] = mapped_column(ForeignKey("cases.id"), unique=True)
     status: Mapped[str] = mapped_column(String(16), default="pending", index=True)
-    conclusion: Mapped[str] = mapped_column(String, default="")
-    support_pathways: Mapped[list] = mapped_column(JSON, default=list)
+    conclusion: Mapped[str] = mapped_column(
+        EncryptedText("reviews.conclusion"), default=""
+    )
+    support_pathways: Mapped[list] = mapped_column(
+        EncryptedJSON("reviews.support_pathways"), default=list
+    )
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
 
@@ -107,7 +112,7 @@ class ReviewNote(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     review_id: Mapped[int] = mapped_column(ForeignKey("reviews.id"), index=True)
-    text: Mapped[str] = mapped_column(String)
+    text: Mapped[str] = mapped_column(EncryptedText("review_notes.text"))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
 
 
@@ -127,7 +132,9 @@ class IndicatorCorrection(Base):
     review_id: Mapped[int] = mapped_column(ForeignKey("reviews.id"))
     indicator: Mapped[str] = mapped_column(String(32))
     decision: Mapped[str] = mapped_column(String(16))
-    reason: Mapped[str] = mapped_column(String, default="")
+    reason: Mapped[str] = mapped_column(
+        EncryptedText("indicator_corrections.reason"), default=""
+    )
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
 
 
@@ -140,14 +147,27 @@ class Transcription(Base):
     source: Mapped[str] = mapped_column(String(16))
     language: Mapped[str] = mapped_column(String(16))
     model_size: Mapped[str] = mapped_column(String(16))
-    machine_text: Mapped[str] = mapped_column(String)
-    corrected_text: Mapped[str | None] = mapped_column(String)
+    machine_text: Mapped[str] = mapped_column(
+        EncryptedText("transcriptions.machine_text")
+    )
+    corrected_text: Mapped[str | None] = mapped_column(
+        EncryptedText("transcriptions.corrected_text")
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
     corrected_at: Mapped[datetime | None] = mapped_column(DateTime)
 
 
+class EncryptionState(Base):
+    """One encrypted known value that shows whether the key fits."""
+
+    __tablename__ = "encryption_state"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key_check: Mapped[str] = mapped_column(String)
+
+
 class AuditEvent(Base):
-    """Append-only activity log. Never put case text or notes in `detail`."""
+    """Activity log. Never put case text or notes in `detail`."""
 
     __tablename__ = "audit_events"
 

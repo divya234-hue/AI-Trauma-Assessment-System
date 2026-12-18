@@ -1,0 +1,4 @@
+# Optional: runs speech-to-text on an NVIDIA GPU (about 2 GB).
+#   pip install -r backend/requirements-gpu.txt
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40

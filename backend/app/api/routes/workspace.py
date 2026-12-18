@@ -19,13 +19,19 @@ from ai_engine.speech.audio_decoding import (
     MAX_UPLOAD_BYTES,
     AudioValidationError,
 )
-from ai_engine.speech.speech_to_text import MODEL_SIZE, is_model_downloaded
-from backend.app.config import APP_VERSION
+from ai_engine.speech.speech_to_text import (
+    MODEL_DOWNLOAD_MB,
+    MODEL_SIZE,
+    is_model_downloaded,
+    speech_device,
+)
+from backend.app.config import APP_VERSION, RETENTION_DAYS
 from backend.app.database.connection import get_db
 from backend.app.schemas.workspace import (
     INDICATOR_NAMES,
     AnalyticsResponse,
     CaseCreate,
+    CaseDeletionResult,
     CaseDetail,
     CaseLanguage,
     CasePage,
@@ -37,12 +43,14 @@ from backend.app.schemas.workspace import (
     SystemResponse,
     TextAnalysisRequest,
     TranscriptionCorrection,
+    TranscriptionDeletionResult,
     TranscriptionRecord,
     TranscriptionResult,
 )
 from backend.app.services import (
     analytics_service,
     case_service,
+    deletion_service,
     transcription_service,
 )
 
@@ -76,10 +84,14 @@ def get_system(session: Database) -> SystemResponse:
         indicator_names=INDICATOR_NAMES,
         speech_model=f"faster-whisper {MODEL_SIZE}",
         speech_model_downloaded=is_model_downloaded(),
+        speech_model_download_mb=MODEL_DOWNLOAD_MB[MODEL_SIZE],
+        speech_device=speech_device(),
         max_upload_mb=MAX_UPLOAD_BYTES // (1024 * 1024),
         max_audio_seconds=MAX_DURATION_SECONDS,
         languages=["English", "Hindi", "Hinglish"],
         authentication="not_implemented",
+        encryption="AES-256-GCM",
+        retention_days=RETENTION_DAYS or None,
     )
 
 
@@ -142,6 +154,17 @@ def get_case(case_id: str, session: Database) -> CaseDetail:
     return case_service.get_case_detail(session, case_id)
 
 
+@router.delete(
+    "/cases/{case_id}",
+    response_model=CaseDeletionResult,
+    responses={404: {"description": "Case not found"}},
+    tags=["cases"],
+)
+def delete_case(case_id: str, session: Database) -> CaseDeletionResult:
+    """Permanently delete a case with its analyses, review, notes and history."""
+    return deletion_service.delete_case(session, case_id)
+
+
 @router.post(
     "/cases/{case_id}/assessments",
     response_model=CaseDetail,
@@ -197,7 +220,7 @@ def transcribe(
         | None,
         Form(),
     ] = None,
-    language: Annotated[Literal["en", "hi"] | None, Form()] = None,
+    language: Annotated[Literal["en", "hi", "hinglish"] | None, Form()] = None,
     save: Annotated[bool, Form()] = False,
 ) -> TranscriptionResult:
     """Transcribe one synthetic upload or bundled sample on this machine."""
@@ -220,8 +243,14 @@ def transcribe(
         logger.exception("Transcription failed")
         raise HTTPException(
             503,
-            "Transcription failed and no transcript was produced. The first "
-            "run needs internet access to download the local speech model.",
+            "Transcription failed and no transcript was produced. "
+            + (
+                "The computer may be short of memory; close other programs "
+                "or choose a smaller SAHAARA_SPEECH_MODEL."
+                if is_model_downloaded()
+                else "The speech model is not downloaded yet, which needs "
+                "internet access and free disk space."
+            ),
         ) from error
 
 
@@ -246,5 +275,21 @@ def correct_transcription(
         return transcription_service.correct_transcription(
             session, transcription_id, payload.corrected_text
         )
+    except transcription_service.TranscriptionNotFoundError as error:
+        raise HTTPException(404, "Saved transcription not found") from error
+
+
+@router.delete(
+    "/transcriptions/{transcription_id}",
+    response_model=TranscriptionDeletionResult,
+    responses={404: {"description": "Saved transcription not found"}},
+    tags=["transcription"],
+)
+def delete_transcription(
+    transcription_id: int, session: Database
+) -> TranscriptionDeletionResult:
+    """Permanently delete a saved transcript and its correction."""
+    try:
+        return deletion_service.delete_transcription(session, transcription_id)
     except transcription_service.TranscriptionNotFoundError as error:
         raise HTTPException(404, "Saved transcription not found") from error

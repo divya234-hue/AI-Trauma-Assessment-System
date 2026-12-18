@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { Save, ScanText } from "lucide-react";
 
@@ -27,6 +27,11 @@ export default function Analysis() {
   const [confirmed, setConfirmed] = useState(false);
   const [analysis, setAnalysis] = useState({ status: "idle" });
   const [saving, setSaving] = useState(false);
+
+  // A transcript arrives through the browser history; do not leave it there.
+  useEffect(() => {
+    if (location.state) navigate(".", { replace: true, state: null });
+  }, [location.state, navigate]);
 
   // A result always belongs to the exact text it was made from.
   const edit = (setter) => (value) => {

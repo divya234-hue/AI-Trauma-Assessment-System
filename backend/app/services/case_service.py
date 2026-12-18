@@ -75,7 +75,7 @@ def day_range(column, date_from: date | None, date_to: date | None) -> list:
     return conditions
 
 
-def _get_case(session: Session, case_id: str) -> Case:
+def get_case(session: Session, case_id: str) -> Case:
     case = session.scalar(select(Case).where(Case.case_id == case_id))
     if case is None:
         raise CaseNotFoundError(case_id)
@@ -146,7 +146,7 @@ def recent_cases(session: Session, limit: int = 5) -> list[CaseListItem]:
 
 
 def get_case_detail(session: Session, case_id: str) -> CaseDetail:
-    case = _get_case(session, case_id)
+    case = get_case(session, case_id)
     latest = case.assessments[-1] if case.assessments else None
     return CaseDetail(
         **_list_fields(case, case.review.status, latest is not None),
@@ -161,6 +161,23 @@ def get_case_detail(session: Session, case_id: str) -> CaseDetail:
     )
 
 
+def _next_case_id(session: Session, row_id: int) -> str:
+    """The row number, unless a user case, even a deleted one, reached it."""
+    prefix = "SYN-USR-"
+    used = session.scalars(
+        select(Case.case_id)
+        .where(Case.case_id.startswith(prefix))
+        .union(
+            select(AuditEvent.detail).where(
+                AuditEvent.action == "case_deleted",
+                AuditEvent.detail.startswith(prefix),
+            )
+        )
+    )
+    highest = max((int(value.removeprefix(prefix)) for value in used), default=0)
+    return f"{prefix}{max(row_id, highest + 1):04d}"
+
+
 def create_case(session: Session, payload: CaseCreate) -> CaseDetail:
     case = Case(
         case_id="pending",
@@ -171,8 +188,7 @@ def create_case(session: Session, payload: CaseCreate) -> CaseDetail:
     )
     session.add(case)
     session.flush()
-    # The primary key makes the public ID unique without a retry loop.
-    case.case_id = f"SYN-USR-{case.id:04d}"
+    case.case_id = _next_case_id(session, case.id)
     record_event(session, "case_created", case=case)
     session.commit()
     return get_case_detail(session, case.case_id)
@@ -190,7 +206,7 @@ def analyze_submission(payload: TextAnalysisRequest) -> TextAnalysis:
 
 
 def assess_case(session: Session, case_id: str) -> CaseDetail:
-    case = _get_case(session, case_id)
+    case = get_case(session, case_id)
     result = analyze_text(case.text)
     case.assessments.append(
         Assessment(engine_version=result["engine_version"], result=dict(result))
@@ -208,7 +224,7 @@ def assess_case(session: Session, case_id: str) -> CaseDetail:
 def update_review(
     session: Session, case_id: str, payload: ReviewUpdate
 ) -> CaseDetail:
-    case = _get_case(session, case_id)
+    case = get_case(session, case_id)
     review = case.review
 
     if payload.conclusion is not None or payload.support_pathways is not None:
@@ -243,7 +259,7 @@ def update_review(
 
 
 def add_note(session: Session, case_id: str, text: str) -> CaseDetail:
-    case = _get_case(session, case_id)
+    case = get_case(session, case_id)
     case.review.notes.append(ReviewNote(text=text))
     case.review.updated_at = utc_now()
     record_event(session, "note_added", case=case)
@@ -254,7 +270,7 @@ def add_note(session: Session, case_id: str, text: str) -> CaseDetail:
 def correct_indicator(
     session: Session, case_id: str, indicator: str, payload: CorrectionUpdate
 ) -> CaseDetail:
-    case = _get_case(session, case_id)
+    case = get_case(session, case_id)
     review = case.review
     if review.status != "in_review":
         raise ReviewConflictError(

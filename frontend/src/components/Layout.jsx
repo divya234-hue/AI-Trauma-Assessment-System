@@ -59,7 +59,7 @@ export default function Layout() {
   return (
     <div className="layout">
       <a className="skip-link" href="#content">
-        Skip to content
+        {t("skipToContent")}
       </a>
 
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
@@ -74,7 +74,7 @@ export default function Layout() {
           <button
             className="icon-button menu-button"
             onClick={() => setMenuOpen(false)}
-            aria-label="Close menu"
+            aria-label={t("closeMenu")}
           >
             <X size={20} />
           </button>
@@ -96,12 +96,12 @@ export default function Layout() {
           <button
             className="icon-button menu-button"
             onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
+            aria-label={t("openMenu")}
             aria-expanded={menuOpen}
           >
             <Menu size={20} />
           </button>
-          <span className="badge synthetic">Synthetic data only</span>
+          <span className="badge synthetic">{t("syntheticOnly")}</span>
           <div className="topbar-end">
             <button
               className="button ghost"
@@ -115,7 +115,7 @@ export default function Layout() {
             <button
               className="icon-button"
               onClick={() => setPreference("theme", dark ? "light" : "dark")}
-              aria-label={dark ? "Use light theme" : "Use dark theme"}
+              aria-label={t(dark ? "useLight" : "useDark")}
             >
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
@@ -127,7 +127,8 @@ export default function Layout() {
         </main>
 
         <footer>
-          {t("safetyNotice")} <Link to="/support">{t("emergencyNotice")}</Link>
+          {t("safetyNotice")} <Link to="/support">{t("emergencyNotice")}</Link>{" "}
+          <Link to="/privacy">{t("privacy")}</Link>
         </footer>
       </div>
     </div>

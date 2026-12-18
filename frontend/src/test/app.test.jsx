@@ -17,6 +17,10 @@ const SYSTEM = {
   indicator_names: ["fear", "isolation"],
   speech_model: "faster-whisper small",
   speech_model_downloaded: true,
+  speech_model_download_mb: 1600,
+  speech_device: "GPU",
+  encryption: "AES-256-GCM",
+  retention_days: null,
   max_upload_mb: 10,
   max_audio_seconds: 120,
   languages: ["English", "Hindi", "Hinglish"],
@@ -141,7 +145,7 @@ describe("navigation and preferences", () => {
     expect(
       screen.getByRole("heading", { name: "सहायता संसाधन" })
     ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Use dark theme" }));
+    await user.click(screen.getByRole("button", { name: "गहरी थीम चुनें" }));
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(JSON.parse(localStorage.getItem("sahaara_preferences"))).toEqual({
       language: "hi",
@@ -339,6 +343,146 @@ describe("audio", () => {
   });
 });
 
+describe("deletion", () => {
+  beforeEach(() => {
+    api.case.mockResolvedValue(detail("pending", ["in_review"]));
+    api.cases.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 8 });
+  });
+
+  it("explains what goes and stays, and needs the typed case ID", async () => {
+    api.deleteCase.mockResolvedValue({ case_id: CASE.case_id, removed: {} });
+    const user = open("/cases/SYN-EN-001");
+    await user.click(await screen.findByRole("button", { name: "Delete case" }));
+    const dialog = screen.getByRole("dialog", { name: "Delete SYN-EN-001?" });
+    expect(dialog).toHaveTextContent("all AI analyses (1)");
+    expect(dialog).toHaveTextContent("existing backups");
+
+    const confirm = within(dialog).getByRole("button", {
+      name: "Delete permanently",
+    });
+    const input = within(dialog).getByLabelText(/Type SYN-EN-001/);
+    await user.type(input, "SYN-EN-002");
+    expect(confirm).toBeDisabled();
+    await user.clear(input);
+    await user.type(input, "SYN-EN-001");
+    await user.click(confirm);
+
+    expect(api.deleteCase).toHaveBeenCalledExactlyOnceWith("SYN-EN-001");
+    expect(await screen.findByText("SYN-EN-001 was deleted")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Case Explorer" })
+    ).toBeInTheDocument();
+  });
+
+  it("deletes nothing when cancelled", async () => {
+    const user = open("/cases/SYN-EN-001");
+    await user.click(await screen.findByRole("button", { name: "Delete case" }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(api.deleteCase).not.toHaveBeenCalled();
+  });
+
+  it("keeps the dialog open and gives the reason when deletion fails", async () => {
+    api.deleteCase.mockRejectedValue(httpError(500, { detail: "Disk problem" }));
+    const user = open("/cases/SYN-EN-001");
+    await user.click(await screen.findByRole("button", { name: "Delete case" }));
+    await user.type(screen.getByLabelText(/Type SYN-EN-001/), "SYN-EN-001");
+    await user.click(screen.getByRole("button", { name: "Delete permanently" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Nothing was deleted. Disk problem"
+    );
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByText("I am not afraid.", { selector: ".prose" })).toBeInTheDocument();
+  });
+});
+
+describe("saved transcripts", () => {
+  const SAVED = {
+    id: 7,
+    source: "upload",
+    language: "hinglish",
+    model_size: "large-v3-turbo",
+    machine_text: "machine words",
+    corrected_text: null,
+    created_at: CASE.created_at,
+    corrected_at: null,
+  };
+
+  it("keeps the machine text, saves a correction and can undo edits", async () => {
+    api.transcriptions.mockResolvedValue([SAVED]);
+    api.correctTranscription.mockResolvedValue(SAVED);
+    const user = open("/audio");
+    await user.click(await screen.findByText(/Transcript 7 · Hinglish/));
+    const box = screen.getByLabelText(/edit to correct/);
+    await user.type(box, " fixed");
+    expect(
+      screen.getByText("machine words", { selector: "p" })
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Undo my changes" }));
+    expect(box).toHaveValue("machine words");
+    await user.type(box, " fixed");
+    await user.click(screen.getByRole("button", { name: "Save correction" }));
+    expect(api.correctTranscription).toHaveBeenCalledWith(7, "machine words fixed");
+  });
+
+  it("is deleted after confirmation", async () => {
+    api.transcriptions.mockResolvedValueOnce([SAVED]).mockResolvedValue([]);
+    api.deleteTranscription.mockResolvedValue({ id: 7 });
+    const user = open("/audio");
+    await user.click(await screen.findByText(/Transcript 7/));
+    await user.click(
+      screen.getByRole("button", { name: "Delete transcript 7" })
+    );
+    await user.click(screen.getByRole("button", { name: "Delete permanently" }));
+    expect(api.deleteTranscription).toHaveBeenCalledWith(7);
+    expect(await screen.findByText("Nothing saved")).toBeInTheDocument();
+  });
+
+  it("sends the chosen language and shows the model", async () => {
+    api.transcriptions.mockResolvedValue([]);
+    api.transcribe.mockResolvedValue({
+      ...SAVED,
+      status: "completed",
+      text: "machine words",
+      notice: "Check it.",
+      saved_id: null,
+      save_message: null,
+      audio_features: { pitch_median_hz: null },
+    });
+    const user = open("/audio");
+    await user.selectOptions(screen.getByLabelText("Source"), "Bundled Hindi sample");
+    await user.selectOptions(screen.getByLabelText("Spoken language"), "hinglish");
+    await user.click(screen.getByRole("checkbox", { name: /is fictional/ }));
+    await user.click(screen.getByRole("button", { name: "Transcribe" }));
+    expect(await screen.findByText(/large-v3-turbo/)).toHaveTextContent("Hinglish");
+    expect(api.transcribe.mock.calls[0][0].get("language")).toBe("hinglish");
+    expect(screen.getByText(/changes are lost/)).toBeInTheDocument();
+  });
+});
+
+describe("privacy", () => {
+  it("states storage, limits and the real retention setting", async () => {
+    api.system.mockResolvedValue({ ...SYSTEM, retention_days: 30 });
+    const user = open("/support");
+    await user.click(screen.getByRole("link", { name: "Privacy notice" }));
+    expect(await screen.findByText(/after 30 days/)).toBeInTheDocument();
+    expect(screen.getByText(/There is no login/)).toBeInTheDocument();
+    expect(screen.getByText(/Backups made earlier/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "हिन्दी" }));
+    expect(screen.getByText(/30 दिन/)).toBeInTheDocument();
+  });
+
+  it("shows check-in errors in Hindi", async () => {
+    localStorage.setItem("sahaara_preferences", '{"language":"hi"}');
+    const user = open("/check-in");
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "चेक-इन शुरू करें" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("ऐप के सर्वर से संपर्क नहीं");
+    expect(alert).not.toHaveTextContent(/[a-z]/i);
+  });
+});
+
 describe("shared data", () => {
   it("gives every support resource an official source and both languages", () => {
     for (const item of SUPPORT_RESOURCES) {
@@ -346,6 +490,14 @@ describe("shared data", () => {
       for (const text of [item.name, item.description, item.caveat]) {
         if (text) expect(Object.keys(text)).toEqual(["en", "hi"]);
       }
+    }
+  });
+
+  it("claims 24-hour service only where the source was checked", () => {
+    for (const item of SUPPORT_RESOURCES) {
+      expect(Object.keys(item.area)).toEqual(["en", "hi"]);
+      if (item.open24Hours) expect(item.checked).toBeTruthy();
+      expect(JSON.stringify(item)).not.toMatch(/24\s?[x×/]\s?7/i);
     }
   });
 

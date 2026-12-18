@@ -1,3 +1,4 @@
+import isolated_env  # noqa: F401  (must come first)
 import unittest
 from datetime import date, timedelta
 from pathlib import Path

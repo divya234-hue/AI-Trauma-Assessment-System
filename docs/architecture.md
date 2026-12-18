@@ -38,9 +38,12 @@ Everything runs on one computer. The only outside connection is the one-time spe
 | `review_notes` | Reviewer notes |
 | `indicator_corrections` | One reviewer decision per indicator |
 | `transcriptions` | Transcripts the user chose to save, with the correction stored separately |
-| `audit_events` | Actions and times, without case text or notes |
+| `audit_events` | Actions and times, without case text or notes. Also keeps the ID of each deleted case |
+| `encryption_state` | One encrypted value that shows whether the key fits |
 
-`backend/app/database/init_db.py` runs at startup. It applies Alembic migrations, then adds missing sample cases. A database from the earlier version keeps its rows. To add a migration after changing a model:
+Text columns are encrypted by `backend/app/security/encryption.py` when written and decrypted when read. See [security-and-privacy.md](security-and-privacy.md#encryption).
+
+`backend/app/database/init_db.py` runs at startup. It makes a verified backup, applies Alembic migrations in one transaction, checks the encryption key, adds missing sample cases and applies the retention limit if one is set. A database from an earlier version keeps its rows. To add a migration after changing a model:
 
 ```powershell
 .\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini revision --autogenerate -m "describe the change"

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { AudioLines, Save, ScanText } from "lucide-react";
+import { AudioLines, RotateCcw, Save, ScanText, Trash2 } from "lucide-react";
 
 import { api, errorMessage, useApi } from "../api.js";
+import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import {
   Card,
   Checkbox,
@@ -22,7 +23,8 @@ const SAMPLES = {
   "synthetic_hindi_whisper_smoke_test.wav": "Bundled Hindi sample",
 };
 
-const LANGUAGE_NAMES = { en: "English", hi: "Hindi" };
+const LANGUAGE_NAMES = { en: "English", hi: "Hindi", hinglish: "Hinglish" };
+const languageName = (code) => LANGUAGE_NAMES[code] ?? code;
 
 /** Return a reason to refuse the file, or "". The server checks again. */
 export function checkFile(file, maxMb) {
@@ -78,9 +80,17 @@ function TranscriptEditor({ machineText, initial, savedId, onSaved }) {
 
   return (
     <div className="stack">
+      <div>
+        <h3>Machine transcript (unchanged)</h3>
+        <p className="prose">{machineText}</p>
+      </div>
       <Field
-        label="Transcript (edit to correct mistakes)"
-        hint="The original machine transcript is kept separately."
+        label="Your transcript (edit to correct mistakes)"
+        hint={
+          savedId
+            ? "Saved separately from the machine transcript."
+            : "This transcript is not saved, so your changes are lost when you leave the page."
+        }
       >
         <textarea
           rows={5}
@@ -101,6 +111,13 @@ function TranscriptEditor({ machineText, initial, savedId, onSaved }) {
         )}
         <button
           className="button"
+          disabled={busy || text === machineText}
+          onClick={() => setText(machineText)}
+        >
+          <RotateCcw size={16} aria-hidden /> Undo my changes
+        </button>
+        <button
+          className="button"
           disabled={!text.trim()}
           onClick={() => navigate("/analysis", { state: { text } })}
         >
@@ -108,6 +125,53 @@ function TranscriptEditor({ machineText, initial, savedId, onSaved }) {
         </button>
       </div>
     </div>
+  );
+}
+
+function SavedTranscript({ item, onChanged }) {
+  const toast = useToast();
+  const [deleting, setDeleting] = useState(false);
+
+  async function remove() {
+    await api.deleteTranscription(item.id);
+    toast(`Transcript ${item.id} was deleted`);
+    onChanged();
+  }
+
+  return (
+    <details>
+      <summary>
+        Transcript {item.id} · {languageName(item.language)} ·{" "}
+        {formatDateTime(item.created_at)} ·{" "}
+        {item.corrected_text ? "corrected" : "not corrected"}
+      </summary>
+      <p className="hint">Made by the Whisper {item.model_size} model</p>
+      <TranscriptEditor
+        machineText={item.machine_text}
+        initial={item.corrected_text}
+        savedId={item.id}
+        onSaved={onChanged}
+      />
+      <p>
+        <button className="button small" onClick={() => setDeleting(true)}>
+          <Trash2 size={14} aria-hidden /> Delete transcript {item.id}
+        </button>
+      </p>
+      {deleting && (
+        <ConfirmDialog
+          title={`Delete transcript ${item.id}?`}
+          confirmLabel="Delete permanently"
+          onConfirm={remove}
+          onClose={() => setDeleting(false)}
+        >
+          <p>
+            This deletes the machine transcript and your correction, and cannot
+            be undone in the app. A history entry with the number and time,
+            existing backups, and any case made from this text stay.
+          </p>
+        </ConfirmDialog>
+      )}
+    </details>
   );
 }
 
@@ -151,7 +215,8 @@ export default function Audio() {
     <>
       <PageHeader title="Audio Transcription">
         Speech is transcribed on this computer by the open-source Whisper model.
-        Mistakes are common, so always check the result.
+        Mistakes are common, especially with names, noise and real
+        conversation, so always check the result.
       </PageHeader>
       <div className="grid two">
         <Card title="Recording">
@@ -194,8 +259,13 @@ export default function Audio() {
                 <option value="">Detect automatically</option>
                 <option value="en">English</option>
                 <option value="hi">Hindi</option>
+                <option value="hinglish">Hinglish (Hindi with English words)</option>
               </select>
             </Field>
+            <p className="hint">
+              Choose the language if you know it. Automatic detection never
+              reports Hinglish.
+            </p>
             <Checkbox checked={confirmed} onChange={setConfirmed}>
               This recording is fictional and contains no real person’s story.
             </Checkbox>
@@ -208,8 +278,9 @@ export default function Audio() {
             </button>
             {system.data && !system.data.speech_model_downloaded && (
               <p className="hint">
-                The first run downloads the speech model (about 460 MB) and can
-                take several minutes.
+                The first run downloads the speech model (about{" "}
+                {system.data.speech_model_download_mb} MB) and can take several
+                minutes.
               </p>
             )}
           </form>
@@ -237,7 +308,8 @@ export default function Audio() {
               ) : (
                 <>
                   <p className="hint">
-                    Language: {LANGUAGE_NAMES[job.result.language] ?? job.result.language}
+                    Language: {languageName(job.result.language)} · Model:
+                    Whisper {job.result.model_size}
                     {job.result.saved_id ? " · saved" : " · not saved"}
                   </p>
                   <TranscriptEditor
@@ -261,19 +333,11 @@ export default function Audio() {
               <EmptyState title="Nothing saved" />
             ) : (
               items.map((item) => (
-                <details key={`${item.id}-${item.corrected_at}`}>
-                  <summary>
-                    Transcript {item.id} · {formatDateTime(item.created_at)} ·{" "}
-                    {item.corrected_text ? "corrected" : "not corrected"}
-                  </summary>
-                  <p className="hint">Machine transcript: {item.machine_text}</p>
-                  <TranscriptEditor
-                    machineText={item.machine_text}
-                    initial={item.corrected_text}
-                    savedId={item.id}
-                    onSaved={saved.reload}
-                  />
-                </details>
+                <SavedTranscript
+                  key={`${item.id}-${item.corrected_at}`}
+                  item={item}
+                  onChanged={saved.reload}
+                />
               ))
             )
           }

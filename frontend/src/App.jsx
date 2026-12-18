@@ -11,6 +11,7 @@ import CaseDetail from "./pages/CaseDetail.jsx";
 import Cases from "./pages/Cases.jsx";
 import CheckIn from "./pages/CheckIn.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Privacy from "./pages/Privacy.jsx";
 import Reviews from "./pages/Reviews.jsx";
 import Settings from "./pages/Settings.jsx";
 import Support from "./pages/Support.jsx";
@@ -35,6 +36,7 @@ export default function App() {
               <Route path="audio" element={<Audio />} />
               <Route path="analytics" element={<Analytics />} />
               <Route path="support" element={<Support />} />
+              <Route path="privacy" element={<Privacy />} />
               <Route path="settings" element={<Settings />} />
               <Route path="*" element={<NotFound />} />
             </Route>

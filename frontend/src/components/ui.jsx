@@ -9,6 +9,8 @@ import {
   SearchCheck,
 } from "lucide-react";
 
+import { usePreferences } from "../preferences.jsx";
+
 export function PageHeader({ title, children, actions }) {
   return (
     <div className="page-header">
@@ -60,14 +62,15 @@ export function EmptyState({ title, children }) {
 }
 
 export function ErrorState({ message, onRetry }) {
+  const { t } = usePreferences();
   return (
     <div className="state error" role="alert">
       <CircleAlert size={28} aria-hidden />
-      <strong>Something went wrong</strong>
+      <strong>{t("errorTitle")}</strong>
       <p>{message}</p>
       {onRetry && (
         <button className="button" onClick={onRetry}>
-          <RotateCcw size={16} aria-hidden /> Try again
+          <RotateCcw size={16} aria-hidden /> {t("tryAgain")}
         </button>
       )}
     </div>

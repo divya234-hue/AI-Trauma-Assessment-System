@@ -33,12 +33,14 @@ export function CaseTable({ cases }) {
 
 const ACTIONS = {
   case_created: "Case created",
+  case_deleted: "Case deleted",
   analysis_run: "AI analysis run",
   status_changed: "Review status changed",
   conclusion_saved: "Human conclusion saved",
   note_added: "Reviewer note added",
   indicator_corrected: "Indicator corrected",
   transcription_saved: "Transcription saved",
+  transcription_deleted: "Transcript deleted",
   transcription_corrected: "Transcription corrected",
 };
 

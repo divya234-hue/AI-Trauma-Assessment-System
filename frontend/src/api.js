@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
 
+import { translate } from "./i18n.js";
+
 export const API_URL =
   import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
@@ -20,6 +22,7 @@ export const api = {
 
   cases: (params) => request("get", "/cases", { params }),
   case: (id) => request("get", casePath(id)),
+  deleteCase: (id) => request("delete", casePath(id)),
   createCase: (data) => request("post", "/cases", { data }),
   assessCase: (id) => request("post", `${casePath(id)}/assessments`),
 
@@ -45,10 +48,17 @@ export const api = {
     request("patch", `/transcriptions/${id}`, {
       data: { corrected_text: text },
     }),
+  deleteTranscription: (id) => request("delete", `/transcriptions/${id}`),
 };
 
-/** Turn any request failure into one readable sentence. */
-export function errorMessage(error) {
+/**
+ * Turn any request failure into one readable sentence. Server messages are in
+ * English, so other languages get a translated general message instead.
+ */
+export function errorMessage(error, language = "en") {
+  if (language !== "en") {
+    return translate(language, error?.response ? "errorFailed" : "errorOffline");
+  }
   const detail = error?.response?.data?.detail;
   if (typeof detail === "string") return detail;
   if (Array.isArray(detail) && detail.length) {

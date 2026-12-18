@@ -1,5 +1,8 @@
-// Every number here was checked against the linked government page on
-// 2026-12-18. Do not add a contact without an official source.
+// Evidence for every entry is in docs/support-resource-verification.md.
+// Do not add a contact without an official source. `checked` is the day the
+// entry was compared with `source`; use null while that is still pending.
+// Set `open24Hours` only when the official source says so.
+const ALL_INDIA = { en: "All India", hi: "पूरा भारत" };
 export const SUPPORT_RESOURCES = [
   {
     id: "emergency",
@@ -11,28 +14,34 @@ export const SUPPORT_RESOURCES = [
     },
     phone: "112",
     description: {
-      en: "Single emergency number for police, medical and fire help. Response is run by each state.",
-      hi: "पुलिस, चिकित्सा और अग्निशमन सहायता के लिए एक ही आपातकालीन नंबर। सेवा हर राज्य चलाता है।",
+      en: "Single emergency number for police, medical, fire and other help. Each state runs its own response.",
+      hi: "पुलिस, चिकित्सा, अग्निशमन और अन्य सहायता के लिए एक ही आपातकालीन नंबर। हर राज्य अपनी सेवा खुद चलाता है।",
     },
+    area: ALL_INDIA,
+    open24Hours: false,
+    checked: "2026-12-18",
     source:
-      "https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss",
+      "https://www.mha.gov.in/emergency-response-support-system-erss",
   },
   {
     id: "nhaa",
-    category: "police",
+    category: "complaint",
     name: {
       en: "National Helpline Against Atrocities",
       hi: "अत्याचार के विरुद्ध राष्ट्रीय हेल्पलाइन",
     },
     phone: "14566",
     description: {
-      en: "Round-the-clock information and grievance help on the Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act.",
-      hi: "अनुसूचित जाति और अनुसूचित जनजाति (अत्याचार निवारण) अधिनियम पर चौबीसों घंटे जानकारी और शिकायत सहायता।",
+      en: "Toll-free information and grievance help on the Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act.",
+      hi: "अनुसूचित जाति और अनुसूचित जनजाति (अत्याचार निवारण) अधिनियम से जुड़ी जानकारी और शिकायत के लिए निःशुल्क सहायता।",
     },
     caveat: {
       en: "Focused on members of Scheduled Castes and Scheduled Tribes. For immediate police help, call 112.",
       hi: "मुख्य रूप से अनुसूचित जाति और जनजाति के सदस्यों के लिए। तुरंत पुलिस सहायता के लिए 112 पर कॉल करें।",
     },
+    area: ALL_INDIA,
+    open24Hours: true,
+    checked: "2026-12-18",
     source: "https://pib.gov.in/PressReleasePage.aspx?PRID=1780741",
   },
   {
@@ -41,9 +50,12 @@ export const SUPPORT_RESOURCES = [
     name: { en: "Tele MANAS", hi: "टेली मानस" },
     phone: "14416",
     description: {
-      en: "Free, 24×7 tele-mental-health service of the Ministry of Health and Family Welfare, in many Indian languages.",
-      hi: "स्वास्थ्य एवं परिवार कल्याण मंत्रालय की निःशुल्क, 24×7 टेली-मानसिक स्वास्थ्य सेवा, कई भारतीय भाषाओं में।",
+      en: "Toll-free tele-mental-health service of the Ministry of Health and Family Welfare. Callers can choose their language.",
+      hi: "स्वास्थ्य एवं परिवार कल्याण मंत्रालय की निःशुल्क टेली-मानसिक स्वास्थ्य सेवा। कॉल करने वाले अपनी भाषा चुन सकते हैं।",
     },
+    area: ALL_INDIA,
+    open24Hours: true,
+    checked: "2026-12-18",
     source: "https://pib.gov.in/PressReleasePage.aspx?PRID=1866498",
   },
   {
@@ -52,14 +64,17 @@ export const SUPPORT_RESOURCES = [
     name: { en: "Women Helpline", hi: "महिला हेल्पलाइन" },
     phone: "181",
     description: {
-      en: "24-hour support and information for women affected by violence, linked to emergency services.",
-      hi: "हिंसा से प्रभावित महिलाओं के लिए 24 घंटे सहायता और जानकारी, आपातकालीन सेवाओं से जुड़ी हुई।",
+      en: "Toll-free support and information for women affected by violence, linked with the emergency number 112.",
+      hi: "हिंसा से प्रभावित महिलाओं के लिए निःशुल्क सहायता और जानकारी, आपातकालीन नंबर 112 से जुड़ी हुई।",
     },
     caveat: {
-      en: "For women. Run by states, so services vary.",
-      hi: "महिलाओं के लिए। राज्यों द्वारा संचालित, इसलिए सेवाएँ अलग हो सकती हैं।",
+      en: "For women. The official source does not name the region that is not covered.",
+      hi: "महिलाओं के लिए। आधिकारिक स्रोत में उस क्षेत्र का नाम नहीं है जहाँ सेवा उपलब्ध नहीं है।",
     },
-    source: "https://www.myscheme.gov.in/schemes/whl-181",
+    area: { en: "35 States and Union Territories", hi: "35 राज्य और केंद्र शासित प्रदेश" },
+    open24Hours: true,
+    checked: "2026-12-18",
+    source: "https://pib.gov.in/PressReleasePage.aspx?PRID=2245904",
   },
   {
     id: "legal",
@@ -70,13 +85,16 @@ export const SUPPORT_RESOURCES = [
     },
     phone: "15100",
     description: {
-      en: "Legal aid helpline, and the route to your District Legal Services Authority.",
-      hi: "कानूनी सहायता हेल्पलाइन और आपके ज़िला विधिक सेवा प्राधिकरण तक पहुँचने का रास्ता।",
+      en: "Toll-free legal aid helpline, and the route to your District Legal Services Authority.",
+      hi: "निःशुल्क कानूनी सहायता हेल्पलाइन और आपके ज़िला विधिक सेवा प्राधिकरण तक पहुँचने का रास्ता।",
     },
     caveat: {
       en: "Free representation depends on Section 12 of the Legal Services Authorities Act, which includes women, children and members of Scheduled Castes and Tribes. The authority decides eligibility, not this app.",
       hi: "निःशुल्क वकील विधिक सेवा प्राधिकरण अधिनियम की धारा 12 पर निर्भर है, जिसमें महिलाएँ, बच्चे और अनुसूचित जाति व जनजाति के सदस्य शामिल हैं। पात्रता प्राधिकरण तय करता है, यह ऐप नहीं।",
     },
+    area: ALL_INDIA,
+    open24Hours: false,
+    checked: "2026-12-18",
     source: "https://nalsa.gov.in/faqs/",
   },
   {
@@ -91,8 +109,10 @@ export const SUPPORT_RESOURCES = [
       en: "No separate national number is listed because local ambulance numbers differ.",
       hi: "स्थानीय एम्बुलेंस नंबर अलग-अलग होते हैं, इसलिए कोई अलग राष्ट्रीय नंबर नहीं दिया गया।",
     },
+    area: ALL_INDIA,
+    checked: "2026-12-18",
     source:
-      "https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss",
+      "https://www.mha.gov.in/emergency-response-support-system-erss",
   },
   {
     id: "witness",
@@ -102,22 +122,29 @@ export const SUPPORT_RESOURCES = [
       hi: "साक्षी संरक्षण योजना, 2018",
     },
     description: {
-      en: "A witness can apply to the Competent Authority of the district where the offence took place, through the head of the prosecution in that district.",
-      hi: "साक्षी उस ज़िले के सक्षम प्राधिकारी को, जहाँ अपराध हुआ, ज़िला अभियोजन प्रमुख के माध्यम से आवेदन कर सकता है।",
+      en: "A witness can apply to the Competent Authority of the district where the offence took place, through that authority’s Member Secretary.",
+      hi: "गवाह (साक्षी) उस ज़िले के सक्षम प्राधिकारी को आवेदन दे सकते हैं जहाँ अपराध हुआ। आवेदन प्राधिकारी के सदस्य सचिव के माध्यम से दिया जाता है।",
     },
     caveat: {
       en: "There is no national helpline. The authority decides on protection; a legal services authority can explain the process.",
       hi: "इसके लिए कोई राष्ट्रीय हेल्पलाइन नहीं है। संरक्षण का निर्णय प्राधिकारी करता है; विधिक सेवा प्राधिकरण प्रक्रिया समझा सकता है।",
     },
-    source: "https://delhi.nalsa.gov.in/?p=7468",
+    area: ALL_INDIA,
+    checked: "2026-12-18",
+    source:
+      "https://delhi.nalsa.gov.in/scheme/delhi-witness-protection-scheme-2018/",
   },
 ];
 
 export const CATEGORY_LABELS = {
   emergency: { en: "Emergency support", hi: "आपातकालीन सहायता" },
+  complaint: { en: "Atrocity complaints", hi: "अत्याचार संबंधी शिकायत" },
   police: { en: "Police assistance", hi: "पुलिस सहायता" },
   counselling: { en: "Counselling support", hi: "परामर्श सहायता" },
   legal: { en: "Legal assistance", hi: "कानूनी सहायता" },
   medical: { en: "Medical assistance", hi: "चिकित्सा सहायता" },
-  witness_protection: { en: "Witness protection", hi: "साक्षी संरक्षण" },
+  witness_protection: {
+    en: "Witness protection",
+    hi: "गवाह सुरक्षा (साक्षी संरक्षण)",
+  },
 };

@@ -15,6 +15,8 @@ DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 engine = create_engine(
     URL.create("sqlite", database=str(DATABASE_PATH)),
     connect_args={"check_same_thread": False},
+    # Otherwise a database error would carry case text into the log.
+    hide_parameters=True,
 )
 
 
@@ -25,6 +27,8 @@ def _enable_sqlite_foreign_keys(
 ) -> None:
     cursor = connection.cursor()
     cursor.execute("PRAGMA foreign_keys=ON")
+    # Overwrite deleted rows instead of only marking their space as free.
+    cursor.execute("PRAGMA secure_delete=ON")
     cursor.close()
     connection_record.info["sqlite_foreign_keys_enabled"] = True
 

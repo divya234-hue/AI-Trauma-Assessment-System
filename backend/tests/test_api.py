@@ -1,3 +1,4 @@
+import isolated_env  # noqa: F401  (must come first)
 import unittest
 from unittest.mock import patch
 

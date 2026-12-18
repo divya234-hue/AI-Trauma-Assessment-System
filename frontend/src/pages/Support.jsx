@@ -14,6 +14,25 @@ function Resource({ item }) {
       </span>
       <h3>{item.name[language]}</h3>
       <p>{item.description[language]}</p>
+      <dl className="facts">
+        {item.phone && (
+          <>
+            <dt>{t("hours")}</dt>
+            <dd>{t(item.open24Hours ? "hours24" : "hoursUnknown")}</dd>
+          </>
+        )}
+        <dt>{t("area")}</dt>
+        <dd>{item.area[language]}</dd>
+        <dt>{t("lastChecked")}</dt>
+        <dd>
+          {item.checked
+            ? new Date(item.checked).toLocaleDateString(
+                language === "hi" ? "hi-IN" : "en-IN",
+                { dateStyle: "long", timeZone: "UTC" }
+              )
+            : t("pendingCheck")}
+        </dd>
+      </dl>
       {item.caveat && <p className="hint">{item.caveat[language]}</p>}
       <div className="actions">
         {item.phone && (

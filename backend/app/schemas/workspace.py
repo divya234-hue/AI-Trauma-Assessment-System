@@ -196,6 +196,15 @@ class TranscriptionRecord(_Row):
     corrected_at: UtcDatetime | None
 
 
+class CaseDeletionResult(BaseModel):
+    case_id: str
+    removed: dict[str, int]
+
+
+class TranscriptionDeletionResult(BaseModel):
+    id: int
+
+
 class CountItem(BaseModel):
     label: str
     count: int
@@ -240,7 +249,11 @@ class SystemResponse(BaseModel):
     indicator_names: list[str]
     speech_model: str
     speech_model_downloaded: bool
+    speech_model_download_mb: int
+    speech_device: Literal["CPU", "GPU"]
     max_upload_mb: int
     max_audio_seconds: int
     languages: list[str]
     authentication: Literal["not_implemented"]
+    encryption: Literal["AES-256-GCM"]
+    retention_days: int | None

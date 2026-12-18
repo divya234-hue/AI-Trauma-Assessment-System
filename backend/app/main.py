@@ -1,6 +1,7 @@
 """Local FastAPI entry point for the academic prototype."""
 
 import logging
+import traceback
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -21,6 +22,7 @@ from backend.app.config import (
 )
 from backend.app.database.init_db import init_db
 from backend.app.schemas.assessment import HealthResponse
+from backend.app.security.encryption import DecryptionError
 from backend.app.services.case_service import (
     CaseNotFoundError,
     ReviewConflictError,
@@ -67,14 +69,23 @@ async def guard_requests(request: Request, call_next):
         # CORS hides responses but does not stop a form post from another site.
         return JSONResponse({"detail": "Origin not allowed"}, status_code=403)
 
+    if "transfer-encoding" in request.headers:
+        # A chunked body has no declared size, so the limit could not apply.
+        return JSONResponse({"detail": "Content-Length is required"}, status_code=411)
     length = request.headers.get("content-length", "0")
     if not length.isdigit() or int(length) > MAX_REQUEST_BYTES:
         return JSONResponse({"detail": "Request is too large"}, status_code=413)
 
     try:
         response = await call_next(request)
-    except Exception:
-        logger.exception("Unhandled error on %s", request.url.path)
+    except Exception as error:
+        # Messages can quote submitted text, so log only the type and location.
+        logger.error(
+            "Unhandled %s on %s\n%s",
+            type(error).__name__,
+            request.url.path,
+            "".join(traceback.format_tb(error.__traceback__)),
+        )
         response = JSONResponse(
             {"detail": "Internal server error"}, status_code=500
         )
@@ -89,7 +100,7 @@ async def guard_requests(request: Request, call_next):
 app.add_middleware(
     CORSMiddleware,
     allow_origins=FRONTEND_ORIGINS,
-    allow_methods=["GET", "POST", "PUT", "PATCH"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
 )
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
@@ -121,6 +132,18 @@ async def handle_review_conflict(
     _: Request, error: ReviewConflictError
 ) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=409)
+
+
+@app.exception_handler(DecryptionError)
+async def handle_unreadable_data(_: Request, error: DecryptionError) -> JSONResponse:
+    logger.error("Stored data could not be decrypted: %s", error)
+    return JSONResponse(
+        {
+            "detail": "This record could not be decrypted. It may be damaged, or "
+            "the encryption key may have changed. Nothing was modified."
+        },
+        status_code=500,
+    )
 
 
 # Register routes

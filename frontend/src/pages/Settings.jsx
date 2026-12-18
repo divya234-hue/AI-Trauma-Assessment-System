@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 import { api, useApi } from "../api.js";
 import { Card, Field, Loadable, PageHeader } from "../components/ui.jsx";
 import { usePreferences } from "../preferences.jsx";
@@ -49,18 +51,11 @@ export default function Settings() {
           <ul>
             <li>Use fictional content only. Never enter a real person’s story.</li>
             <li>
-              Check-in answers and one-off text analyses are not stored.
+              Saved text is encrypted in a database file on this computer.
             </li>
-            <li>
-              Saved cases, analyses, reviews, notes and transcripts are stored
-              unencrypted in a database file on this computer.
-            </li>
-            <li>Audio recordings are processed in memory and never saved.</li>
-            <li>
-              Text and audio are not sent to any online service. The speech
-              model is downloaded once from Hugging Face.
-            </li>
+            <li>You can delete cases and transcripts at any time.</li>
           </ul>
+          <Link to="/privacy">Read the full privacy notice</Link>
         </Card>
 
         <Card title="Application and models">
@@ -76,13 +71,21 @@ export default function Settings() {
                 </dd>
                 <dt>Speech model</dt>
                 <dd>
-                  {data.speech_model},{" "}
+                  {data.speech_model} on the {data.speech_device},{" "}
                   {data.speech_model_downloaded
                     ? "downloaded"
                     : "downloads on first use"}
                 </dd>
                 <dt>Database</dt>
                 <dd>{data.database === "ok" ? "Working" : "Unavailable"}</dd>
+                <dt>Stored text</dt>
+                <dd>Encrypted with {data.encryption}</dd>
+                <dt>Automatic deletion</dt>
+                <dd>
+                  {data.retention_days
+                    ? `After ${data.retention_days} unchanged days`
+                    : "Off"}
+                </dd>
                 <dt>Login and roles</dt>
                 <dd>Not implemented</dd>
               </dl>

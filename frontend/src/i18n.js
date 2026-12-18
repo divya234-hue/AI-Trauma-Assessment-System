@@ -56,38 +56,87 @@ const STRINGS = {
     source: "Official source",
     call: "Call",
     checkedOn:
-      "Numbers were checked against the linked government sources on 18 December 2026. Availability can change, so confirm before relying on them.",
+      "Each entry shows when it was last compared with its official source. Services can change, so confirm before relying on them.",
+    hours: "Hours",
+    hours24: "24 hours, stated by the official source",
+    hoursUnknown: "Not stated by the official source",
+    area: "Area",
+    lastChecked: "Last checked",
+    pendingCheck: "Not yet verified",
+
+    syntheticOnly: "Fictional data only",
+    skipToContent: "Skip to content",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    useLight: "Use light theme",
+    useDark: "Use dark theme",
+    errorTitle: "Something went wrong",
+    tryAgain: "Try again",
+    errorFailed: "The request could not be completed. Please try again.",
+    errorOffline: "The app’s server cannot be reached. Check that it is running.",
+
+    privacy: "Privacy notice",
+    privacyIntro:
+      "Sahaara is an academic demonstration that runs on this computer. This page explains what happens to the text and audio you enter.",
+    privacyDoNotEnter: "What not to enter",
+    privacyDoNotEnterItems: [
+      "Do not enter a real person’s story, name, address, phone number or any other detail that could identify someone.",
+      "The app can spot e-mail addresses and long numbers, but not names or places. Please check the text yourself.",
+    ],
+    privacyStored: "What is stored",
+    privacyStoredItems: [
+      "Cases, analyses, reviews, notes and transcripts that you choose to save.",
+      "Their text is encrypted in a file on this computer. Case numbers, languages, dates, review status and the names of corrected indicators are not encrypted.",
+      "There is no login. Anyone who can use the app on this computer can read, change and delete what is saved.",
+      "Your language and theme choices are kept in this browser.",
+    ],
+    privacyNotStored: "What is not stored",
+    privacyNotStoredItems: [
+      "Check-in answers and one-off text analyses.",
+      "Audio recordings. A large file may be held in a temporary file while it is being processed.",
+      "Your text and audio are not sent to any online service. The speech model is downloaded once.",
+    ],
+    privacyDelete: "Deleting saved information",
+    privacyDeleteItems: [
+      "You can delete a case from its page and a transcript from the audio page.",
+      "The app keeps a record of the deleted number and the time of deletion, but not the content.",
+      "Backups made earlier can still contain deleted information until those backups are deleted too.",
+    ],
+    retentionOn:
+      "Automatic deletion is on: cases and transcripts you added are deleted after {days} days without a change, when the app’s server starts.",
+    retentionOff:
+      "Automatic deletion is off: saved information stays until someone deletes it.",
   },
   hi: {
     appName: "सहारा",
     tagline: "केस समीक्षा प्रोटोटाइप",
     overview: "अवलोकन",
-    cases: "केस एक्सप्लोरर",
+    cases: "केस सूची",
     analysis: "AI विश्लेषण",
     reviews: "मानव समीक्षा",
-    checkIn: "वेलबीइंग चेक-इन",
-    audio: "ऑडियो ट्रांसक्रिप्शन",
+    checkIn: "हालचाल चेक-इन",
+    audio: "ऑडियो से लेख",
     analytics: "आँकड़े",
     support: "सहायता संसाधन",
     settings: "सेटिंग्स",
     safetyNotice:
       "केवल काल्पनिक डेटा के लिए अकादमिक प्रोटोटाइप। यह चिकित्सीय या सुरक्षा उपकरण नहीं है।",
-    emergencyNotice: "भारत में तुरंत खतरा हो तो 112 पर कॉल करें।",
+    emergencyNotice: "भारत में अगर आप तुरंत खतरे में हैं, तो 112 पर कॉल करें।",
 
     checkInIntro:
       "आज के बारे में एक छोटा, वैकल्पिक चेक-इन। हर सवाल छोड़ा जा सकता है और आपका लिखा कुछ भी सहेजा नहीं जाता।",
     checkInWarning:
       "यह केवल काल्पनिक जवाबों के लिए अकादमिक डेमो है। अपनी वास्तविक निजी या आघात संबंधी जानकारी दर्ज न करें।",
     consent:
-      "मैं इस डेमो के लिए अपने काल्पनिक जवाबों को संसाधित करने की सहमति देता/देती हूँ। जवाब सहेजे नहीं जाते।",
+      "मैं इस डेमो में अपने काल्पनिक जवाबों के इस्तेमाल के लिए सहमत हूँ। जवाब सहेजे नहीं जाते।",
     start: "चेक-इन शुरू करें",
     back: "वापस",
     next: "आगे",
     skip: "छोड़ें",
     question: "सवाल",
     of: "/",
-    followUp: "वैकल्पिक अतिरिक्त सवाल",
-    reflectionTitle: "क्या आप कुछ और जोड़ना चाहते हैं? (वैकल्पिक)",
+    followUp: "एक और सवाल (वैकल्पिक)",
+    reflectionTitle: "क्या कुछ और जोड़ना है? (वैकल्पिक)",
     reflectionHint: "केवल काल्पनिक बात लिखें, अधिकतम 500 अक्षर।",
     reviewAnswers: "अपने जवाब देखें",
     notAnswered: "जवाब नहीं दिया",
@@ -107,13 +156,62 @@ const STRINGS = {
     startAgain: "फिर से शुरू करें",
 
     supportIntro:
-      "भारत की सार्वजनिक सेवाएँ। यह ऐप आपकी ओर से किसी से संपर्क नहीं करता, और AI का परिणाम यह तय नहीं करता कि आप मदद माँग सकते हैं या नहीं।",
+      "भारत की सार्वजनिक सेवाएँ। यह ऐप आपकी ओर से किसी से संपर्क नहीं करता, और AI का परिणाम कभी यह तय नहीं करता कि मदद माँगी जा सकती है या नहीं।",
     emergencyTitle: "आपातकाल",
     infoTitle: "जानकारी और सहायता सेवाएँ",
     source: "आधिकारिक स्रोत",
     call: "कॉल करें",
     checkedOn:
-      "नंबर 18 दिसंबर 2026 को दिए गए सरकारी स्रोतों से जाँचे गए। सेवाएँ बदल सकती हैं, इसलिए भरोसा करने से पहले पुष्टि करें।",
+      "हर सेवा के साथ लिखा है कि उसे आधिकारिक स्रोत से आखिरी बार कब मिलाया गया। सेवाएँ बदल सकती हैं, इसलिए भरोसा करने से पहले पुष्टि करें।",
+    hours: "समय",
+    hours24: "24 घंटे, आधिकारिक स्रोत के अनुसार",
+    hoursUnknown: "आधिकारिक स्रोत में समय नहीं बताया गया",
+    area: "क्षेत्र",
+    lastChecked: "पिछली जाँच",
+    pendingCheck: "अभी जाँचा नहीं गया",
+
+    syntheticOnly: "केवल काल्पनिक डेटा",
+    skipToContent: "सीधे मुख्य सामग्री पर जाएँ",
+    openMenu: "मेनू खोलें",
+    closeMenu: "मेनू बंद करें",
+    useLight: "हल्की थीम चुनें",
+    useDark: "गहरी थीम चुनें",
+    errorTitle: "कुछ गड़बड़ हो गई",
+    tryAgain: "फिर से कोशिश करें",
+    errorFailed: "यह काम पूरा नहीं हो सका। कृपया फिर से कोशिश करें।",
+    errorOffline: "ऐप के सर्वर से संपर्क नहीं हो पा रहा। देखें कि सर्वर चल रहा है या नहीं।",
+
+    privacy: "गोपनीयता सूचना",
+    privacyIntro:
+      "सहारा एक अकादमिक डेमो है जो इसी कंप्यूटर पर चलता है। यहाँ बताया गया है कि आपके लिखे शब्दों और ऑडियो का क्या होता है।",
+    privacyDoNotEnter: "क्या दर्ज न करें",
+    privacyDoNotEnterItems: [
+      "किसी असली व्यक्ति की कहानी, नाम, पता, फ़ोन नंबर या पहचान बताने वाली कोई भी जानकारी दर्ज न करें।",
+      "ऐप ईमेल पते और लंबे नंबर पहचान सकता है, लेकिन नाम या जगहें नहीं। कृपया खुद भी जाँच लें।",
+    ],
+    privacyStored: "क्या सहेजा जाता है",
+    privacyStoredItems: [
+      "वे केस, विश्लेषण, समीक्षाएँ, नोट और ऑडियो से बने लेख जिन्हें आप सहेजना चुनते हैं।",
+      "इनका लिखित हिस्सा इसी कंप्यूटर की एक फ़ाइल में एन्क्रिप्ट (सुरक्षित कोड में) करके रखा जाता है। केस नंबर, भाषा, तारीख, समीक्षा की स्थिति और सुधारे गए संकेतों के नाम एन्क्रिप्ट नहीं होते।",
+      "इसमें लॉगिन नहीं है। इस कंप्यूटर पर ऐप चलाने वाला कोई भी व्यक्ति सहेजी गई जानकारी पढ़, बदल और हटा सकता है।",
+      "आपकी चुनी हुई भाषा और थीम इसी ब्राउज़र में रहती है।",
+    ],
+    privacyNotStored: "क्या नहीं सहेजा जाता",
+    privacyNotStoredItems: [
+      "चेक-इन के जवाब और बिना सहेजे किए गए विश्लेषण।",
+      "ऑडियो रिकॉर्डिंग। बड़ी फ़ाइल प्रक्रिया के दौरान कुछ समय के लिए अस्थायी फ़ाइल में रह सकती है।",
+      "आपका लिखा और आपका ऑडियो किसी ऑनलाइन सेवा को नहीं भेजा जाता। बोली पहचानने वाला मॉडल केवल एक बार डाउनलोड होता है।",
+    ],
+    privacyDelete: "सहेजी गई जानकारी हटाना",
+    privacyDeleteItems: [
+      "आप केस को उसके पेज से और ऑडियो से बने लेख को ऑडियो पेज से हटा सकते हैं।",
+      "ऐप हटाए गए रिकॉर्ड का नंबर और हटाने का समय रखता है, उसकी सामग्री नहीं।",
+      "पहले बनाए गए बैकअप में हटाई गई जानकारी तब तक रह सकती है, जब तक वे बैकअप भी न हटाए जाएँ।",
+    ],
+    retentionOn:
+      "अपने-आप हटाना चालू है: आपके जोड़े केस और लेख {days} दिन तक कोई बदलाव न होने पर, ऐप का सर्वर शुरू होते समय हटा दिए जाते हैं।",
+    retentionOff:
+      "अपने-आप हटाना बंद है: सहेजी गई जानकारी तब तक रहती है, जब तक कोई उसे न हटाए।",
   },
 };
 

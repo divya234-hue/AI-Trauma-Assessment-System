@@ -15,6 +15,7 @@ Paths below start with `/api/v1`, except `/health`.
 | GET | `/cases` | List cases (parameters below) |
 | POST | `/cases` | Save a fictional case |
 | GET | `/cases/{case_id}` | Case, latest analysis, review and history |
+| DELETE | `/cases/{case_id}` | Permanently delete a case and everything linked to it |
 | POST | `/cases/{case_id}/assessments` | Run and store an analysis |
 | PATCH | `/cases/{case_id}/review` | Change `status`, `conclusion` or `support_pathways` |
 | POST | `/cases/{case_id}/review/notes` | Add a note |
@@ -23,6 +24,7 @@ Paths below start with `/api/v1`, except `/health`.
 | POST | `/transcriptions` | Transcribe an upload or bundled sample |
 | GET | `/transcriptions` | Latest 50 saved transcripts |
 | PATCH | `/transcriptions/{id}` | Save a corrected transcript |
+| DELETE | `/transcriptions/{id}` | Permanently delete a saved transcript |
 | GET | `/assessments/questionnaire` | Check-in questions; `language=en` or `hi` |
 | POST | `/assessments/questionnaire/follow-ups` | Optional follow-up questions |
 | POST | `/assessments/questionnaire/assess` | Check-in observations; stores nothing |
@@ -67,7 +69,14 @@ PATCH /api/v1/cases/SYN-EN-001/review
 {"status": "reviewed", "conclusion": "Discuss legal options.", "support_pathways": ["legal"]}
 ```
 
-`POST /transcriptions` takes form data: `confirm_synthetic=true`, then either `file` or `sample_id`, and optionally `language` (`en`, `hi`) and `save`.
+`POST /transcriptions` takes form data: `confirm_synthetic=true`, then either `file` or `sample_id`, and optionally `language` (`en`, `hi`, `hinglish`) and `save`.
+
+Deleting a case returns status 200 and what was removed:
+
+```json
+DELETE /api/v1/cases/SYN-EN-001
+{"case_id": "SYN-EN-001", "removed": {"notes": 0, "corrections": 0, "reviews": 1, "analyses": 1, "history_entries": 1, "cases": 1}}
+```
 
 ## Errors
 
@@ -79,7 +88,8 @@ Errors are JSON with a `detail` field: a sentence, or a list of `{type, loc, msg
 | 403 | Change requested by a website that is not allowed |
 | 404 | Case or transcript not found |
 | 409 | Not allowed in the review's current status |
+| 411 | Request without a declared size |
 | 413 | Request or file too large |
 | 422 | Invalid input or audio |
-| 500 | Unexpected error; details are only in the backend log |
+| 500 | Unexpected error, or a stored record that cannot be decrypted |
 | 503 | Speech model unavailable |

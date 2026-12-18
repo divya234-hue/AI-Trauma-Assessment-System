@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router";
-import { ArrowLeft, Check, Plus, RefreshCw, ScanText, X } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router";
+import { ArrowLeft, Check, Plus, RefreshCw, ScanText, Trash2, X } from "lucide-react";
 
 import { api, errorMessage, useApi } from "../api.js";
 import AnalysisView from "../components/AnalysisView.jsx";
+import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import { ActivityList, SOURCE_LABELS } from "../components/CaseParts.jsx";
 import {
   Card,
@@ -276,12 +277,51 @@ function ReviewPanel({ detail, indicatorNames, run, busy }) {
   );
 }
 
+function DeleteCaseDialog({ detail, onClose }) {
+  const toast = useToast();
+  const navigate = useNavigate();
+
+  async function remove() {
+    await api.deleteCase(detail.case_id);
+    toast(`${detail.case_id} was deleted`);
+    navigate("/cases", { replace: true });
+  }
+
+  return (
+    <ConfirmDialog
+      title={`Delete ${detail.case_id}?`}
+      confirmLabel="Delete permanently"
+      typeToConfirm={detail.case_id}
+      onConfirm={remove}
+      onClose={onClose}
+    >
+      <p>This cannot be undone in the app. It deletes:</p>
+      <ul>
+        <li>the case text</li>
+        <li>all AI analyses ({detail.assessment_count})</li>
+        <li>
+          the review, its conclusion, {detail.review.notes.length} notes and{" "}
+          {detail.review.corrections.length} corrections
+        </li>
+        <li>this case’s history</li>
+      </ul>
+      <p>
+        These stay: one history entry with the case ID and deletion time,
+        existing backups, and any transcript you saved separately.
+        {detail.source === "bundled" &&
+          " This sample also stays in the project’s sample file, but it will not be loaded again."}
+      </p>
+    </ConfirmDialog>
+  );
+}
+
 export default function CaseDetail() {
   const { caseId } = useParams();
   const state = useApi(() => api.case(caseId), caseId);
   const system = useApi(api.system);
   const toast = useToast();
   const [busy, setBusy] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   // Run a change, show its outcome, and use the case it returns.
   async function run(action, message) {
@@ -315,11 +355,26 @@ export default function CaseDetail() {
                   {formatDateTime(detail.created_at)}
                 </p>
               </div>
-              <StatusBadge status={detail.review_status} />
+              <div className="actions">
+                <StatusBadge status={detail.review_status} />
+                <button
+                  className="button"
+                  disabled={busy}
+                  onClick={() => setDeleting(true)}
+                >
+                  <Trash2 size={16} aria-hidden /> Delete case
+                </button>
+              </div>
             </div>
+            {deleting && (
+              <DeleteCaseDialog
+                detail={detail}
+                onClose={() => setDeleting(false)}
+              />
+            )}
             <div className="grid two">
               <div className="stack">
-                <Card title="Case text" hint="Fictional">
+                <Card title="Case text" hint="Fictional demonstration data">
                   <p className="prose">{detail.text}</p>
                 </Card>
                 <Card

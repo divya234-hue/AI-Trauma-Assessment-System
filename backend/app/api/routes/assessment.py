@@ -52,8 +52,8 @@ def get_wellbeing_questionnaire(
         "For synthetic demonstrations only. Answers are processed locally for "
         "this response and are not stored. This is not a diagnosis or safety assessment."
         if language == "en"
-        else "केवल कृत्रिम उदाहरणों के प्रदर्शन के लिए। उत्तर स्थानीय रूप से "
-        "संसाधित होते हैं और सहेजे नहीं जाते। यह निदान या सुरक्षा आकलन नहीं है।"
+        else "केवल काल्पनिक उदाहरणों के लिए। जवाब इसी कंप्यूटर पर इस्तेमाल होते हैं "
+        "और सहेजे नहीं जाते। यह निदान या सुरक्षा आकलन नहीं है।"
     )
     return QuestionnaireResponse(
         questionnaire_id="wellbeing_check_in",
@@ -100,8 +100,8 @@ def get_wellbeing_follow_ups(
             "For synthetic demonstrations only. These optional, non-leading "
             "prompts are based only on your selected answers."
             if submission.language == "en"
-            else "केवल कृत्रिम उदाहरणों के लिए। ये वैकल्पिक, खुले प्रश्न आपके "
-            "चुने हुए उत्तरों पर आधारित हैं।"
+            else "केवल काल्पनिक उदाहरणों के लिए। ये वैकल्पिक, खुले सवाल आपके "
+            "चुने हुए जवाबों पर आधारित हैं।"
         ),
     )
 
