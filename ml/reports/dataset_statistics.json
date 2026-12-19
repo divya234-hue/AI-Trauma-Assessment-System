@@ -1,0 +1,104 @@
+{
+  "dataset_version": "synthetic-distress-v1",
+  "synthetic": true,
+  "note": "Synthetic demonstration data: fictional sentences written by an AI assistant, not reviewed by experts. Labels are not diagnoses.",
+  "removed_rows": {
+    "missing_value": 0,
+    "duplicate": 0
+  },
+  "near_duplicate_pairs_across_scenarios": 0,
+  "all": {
+    "rows": 600,
+    "scenarios": 200,
+    "labels": {
+      "distress_indicator": 300,
+      "no_distress_indicator": 300
+    },
+    "languages": {
+      "English": 200,
+      "Hindi": 200,
+      "Hinglish": 200
+    },
+    "words_per_text": {
+      "min": 6,
+      "mean": 11.2,
+      "max": 19
+    },
+    "mean_words_by_label": {
+      "distress_indicator": 12.1,
+      "no_distress_indicator": 10.3
+    },
+    "language_rule_disagreements": 21
+  },
+  "splits": {
+    "train": {
+      "rows": 420,
+      "scenarios": 140,
+      "labels": {
+        "distress_indicator": 210,
+        "no_distress_indicator": 210
+      },
+      "languages": {
+        "English": 140,
+        "Hindi": 140,
+        "Hinglish": 140
+      },
+      "words_per_text": {
+        "min": 6,
+        "mean": 11.2,
+        "max": 19
+      },
+      "mean_words_by_label": {
+        "distress_indicator": 12.2,
+        "no_distress_indicator": 10.2
+      },
+      "language_rule_disagreements": 16
+    },
+    "validation": {
+      "rows": 90,
+      "scenarios": 30,
+      "labels": {
+        "distress_indicator": 45,
+        "no_distress_indicator": 45
+      },
+      "languages": {
+        "English": 30,
+        "Hindi": 30,
+        "Hinglish": 30
+      },
+      "words_per_text": {
+        "min": 7,
+        "mean": 11.1,
+        "max": 16
+      },
+      "mean_words_by_label": {
+        "distress_indicator": 12.1,
+        "no_distress_indicator": 10.1
+      },
+      "language_rule_disagreements": 3
+    },
+    "test": {
+      "rows": 90,
+      "scenarios": 30,
+      "labels": {
+        "distress_indicator": 45,
+        "no_distress_indicator": 45
+      },
+      "languages": {
+        "English": 30,
+        "Hindi": 30,
+        "Hinglish": 30
+      },
+      "words_per_text": {
+        "min": 7,
+        "mean": 11.5,
+        "max": 19
+      },
+      "mean_words_by_label": {
+        "distress_indicator": 11.7,
+        "no_distress_indicator": 11.2
+      },
+      "language_rule_disagreements": 2
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "dataset_version": "synthetic-distress-v1",
+  "synthetic": true,
+  "note": "Synthetic demonstration data: fictional sentences written by an AI assistant, not reviewed by experts. Labels are not diagnoses.",
+  "dataset_fingerprint": "f0a4157181ac333b",
+  "labels": [
+    "no_distress_indicator",
+    "distress_indicator"
+  ],
+  "seed": 42,
+  "split": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "near_duplicate_threshold": 0.85,
+  "rows": {
+    "train": 420,
+    "validation": 90,
+    "test": 90
+  },
+  "fingerprints": {
+    "train": "1eb2896f906478df",
+    "validation": "af4ee44a2f0e09bb",
+    "test": "c441aaab4b2dacff"
+  }
+}

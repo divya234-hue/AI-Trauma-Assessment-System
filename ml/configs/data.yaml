@@ -1,0 +1,21 @@
+# Shared by every model, so that all of them see exactly the same splits.
+dataset_path: ml/data/raw/synthetic_distress_v1.csv
+dataset_version: synthetic-distress-v1
+synthetic: true
+# Copied into the split manifest and the statistics report.
+note: >-
+  Synthetic demonstration data: fictional sentences written by an AI assistant,
+  not reviewed by experts. Labels are not diagnoses.
+seed: 42
+
+# Experimental text labels. They are not diagnoses.
+labels: [no_distress_indicator, distress_indicator]
+positive_label: distress_indicator
+languages: [English, Hindi, Hinglish]
+
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+# Texts at least this similar (0 to 1, by character patterns) share a split.
+near_duplicate_threshold: 0.85

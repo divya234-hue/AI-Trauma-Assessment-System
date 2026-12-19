@@ -1,0 +1,91 @@
+scenario_id,text,label,language
+D002,My hands start shaking every time the phone rings.,distress_indicator,English
+D002,फ़ोन की घंटी बजते ही मेरे हाथ काँपने लगते हैं।,distress_indicator,Hindi
+D002,Phone bajte hi mere haath kaanpne lagte hain.,distress_indicator,Hinglish
+D010,"I have stopped eating, food just feels heavy in my mouth.",distress_indicator,English
+D010,"मैंने खाना छोड़ दिया है, निवाला गले से नीचे नहीं उतरता।",distress_indicator,Hindi
+D010,"Khana chhod diya hai, niwala gale se neeche hi nahi utarta.",distress_indicator,Hinglish
+D011,Every day at work he insults me in front of everyone and I feel worthless.,distress_indicator,English
+D011,दफ़्तर में वह रोज़ सबके सामने मेरा अपमान करता है और मैं खुद को बेकार समझने लगी हूँ।,distress_indicator,Hindi
+D011,"Office mein woh roz sabke saamne insult karta hai, main khud ko bekaar samajhne laga hoon.",distress_indicator,Hinglish
+D016,The neighbours threw stones at our house and we are too afraid to step out.,distress_indicator,English
+D016,पड़ोसियों ने हमारे घर पर पत्थर फेंके और हम बाहर निकलने से डरते हैं।,distress_indicator,Hindi
+D016,"Padosiyon ne ghar par patthar phenke, hum bahar nikalne se darte hain.",distress_indicator,Hinglish
+D042,I sit in the dark for hours and just stare at the wall.,distress_indicator,English
+D042,मैं घंटों अँधेरे में बैठकर दीवार को देखता रहता हूँ।,distress_indicator,Hindi
+D042,Ghanton andhere mein baith kar deewar ko dekhti rehti hoon.,distress_indicator,Hinglish
+D043,He checks my phone every night and I live in constant fear.,distress_indicator,English
+D043,वह हर रात मेरा फ़ोन देखता है और मैं हर समय सहमी रहती हूँ।,distress_indicator,Hindi
+D043,"Woh har raat mera phone check karta hai, main har time sehmi rehti hoon.",distress_indicator,Hinglish
+D051,"I cannot tell my parents, they will be shattered.",distress_indicator,English
+D051,"मैं माँ-बाप को नहीं बता सकता, वे टूट जाएँगे, और यह बोझ मुझसे उठता नहीं।",distress_indicator,Hindi
+D051,"Mummy papa ko bata nahi sakti, yeh bojh mujhse uthta nahi.",distress_indicator,Hinglish
+D056,"I am so worried about my son, he has not come home since morning.",distress_indicator,English
+D056,"मुझे बेटे की बहुत चिंता है, वह सुबह से घर नहीं लौटा।",distress_indicator,Hindi
+D056,"Bete ki bahut tension hai, subah se ghar nahi aaya.",distress_indicator,Hinglish
+D057,Even in a crowd I feel as if someone is watching me.,distress_indicator,English
+D057,भीड़ में भी लगता है कि कोई मुझ पर नज़र रख रहा है और मैं बेचैन हो जाती हूँ।,distress_indicator,Hindi
+D057,"Bheed mein bhi lagta hai koi mujh par nazar rakh raha hai, bechain ho jaata hoon.",distress_indicator,Hinglish
+D066,"He has locked me in the room, please call somebody.",distress_indicator,English
+D066,"उसने मुझे कमरे में बंद कर दिया है, किसी को बुला दीजिए।",distress_indicator,Hindi
+D066,"Usne mujhe room mein band kar diya, please kisi ko bula do.",distress_indicator,Hinglish
+D071,"I have not told my husband, I am afraid of how he will react.",distress_indicator,English
+D071,"मैंने पति को नहीं बताया, डरती हूँ कि वे क्या करेंगे।",distress_indicator,Hindi
+D071,"Husband ko nahi bataya, darti hoon ki woh kya karenge.",distress_indicator,Hinglish
+D073,"I cannot stop shaking, they just left after threatening us.",distress_indicator,English
+D073,वे अभी धमकी देकर गए हैं और मेरी कँपकँपी रुक नहीं रही।,distress_indicator,Hindi
+D073,"Abhi dhamki dekar gaye hain, meri kanpkanpi ruk nahi rahi.",distress_indicator,Hinglish
+D074,At school they make me sit apart and it hurts every day.,distress_indicator,English
+D074,स्कूल में मुझे अलग बैठाते हैं और यह बात रोज़ चुभती है।,distress_indicator,Hindi
+D074,"School mein mujhe alag bithate hain, roz dil dukhta hai.",distress_indicator,Hinglish
+D079,My voice trembles when I try to explain what happened.,distress_indicator,English
+D079,जो हुआ वह बताने लगूँ तो आवाज़ काँपने लगती है।,distress_indicator,Hindi
+D079,Jo hua woh batane lagun toh awaaz kaanpne lagti hai.,distress_indicator,Hinglish
+D092,The loneliness at night is the hardest part.,distress_indicator,English
+D092,रात का अकेलापन सबसे ज़्यादा सताता है।,distress_indicator,Hindi
+D092,Raat ka akelapan sabse zyada satata hai.,distress_indicator,Hinglish
+N006,I want to change the address of my shop on the licence.,no_distress_indicator,English
+N006,मुझे लाइसेंस पर अपनी दुकान का पता बदलवाना है।,no_distress_indicator,Hindi
+N006,Mujhe licence par apni dukaan ka address change karwana hai.,no_distress_indicator,Hinglish
+N014,My family is visiting this weekend and I am cleaning the house.,no_distress_indicator,English
+N014,इस हफ़्ते परिवार आ रहा है और मैं घर साफ़ कर रहा हूँ।,no_distress_indicator,Hindi
+N014,"Is weekend family aa rahi hai, main ghar saaf kar rahi hoon.",no_distress_indicator,Hinglish
+N023,They asked a few simple questions and I answered all of them.,no_distress_indicator,English
+N023,उन्होंने कुछ आसान सवाल पूछे और मैंने सबके जवाब दे दिए।,no_distress_indicator,Hindi
+N023,"Unhone kuch easy sawaal pooche, maine sabke jawab de diye.",no_distress_indicator,Hinglish
+N025,"Everything is fine here, I only called to ask the date.",no_distress_indicator,English
+N025,"यहाँ सब ठीक है, मैंने बस तारीख़ पूछने के लिए फ़ोन किया।",no_distress_indicator,Hindi
+N025,"Yahan sab theek hai, bas date poochne ke liye phone kiya.",no_distress_indicator,Hinglish
+N026,The boys broke a window while playing cricket and paid for it.,no_distress_indicator,English
+N026,क्रिकेट खेलते हुए लड़कों ने खिड़की तोड़ दी और पैसे भी दे दिए।,no_distress_indicator,Hindi
+N026,Cricket khelte hue ladkon ne khidki todi aur paise bhi de diye.,no_distress_indicator,Hinglish
+N027,The house is quiet today because the children are at school.,no_distress_indicator,English
+N027,आज घर में शांति है क्योंकि बच्चे स्कूल गए हैं।,no_distress_indicator,Hindi
+N027,Aaj ghar mein shaanti hai kyunki bachche school gaye hain.,no_distress_indicator,Hinglish
+N039,I walked past their house and waved at the old lady.,no_distress_indicator,English
+N039,मैं उनके घर के सामने से गुज़रा और दादी को हाथ हिलाया।,no_distress_indicator,Hindi
+N039,Unke ghar ke saamne se guzri aur dadi ko haath hilaya.,no_distress_indicator,Hinglish
+N043,He checks the meter every month and gives us the bill.,no_distress_indicator,English
+N043,वह हर महीने मीटर देखकर बिल दे जाता है।,no_distress_indicator,Hindi
+N043,Woh har mahine meter check karke bill de jaata hai.,no_distress_indicator,Hinglish
+N045,"I was angry about the late train, but it does not matter now.",no_distress_indicator,English
+N045,"ट्रेन लेट होने पर गुस्सा आया था, पर अब कोई बात नहीं।",no_distress_indicator,Hindi
+N045,"Train late hone par gussa aaya tha, par ab koi baat nahi.",no_distress_indicator,Hinglish
+N053,"I had a headache after the match, but it went away.",no_distress_indicator,English
+N053,"मैच के बाद सिर में दर्द था, पर अब चला गया।",no_distress_indicator,Hindi
+N053,"Match ke baad sar mein dard tha, par ab chala gaya.",no_distress_indicator,Hinglish
+N058,"I am tired after the long walk, but it was worth it.",no_distress_indicator,English
+N058,"लंबी सैर के बाद थक गया हूँ, पर मज़ा आया।",no_distress_indicator,Hindi
+N058,"Lambi walk ke baad thak gayi hoon, par maza aaya.",no_distress_indicator,Hinglish
+N062,When it rains we make pakoras and sit near the window.,no_distress_indicator,English
+N062,बारिश होती है तो हम पकौड़े बनाकर खिड़की के पास बैठते हैं।,no_distress_indicator,Hindi
+N062,Baarish hoti hai toh hum pakode bana kar khidki ke paas baithte hain.,no_distress_indicator,Hinglish
+N068,I keep the lights on in the evening so guests can find the door.,no_distress_indicator,English
+N068,मैं शाम को बत्ती जलाकर रखती हूँ ताकि मेहमानों को दरवाज़ा मिल जाए।,no_distress_indicator,Hindi
+N068,Shaam ko light on rakhta hoon taaki guests ko darwaza mil jaye.,no_distress_indicator,Hinglish
+N080,The pain in my knee is gone since I started walking daily.,no_distress_indicator,English
+N080,रोज़ टहलने से घुटने का दर्द चला गया।,no_distress_indicator,Hindi
+N080,Roz walk karne se ghutne ka dard chala gaya.,no_distress_indicator,Hinglish
+N086,That office opens at ten and closes at five.,no_distress_indicator,English
+N086,वह दफ़्तर दस बजे खुलता है और पाँच बजे बंद होता है।,no_distress_indicator,Hindi
+N086,Woh office das baje khulta hai aur paanch baje band hota hai.,no_distress_indicator,Hinglish

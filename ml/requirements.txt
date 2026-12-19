@@ -1,0 +1,11 @@
+# For ml/ only; the app does not need these. Install backend/requirements.txt first.
+#   pip install -r ml/requirements.txt
+# With an NVIDIA GPU, install this build of PyTorch first (about 2.5 GB):
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cu132
+torch==2.16.0
+transformers==5.27.1
+accelerate==1.16.0
+scikit-learn==1.10.0
+joblib==1.6.0
+matplotlib==3.11.2
+PyYAML==6.0.5
