@@ -1,8 +1,10 @@
-model_name: baseline
+model_name: baseline-tfidf-logreg
 description: TF-IDF (words and characters) + Logistic Regression
 seed: 42
 
+# Passed to scikit-learn's TfidfVectorizer.
 word_tfidf:
+  analyzer: word
   # scikit-learn's default pattern breaks up Hindi words and drops negations:
   # "नहीं" becomes "नह" and "don't" becomes "don". Never add stop words either.
   token_pattern: "[\\w'\\u0900-\\u0963\\u0966-\\u097F]+"
@@ -11,11 +13,13 @@ word_tfidf:
   min_df: 1
   sublinear_tf: true
 char_tfidf:
+  analyzer: char_wb  # patterns stay inside one word
   ngram_range: [2, 5]
   max_features: 50000
   min_df: 1
   sublinear_tf: true
 
+# Passed to scikit-learn's LogisticRegression.
 logistic_regression:
   class_weight: balanced
   max_iter: 2000

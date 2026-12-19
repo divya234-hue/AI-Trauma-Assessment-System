@@ -1,0 +1,3 @@
+# Made by training; run `python -m ml.training.train_baseline` to rebuild.
+# The .json files describe each model and can be tracked.
+*.joblib

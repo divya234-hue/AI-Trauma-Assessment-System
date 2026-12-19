@@ -76,7 +76,7 @@ Taken from the running app with fictional data. Select one to enlarge it.
 | **Backend** | Python 3.12, FastAPI, Pydantic, Uvicorn |
 | **Data** | SQLite, SQLAlchemy, Alembic migrations |
 | **Speech** | faster-whisper (`large-v3-turbo`), PyAV, librosa |
-| **Text analysis** | Hand-written Python rules; no trained text model |
+| **Text analysis** | Hand-written Python rules; the app uses no trained text model |
 | **Security** | AES-256-GCM from the `cryptography` package |
 | **Testing** | `unittest`, Vitest, Testing Library |
 
@@ -126,6 +126,10 @@ The rules are transparent by design, so explanations are exact and not added aft
 **Transcription:** with the language selected, 3.4–7.3% of words were wrong across 120 computer-generated Hindi and Hinglish recordings. Real speech would be worse and has not been measured.
 
 **Text rules:** accuracy on unseen text has not been measured. They are only checked against the 12 bundled examples they were written with.
+
+### Separate experiment: a trained baseline
+
+`ml/` holds a small text classifier (TF-IDF and Logistic Regression) trained on 600 synthetic sentences. **The app does not use it,** and it plays no part in any assessment. [ML baseline](docs/ml-baseline.md) explains how to train it, its results and its weaknesses.
 
 [AI methodology](docs/ai-methodology.md) has the full results, test conditions and known weaknesses.
 
@@ -222,12 +226,15 @@ Only the encryption key is required. Backend settings can be environment variabl
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests
 .\.venv\Scripts\python.exe scripts/evaluate_indicators.py
+.\.venv\Scripts\python.exe -m unittest discover -s ml/tests
 cd frontend
 npm test
 npm run build
 ```
 
 Backend tests cover the API, text rules, audio handling, encryption, migrations, backups and deletion. They use temporary databases and a test key, never your own. Frontend tests cover the main pages, error messages and confirmation steps.
+
+The `ml/tests` command needs the extra packages listed in [ML baseline](docs/ml-baseline.md#set-up).
 
 Speech accuracy is measured separately with `scripts/evaluate_transcription.py`.
 
@@ -255,6 +262,7 @@ AI-Trauma-Assessment-System/
 │   ├── components/       Shared interface parts and charts
 │   ├── pages/            One file per screen
 │   └── test/
+├── ml/                   Separate text classifier experiment, not used by the app
 └── scripts/              Keys and backups, sample data, evaluations
 ```
 
@@ -287,6 +295,7 @@ The app never diagnoses, scores risk, decides whether someone is safe, or contac
 | [Architecture](docs/architecture.md) | Components, data flow, database and design choices |
 | [API](docs/api-documentation.md) | Endpoints, examples and errors |
 | [AI methodology](docs/ai-methodology.md) | Rules, speech pipeline, evaluation and weaknesses |
+| [ML baseline](docs/ml-baseline.md) | Experimental text classifier: training, use, results and limits |
 | [Security and privacy](docs/security-and-privacy.md) | Encryption, keys, backups, deletion |
 | [Security audit](docs/security-audit.md) | Problems found, fixed and still open |
 | [Ethical guidelines](docs/ethical_guidelines.md) | Principles and limits on use |

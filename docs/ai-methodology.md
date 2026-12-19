@@ -2,7 +2,7 @@
 
 ## Summary
 
-Text analysis is a set of hand-written keyword rules named `sahaara-rules`. No text model has been trained. Speech-to-text uses the existing open-source Whisper `large-v3-turbo` model without changes. Nothing here has been clinically validated.
+Text analysis is a set of hand-written keyword rules named `sahaara-rules`. The app uses no trained text model; the [ML baseline](ml-baseline.md) is a separate experiment. Speech-to-text uses the existing open-source Whisper `large-v3-turbo` model without changes. Nothing here has been clinically validated.
 
 ## Text pipeline
 
