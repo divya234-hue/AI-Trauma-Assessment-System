@@ -1,0 +1,656 @@
+{
+  "dataset_version": "synthetic-distress-v2",
+  "synthetic": true,
+  "note": "Synthetic demonstration data: fictional sentences written by an AI assistant, not reviewed by experts. Labels are not diagnoses.",
+  "removed_rows": {
+    "missing_value": 0,
+    "duplicate": 0
+  },
+  "near_duplicate_pairs_across_scenarios": 0,
+  "all": {
+    "rows": 1110,
+    "scenarios": 325,
+    "labels": {
+      "distress_indicator": 555,
+      "no_distress_indicator": 555
+    },
+    "languages": {
+      "English": 370,
+      "Hindi": 370,
+      "Hinglish": 370
+    },
+    "words_per_text": {
+      "min": 3,
+      "mean": 11.1,
+      "max": 19
+    },
+    "mean_words_by_label": {
+      "distress_indicator": 11.7,
+      "no_distress_indicator": 10.6
+    },
+    "language_rule_disagreements": 29
+  },
+  "new_rows": {
+    "rows": 600,
+    "scenarios": 155,
+    "labels": {
+      "no_distress_indicator": 300,
+      "distress_indicator": 300
+    },
+    "languages": {
+      "English": 200,
+      "Hindi": 200,
+      "Hinglish": 200
+    },
+    "words_per_text": {
+      "min": 3,
+      "mean": 11.0,
+      "max": 19
+    },
+    "mean_words_by_label": {
+      "distress_indicator": 11.2,
+      "no_distress_indicator": 10.9
+    },
+    "language_rule_disagreements": 10
+  },
+  "splits": {
+    "train": {
+      "rows": 870,
+      "scenarios": 256,
+      "labels": {
+        "distress_indicator": 435,
+        "no_distress_indicator": 435
+      },
+      "languages": {
+        "English": 290,
+        "Hindi": 290,
+        "Hinglish": 290
+      },
+      "words_per_text": {
+        "min": 3,
+        "mean": 11.0,
+        "max": 19
+      },
+      "mean_words_by_label": {
+        "distress_indicator": 11.6,
+        "no_distress_indicator": 10.4
+      },
+      "language_rule_disagreements": 24
+    },
+    "validation": {
+      "rows": 240,
+      "scenarios": 69,
+      "labels": {
+        "distress_indicator": 120,
+        "no_distress_indicator": 120
+      },
+      "languages": {
+        "English": 80,
+        "Hindi": 80,
+        "Hinglish": 80
+      },
+      "words_per_text": {
+        "min": 6,
+        "mean": 11.4,
+        "max": 18
+      },
+      "mean_words_by_label": {
+        "distress_indicator": 11.9,
+        "no_distress_indicator": 11.0
+      },
+      "language_rule_disagreements": 5
+    }
+  },
+  "cues": {
+    "version_1_train_and_validation": {
+      "negation": {
+        "English": {
+          "distress_indicator": {
+            "with": 26,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 6,
+            "rows": 85
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 37,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 6,
+            "rows": 85
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 33,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 6,
+            "rows": 85
+          }
+        }
+      },
+      "first person": {
+        "English": {
+          "distress_indicator": {
+            "with": 84,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 61,
+            "rows": 85
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 65,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 47,
+            "rows": 85
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 40,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 32,
+            "rows": 85
+          }
+        }
+      },
+      "the": {
+        "English": {
+          "distress_indicator": {
+            "with": 27,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 65,
+            "rows": 85
+          }
+        }
+      },
+      "is / am": {
+        "English": {
+          "distress_indicator": {
+            "with": 26,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 16,
+            "rows": 85
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 64,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 30,
+            "rows": 85
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 63,
+            "rows": 85
+          },
+          "no_distress_indicator": {
+            "with": 30,
+            "rows": 85
+          }
+        }
+      }
+    },
+    "new_rows": {
+      "negation": {
+        "English": {
+          "distress_indicator": {
+            "with": 19,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 40,
+            "rows": 100
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 19,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 40,
+            "rows": 100
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 19,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 40,
+            "rows": 100
+          }
+        }
+      },
+      "first person": {
+        "English": {
+          "distress_indicator": {
+            "with": 66,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 73,
+            "rows": 100
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 65,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 70,
+            "rows": 100
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 65,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 70,
+            "rows": 100
+          }
+        }
+      },
+      "the": {
+        "English": {
+          "distress_indicator": {
+            "with": 62,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 33,
+            "rows": 100
+          }
+        }
+      },
+      "is / am": {
+        "English": {
+          "distress_indicator": {
+            "with": 24,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 50,
+            "rows": 100
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 50,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 66,
+            "rows": 100
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 50,
+            "rows": 100
+          },
+          "no_distress_indicator": {
+            "with": 65,
+            "rows": 100
+          }
+        }
+      }
+    },
+    "version_2": {
+      "negation": {
+        "English": {
+          "distress_indicator": {
+            "with": 45,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 46,
+            "rows": 185
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 56,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 46,
+            "rows": 185
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 52,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 46,
+            "rows": 185
+          }
+        }
+      },
+      "first person": {
+        "English": {
+          "distress_indicator": {
+            "with": 150,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 134,
+            "rows": 185
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 130,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 117,
+            "rows": 185
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 105,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 102,
+            "rows": 185
+          }
+        }
+      },
+      "the": {
+        "English": {
+          "distress_indicator": {
+            "with": 89,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 98,
+            "rows": 185
+          }
+        }
+      },
+      "is / am": {
+        "English": {
+          "distress_indicator": {
+            "with": 50,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 66,
+            "rows": 185
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 114,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 96,
+            "rows": 185
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 113,
+            "rows": 185
+          },
+          "no_distress_indicator": {
+            "with": 95,
+            "rows": 185
+          }
+        }
+      }
+    },
+    "version_2_train": {
+      "negation": {
+        "English": {
+          "distress_indicator": {
+            "with": 33,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 33,
+            "rows": 145
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 41,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 33,
+            "rows": 145
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 38,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 33,
+            "rows": 145
+          }
+        }
+      },
+      "first person": {
+        "English": {
+          "distress_indicator": {
+            "with": 119,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 103,
+            "rows": 145
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 101,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 91,
+            "rows": 145
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 79,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 79,
+            "rows": 145
+          }
+        }
+      },
+      "the": {
+        "English": {
+          "distress_indicator": {
+            "with": 67,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 83,
+            "rows": 145
+          }
+        }
+      },
+      "is / am": {
+        "English": {
+          "distress_indicator": {
+            "with": 39,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 51,
+            "rows": 145
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 91,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 73,
+            "rows": 145
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 91,
+            "rows": 145
+          },
+          "no_distress_indicator": {
+            "with": 72,
+            "rows": 145
+          }
+        }
+      }
+    },
+    "version_2_validation": {
+      "negation": {
+        "English": {
+          "distress_indicator": {
+            "with": 12,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 13,
+            "rows": 40
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 15,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 13,
+            "rows": 40
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 14,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 13,
+            "rows": 40
+          }
+        }
+      },
+      "first person": {
+        "English": {
+          "distress_indicator": {
+            "with": 31,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 31,
+            "rows": 40
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 29,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 26,
+            "rows": 40
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 26,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 23,
+            "rows": 40
+          }
+        }
+      },
+      "the": {
+        "English": {
+          "distress_indicator": {
+            "with": 22,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 15,
+            "rows": 40
+          }
+        }
+      },
+      "is / am": {
+        "English": {
+          "distress_indicator": {
+            "with": 11,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 15,
+            "rows": 40
+          }
+        },
+        "Hindi": {
+          "distress_indicator": {
+            "with": 23,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 23,
+            "rows": 40
+          }
+        },
+        "Hinglish": {
+          "distress_indicator": {
+            "with": 22,
+            "rows": 40
+          },
+          "no_distress_indicator": {
+            "with": 23,
+            "rows": 40
+          }
+        }
+      }
+    }
+  }
+}

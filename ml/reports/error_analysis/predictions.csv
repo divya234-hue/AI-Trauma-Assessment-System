@@ -1,0 +1,91 @@
+﻿scenario_id,text,actual_label,predicted_label,prediction_probability,distress_probability,language,error_category,strongest_words,data
+D022,I feel ashamed and cannot look anyone in the eye anymore.,distress_indicator,distress_indicator,0.5071,0.5071,English,correct,"feel, cannot, i",synthetic
+D022,मुझे इतनी शर्म आती है कि अब किसी से नज़र नहीं मिला पाती।,distress_indicator,distress_indicator,0.5309,0.5309,Hindi,correct,"नहीं, है, किसी",synthetic
+D022,Itni sharam aati hai ki ab kisi se nazar nahi mila pata.,distress_indicator,distress_indicator,0.5329,0.5329,Hinglish,correct,"nahi, hai, kisi",synthetic
+D027,I jump at every small sound in the house.,distress_indicator,no_distress_indicator,0.5117,0.4883,English,false_negative,"the, in, sound",synthetic
+D027,घर में ज़रा सी आवाज़ होते ही मैं चौंक जाती हूँ।,distress_indicator,distress_indicator,0.5371,0.5371,Hindi,correct,"हूँ, मैं, ही",synthetic
+D027,Ghar mein zara si awaaz hote hi main chaunk jaata hoon.,distress_indicator,distress_indicator,0.5511,0.5511,Hinglish,correct,"hoon, jaata, hi",synthetic
+D031,My daughter has stopped talking since that day and I do not know what to do.,distress_indicator,distress_indicator,0.5356,0.5356,English,correct,"i, not, that",synthetic
+D031,"उस दिन से मेरी बेटी ने बोलना बंद कर दिया है, समझ नहीं आता क्या करूँ।",distress_indicator,distress_indicator,0.5192,0.5192,Hindi,correct,"नहीं, मेरी, है",synthetic
+D031,"Us din se meri beti ne bolna band kar diya, samajh nahi aata kya karun.",distress_indicator,distress_indicator,0.5271,0.5271,Hinglish,correct,"nahi, us, aata",synthetic
+D033,It feels like there is a stone on my chest all day.,distress_indicator,no_distress_indicator,0.5039,0.4961,English,false_negative,"day, a, on",synthetic
+D033,सारा दिन लगता है जैसे सीने पर पत्थर रखा हो।,distress_indicator,distress_indicator,0.5123,0.5123,Hindi,correct,"लगता, है, हो",synthetic
+D033,Saara din lagta hai jaise seene par patthar rakha ho.,distress_indicator,distress_indicator,0.5246,0.5246,Hinglish,correct,"lagta, hai, jaise",synthetic
+D034,"I lost interest in everything, even my own children.",distress_indicator,distress_indicator,0.5088,0.5088,English,correct,"i, everything, children",synthetic
+D034,"अब किसी चीज़ में मन नहीं लगता, अपने बच्चों में भी नहीं।",distress_indicator,distress_indicator,0.5558,0.5558,Hindi,correct,"नहीं, किसी, लगता",synthetic
+D034,"Ab kisi cheez mein mann nahi lagta, apne bachchon mein bhi nahi.",distress_indicator,distress_indicator,0.5588,0.5588,Hinglish,correct,"nahi, kisi, lagta",synthetic
+D038,"I hate the evenings, that is when he starts drinking and hitting.",distress_indicator,distress_indicator,0.5115,0.5115,English,correct,"that, i, when",synthetic
+D038,"मुझे शाम से नफ़रत है, तभी वह पीकर मारना शुरू करता है।",distress_indicator,distress_indicator,0.5249,0.5249,Hindi,correct,"है, करता, वह",synthetic
+D038,"Shaam se nafrat hai mujhe, tabhi woh peekar maarna shuru karta hai.",distress_indicator,distress_indicator,0.5358,0.5358,Hinglish,correct,"hai, karta, woh",synthetic
+D046,They stopped my wages and I have no idea how to feed my family.,distress_indicator,distress_indicator,0.5393,0.5393,English,correct,"have, i, they",synthetic
+D046,"उन्होंने मेरी मज़दूरी रोक दी, अब घर वालों को कैसे खिलाऊँ, समझ नहीं आता।",distress_indicator,distress_indicator,0.5236,0.5236,Hindi,correct,"नहीं, उन्होंने, मेरी",synthetic
+D046,"Meri mazdoori rok di, ghar walon ko kaise khilaun, samajh nahi aata.",distress_indicator,distress_indicator,0.5185,0.5185,Hinglish,correct,"nahi, ghar, meri",synthetic
+D049,The case keeps getting delayed and I am losing all hope.,distress_indicator,distress_indicator,0.5017,0.5017,English,correct,"i, am, and",synthetic
+D049,मामला टलता जा रहा है और मेरी उम्मीद टूट रही है।,distress_indicator,distress_indicator,0.5276,0.5276,Hindi,correct,"है, मेरी, और",synthetic
+D049,Case delay hota ja raha hai aur meri umeed toot rahi hai.,distress_indicator,distress_indicator,0.5294,0.5294,Hinglish,correct,"hai, meri, hota",synthetic
+D050,I shiver when I remember how they dragged my brother away.,distress_indicator,distress_indicator,0.511,0.511,English,correct,"i, they, when",synthetic
+D050,"वे मेरे भाई को कैसे घसीटकर ले गए, याद करके मैं काँप जाती हूँ।",distress_indicator,distress_indicator,0.508,0.508,Hindi,correct,"हूँ, मैं, जाती",synthetic
+D050,"Mere bhai ko kaise ghaseet kar le gaye, yaad karke kaanp jaata hoon.",distress_indicator,distress_indicator,0.5143,0.5143,Hinglish,correct,"hoon, jaata, ghaseet",synthetic
+D077,He says nobody will help me and I am starting to believe it.,distress_indicator,distress_indicator,0.5389,0.5389,English,correct,"i, nobody, me",synthetic
+D077,वह कहता है कोई मेरी मदद नहीं करेगा और अब मुझे भी यही लगने लगा है।,distress_indicator,distress_indicator,0.5585,0.5585,Hindi,correct,"नहीं, है, वह",synthetic
+D077,"Woh bolta hai koi madad nahi karega, ab mujhe bhi yahi lagne laga hai.",distress_indicator,distress_indicator,0.5481,0.5481,Hinglish,correct,"nahi, hai, woh",synthetic
+D081,"The wedding is in a week and they are forcing me, please help.",distress_indicator,no_distress_indicator,0.5341,0.4659,English,false_negative,"the, wedding, a",synthetic
+D081,"शादी एक हफ़्ते में है और मुझ पर दबाव डाला जा रहा है, मेरी मदद कीजिए।",distress_indicator,no_distress_indicator,0.5039,0.4961,Hindi,false_negative,"शादी, एक, हफ़्ते",synthetic
+D081,"Shaadi ek hafte mein hai aur zabardasti kar rahe hain, please help karo.",distress_indicator,no_distress_indicator,0.5209,0.4791,Hinglish,false_negative,"rahe, shaadi, please",synthetic
+D084,They laughed when I asked for justice and I felt crushed.,distress_indicator,distress_indicator,0.5089,0.5089,English,correct,"i, they, when",synthetic
+D084,"मैंने इंसाफ़ माँगा तो वे हँस पड़े, मैं अंदर तक टूट गया।",distress_indicator,no_distress_indicator,0.5006,0.4994,Hindi,false_negative,"गया, मैंने, तक",synthetic
+D084,"Insaaf maanga toh woh hans pade, main andar tak toot gayi.",distress_indicator,distress_indicator,0.5162,0.5162,Hinglish,correct,"woh, main, toh",synthetic
+D088,Some days I wonder whether anyone would notice if I was gone.,distress_indicator,distress_indicator,0.506,0.506,English,correct,"i, anyone, would",synthetic
+D088,कभी-कभी सोचता हूँ कि मैं न रहूँ तो क्या किसी को फ़र्क पड़ेगा।,distress_indicator,distress_indicator,0.5191,0.5191,Hindi,correct,"किसी, मैं, हूँ",synthetic
+D088,Kabhi kabhi sochti hoon main na rahun toh kisi ko farak padega kya.,distress_indicator,distress_indicator,0.5299,0.5299,Hinglish,correct,"hoon, kisi, main",synthetic
+D093,I cannot forget the look on his face when he raised the stick.,distress_indicator,no_distress_indicator,0.52,0.48,English,false_negative,"the, forget, on",synthetic
+D093,"जब उसने लाठी उठाई, वह चेहरा मैं भूल नहीं पाती।",distress_indicator,distress_indicator,0.5289,0.5289,Hindi,correct,"नहीं, वह, मैं",synthetic
+D093,"Jab usne laathi uthayi, woh chehra main bhool nahi pata.",distress_indicator,distress_indicator,0.5282,0.5282,Hinglish,correct,"nahi, woh, laathi",synthetic
+D097,I asked for leave because I simply could not cope anymore.,distress_indicator,distress_indicator,0.5228,0.5228,English,correct,"i, because, not",synthetic
+D097,मैंने छुट्टी माँगी क्योंकि अब मुझसे सँभल नहीं रहा।,distress_indicator,distress_indicator,0.5151,0.5151,Hindi,correct,"नहीं, क्योंकि, मुझसे",synthetic
+D097,Chhutti maangi kyunki ab mujhse sambhal nahi raha.,distress_indicator,distress_indicator,0.5227,0.5227,Hinglish,correct,"nahi, kyunki",synthetic
+N002,"The phone rang twice while I was cooking, it was my cousin.",no_distress_indicator,no_distress_indicator,0.5123,0.4877,English,correct,"the, twice, was",synthetic
+N002,"खाना बनाते समय फ़ोन दो बार बजा, मेरी चचेरी बहन का था।",no_distress_indicator,no_distress_indicator,0.5098,0.4902,Hindi,correct,"खाना, था, समय",synthetic
+N002,"Khana banate waqt phone do baar baja, cousin ka tha.",no_distress_indicator,distress_indicator,0.5097,0.5097,Hinglish,false_positive,"baar, do, cousin",synthetic
+N003,I walk down that street every morning to buy milk.,no_distress_indicator,distress_indicator,0.5031,0.5031,English,false_positive,"that, down, i",synthetic
+N003,मैं रोज़ सुबह उस गली से दूध लेने जाता हूँ।,no_distress_indicator,distress_indicator,0.5187,0.5187,Hindi,false_positive,"हूँ, मैं, जाता",synthetic
+N003,Main roz subah us gali se doodh lene jaata hoon.,no_distress_indicator,distress_indicator,0.5285,0.5285,Hinglish,false_positive,"hoon, jaata, us",synthetic
+N004,I told my sister about the new job and she was happy.,no_distress_indicator,no_distress_indicator,0.5324,0.4676,English,correct,"the, new, told",synthetic
+N004,मैंने बहन को नई नौकरी के बारे में बताया और वह खुश हुई।,no_distress_indicator,no_distress_indicator,0.5134,0.4866,Hindi,correct,"बताया, के, बारे",synthetic
+N004,"Maine behen ko nayi job ke baare mein bataya, woh khush hui.",no_distress_indicator,no_distress_indicator,0.5021,0.4979,Hinglish,correct,"bataya, maine, ke",synthetic
+N005,My children were laughing in the bathroom while washing the dog.,no_distress_indicator,no_distress_indicator,0.528,0.472,English,correct,"the, in, laughing",synthetic
+N005,मेरे बच्चे बाथरूम में कुत्ते को नहलाते हुए हँस रहे थे।,no_distress_indicator,distress_indicator,0.5007,0.5007,Hindi,false_positive,"बच्चे, बाथरूम, मेरे",synthetic
+N005,Mere bachche bathroom mein dog ko nehlate hue hans rahe the.,no_distress_indicator,no_distress_indicator,0.5094,0.4906,Hinglish,correct,"the, rahe, ko",synthetic
+N016,The neighbours invited us to their house for dinner.,no_distress_indicator,no_distress_indicator,0.5199,0.4801,English,correct,"the, for, dinner",synthetic
+N016,पड़ोसियों ने हमें अपने घर खाने पर बुलाया।,no_distress_indicator,no_distress_indicator,0.5203,0.4797,Hindi,correct,"ने, बुलाया, खाने",synthetic
+N016,Padosiyon ne humein ghar par dinner ke liye bulaya.,no_distress_indicator,no_distress_indicator,0.533,0.467,Hinglish,correct,"liye, bulaya, ke",synthetic
+N031,My daughter talks all day about her new teacher.,no_distress_indicator,no_distress_indicator,0.5216,0.4784,English,correct,"new, teacher, day",synthetic
+N031,मेरी बेटी सारा दिन अपनी नई टीचर की बातें करती है।,no_distress_indicator,no_distress_indicator,0.502,0.498,Hindi,correct,"की, सारा, दिन",synthetic
+N031,Meri beti saara din apni nayi teacher ki baatein karti hai.,no_distress_indicator,distress_indicator,0.5106,0.5106,Hinglish,false_positive,"hai, karti, meri",synthetic
+N037,I will meet you at the bus station at five.,no_distress_indicator,no_distress_indicator,0.5087,0.4913,English,correct,"the, you, will",synthetic
+N037,मैं पाँच बजे बस अड्डे पर मिलूँगा।,no_distress_indicator,no_distress_indicator,0.5032,0.4968,Hindi,correct,"मिलूँगा, बजे, पर",synthetic
+N037,Main paanch baje bus stand par milungi.,no_distress_indicator,no_distress_indicator,0.5081,0.4919,Hinglish,correct,"milungi, baje, par",synthetic
+N048,"It was my fault that the tea boiled over, I was on a call.",no_distress_indicator,no_distress_indicator,0.5239,0.4761,English,correct,"the, call, over",synthetic
+N048,"चाय मेरी गलती से उबल गई, मैं फ़ोन पर थी।",no_distress_indicator,no_distress_indicator,0.502,0.498,Hindi,correct,"थी, चाय, पर",synthetic
+N048,"Chai meri galti se ubal gayi, main call par tha.",no_distress_indicator,no_distress_indicator,0.5001,0.4999,Hinglish,correct,"call, tha, par",synthetic
+N054,I left my old job because the new office is closer.,no_distress_indicator,no_distress_indicator,0.5183,0.4817,English,correct,"the, office, new",synthetic
+N054,मैंने पुरानी नौकरी छोड़ी क्योंकि नया दफ़्तर पास है।,no_distress_indicator,no_distress_indicator,0.5023,0.4977,Hindi,correct,"दफ़्तर, पुरानी, मैंने",synthetic
+N054,Purani job chhodi kyunki naya office paas hai.,no_distress_indicator,no_distress_indicator,0.502,0.498,Hinglish,correct,"office, purani, naya",synthetic
+N070,I got a haircut yesterday and everyone noticed.,no_distress_indicator,no_distress_indicator,0.514,0.486,English,correct,"yesterday, a, got",synthetic
+N070,कल बाल कटवाए और सबने ध्यान दिया।,no_distress_indicator,no_distress_indicator,0.5273,0.4727,Hindi,correct,"दिया, सबने, कल",synthetic
+N070,Kal haircut karwaya aur sabne notice kiya.,no_distress_indicator,no_distress_indicator,0.5146,0.4854,Hinglish,correct,"aur, sabne, kal",synthetic
+N078,We are staying at my aunt's place for the holidays.,no_distress_indicator,no_distress_indicator,0.5325,0.4675,English,correct,"the, we, for",synthetic
+N078,छुट्टियों में हम मौसी के घर रुके हैं।,no_distress_indicator,no_distress_indicator,0.5039,0.4961,Hindi,correct,"हम, के",synthetic
+N078,Chhuttiyon mein hum mausi ke ghar ruke hain.,no_distress_indicator,distress_indicator,0.5083,0.5083,Hinglish,false_positive,"ghar, hain, mausi",synthetic
+N085,My old friend called after ten years and we talked for an hour.,no_distress_indicator,no_distress_indicator,0.5211,0.4789,English,correct,"we, for, called",synthetic
+N085,पुराने दोस्त ने दस साल बाद फ़ोन किया और हमने घंटा भर बात की।,no_distress_indicator,no_distress_indicator,0.5204,0.4796,Hindi,correct,"की, हमने, ने",synthetic
+N085,"Purane dost ne das saal baad call kiya, ek ghanta baat hui.",no_distress_indicator,distress_indicator,0.5029,0.5029,Hinglish,false_positive,"baat, kiya, ghanta",synthetic
+N087,The baby is sleeping and the electricity came back an hour ago.,no_distress_indicator,no_distress_indicator,0.5283,0.4717,English,correct,"the, came, electricity",synthetic
+N087,बच्चा सो रहा है और बिजली एक घंटा पहले आ गई।,no_distress_indicator,distress_indicator,0.5093,0.5093,Hindi,false_positive,"है, और, रहा",synthetic
+N087,Baby so raha hai aur bijli ek ghanta pehle aa gayi.,no_distress_indicator,distress_indicator,0.5113,0.5113,Hinglish,false_positive,"hai, raha, ghanta",synthetic
+N095,My bag is packed and the train leaves at six.,no_distress_indicator,no_distress_indicator,0.5036,0.4964,English,correct,"the, train, six",synthetic
+N095,थैला तैयार है और ट्रेन छह बजे निकलती है।,no_distress_indicator,distress_indicator,0.5076,0.5076,Hindi,false_positive,"है, और, निकलती",synthetic
+N095,Bag pack hai aur train chhe baje nikalti hai.,no_distress_indicator,distress_indicator,0.5083,0.5083,Hinglish,false_positive,"hai, bag, pack",synthetic
+N097,I asked for leave because my cousin is getting married.,no_distress_indicator,distress_indicator,0.5137,0.5137,English,false_positive,"because, i, leave",synthetic
+N097,मैंने छुट्टी माँगी क्योंकि मेरे चचेरे भाई की शादी है।,no_distress_indicator,no_distress_indicator,0.521,0.479,Hindi,correct,"की, शादी, मैंने",synthetic
+N097,Chhutti maangi kyunki cousin ki shaadi hai.,no_distress_indicator,no_distress_indicator,0.5036,0.4964,Hinglish,correct,"shaadi, ki, chhutti",synthetic

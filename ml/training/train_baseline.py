@@ -137,15 +137,9 @@ def save_model(pipeline: Pipeline, metadata: dict, directory: Path = MODELS_DIR)
     return path
 
 
-def main() -> None:
-    config = load_config("baseline")
-    data = load_config("data")
-    manifest = load_manifest()
-    pipeline, results = train(
-        config, load_split("train"), load_split("validation"),
-        data["labels"], data["positive_label"],
-    )
-    path = save_model(pipeline, {
+def describe_training(config: dict, data: dict, manifest: dict, results: dict) -> dict:
+    """Return the metadata that is saved next to a model."""
+    return {
         "model_name": config["model_name"],
         "description": config["description"],
         "dataset_version": manifest["dataset_version"],
@@ -162,10 +156,13 @@ def main() -> None:
             "scikit-learn": sklearn.__version__,
         },
         "results": results,
-    })
+    }
 
-    print(f"{config['model_name']} on {manifest['dataset_version']}")
-    print(manifest["note"])
+
+def print_training(metadata: dict, path: Path) -> None:
+    results = metadata["results"]
+    print(f"{metadata['model_name']} on {metadata['dataset_version']}")
+    print(metadata["note"])
     for item in results["candidates"]:
         chosen = "  <- chosen" if item["C"] == results["chosen_C"] else ""
         print(f"  C={item['C']:<5} validation macro F1 {item['macro_f1']:.4f}{chosen}")
@@ -176,6 +173,18 @@ def main() -> None:
             f"macro F1 {result['macro_f1']:.4f}"
         )
     print(f"Saved: {path.relative_to(PROJECT_ROOT)}")
+
+
+def main() -> None:
+    config = load_config("baseline")
+    data = load_config("data")
+    manifest = load_manifest()
+    pipeline, results = train(
+        config, load_split("train"), load_split("validation"),
+        data["labels"], data["positive_label"],
+    )
+    metadata = describe_training(config, data, manifest, results)
+    print_training(metadata, save_model(pipeline, metadata))
 
 
 if __name__ == "__main__":

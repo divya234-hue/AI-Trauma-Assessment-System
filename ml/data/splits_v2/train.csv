@@ -1,0 +1,871 @@
+scenario_id,text,label,language
+D001,I have not slept properly for days because I keep expecting a knock at the door.,distress_indicator,English
+D001,"मैं कई दिनों से ठीक से सोई नहीं हूँ, हर पल लगता है कि कोई दरवाज़ा खटखटाएगा।",distress_indicator,Hindi
+D001,"Kai dino se theek se soya nahi, har waqt lagta hai koi darwaza khatkhatayega.",distress_indicator,Hinglish
+D003,"I cannot go back to that street, my chest gets tight just thinking about it.",distress_indicator,English
+D003,"मैं उस गली में वापस नहीं जा सकता, सोचते ही सीना भारी हो जाता है।",distress_indicator,Hindi
+D003,"Us gali mein wapas nahi ja sakta, sochte hi seena bhaari ho jaata hai.",distress_indicator,Hinglish
+D004,There is nobody I can tell about what is happening at home.,distress_indicator,English
+D004,"घर में जो हो रहा है, वह मैं किसी को बता नहीं सकती।",distress_indicator,Hindi
+D004,Ghar mein jo ho raha hai woh main kisi ko bata nahi sakti.,distress_indicator,Hinglish
+D005,I cry in the bathroom so my children will not hear me.,distress_indicator,English
+D005,मैं बाथरूम में रोती हूँ ताकि बच्चे सुन न लें।,distress_indicator,Hindi
+D005,Bathroom mein rota hoon taaki bachche sun na lein.,distress_indicator,Hinglish
+D006,They said they would burn my shop if I complain again.,distress_indicator,English
+D006,उन्होंने कहा कि दोबारा शिकायत की तो मेरी दुकान जला देंगे।,distress_indicator,Hindi
+D006,Unhone bola dobara complaint ki toh meri dukaan jala denge.,distress_indicator,Hinglish
+D007,I feel trapped and I do not see any way out of this.,distress_indicator,English
+D007,मैं फँसा हुआ महसूस करता हूँ और बाहर निकलने का कोई रास्ता नहीं दिखता।,distress_indicator,Hindi
+D007,"Main phansa hua feel karta hoon, bahar nikalne ka koi raasta nahi dikhta.",distress_indicator,Hinglish
+D008,"Please send someone, I am scared to stay here tonight.",distress_indicator,English
+D008,"किसी को भेज दीजिए, आज रात यहाँ रुकने में मुझे डर लग रहा है।",distress_indicator,Hindi
+D008,"Please kisi ko bhej do, aaj raat yahan rukne mein darr lag raha hai.",distress_indicator,Hinglish
+D009,Since the incident I check the lock ten times before I lie down.,distress_indicator,English
+D009,उस घटना के बाद से मैं लेटने से पहले दस बार ताला देखता हूँ।,distress_indicator,Hindi
+D009,Us incident ke baad se sone se pehle das baar lock check karti hoon.,distress_indicator,Hinglish
+D012,A man has been waiting outside my hostel every evening and I am frightened.,distress_indicator,English
+D012,एक आदमी रोज़ शाम मेरे हॉस्टल के बाहर खड़ा रहता है और मैं बहुत घबराई हुई हूँ।,distress_indicator,Hindi
+D012,"Ek aadmi roz shaam hostel ke bahar khada rehta hai, main bahut ghabrayi hui hoon.",distress_indicator,Hinglish
+D013,I keep replaying that night in my head and cannot make it stop.,distress_indicator,English
+D013,वह रात बार-बार मेरे दिमाग में घूमती है और रुकती नहीं।,distress_indicator,Hindi
+D013,"Woh raat baar baar dimaag mein ghoomti hai, rukti hi nahi.",distress_indicator,Hinglish
+D014,My family has stopped speaking to me and I feel completely alone.,distress_indicator,English
+D014,मेरे परिवार ने मुझसे बात करना बंद कर दिया है और मैं बिल्कुल अकेला पड़ गया हूँ।,distress_indicator,Hindi
+D014,"Family ne mujhse baat karna band kar diya, main bilkul akeli pad gayi hoon.",distress_indicator,Hinglish
+D015,I do not know how much longer I can keep going like this.,distress_indicator,English
+D015,पता नहीं मैं और कितने दिन ऐसे चल पाऊँगी।,distress_indicator,Hindi
+D015,Pata nahi aur kitne din main aise chal paunga.,distress_indicator,Hinglish
+D017,"I need help right now, he has come back and he is shouting.",distress_indicator,English
+D017,"मुझे अभी मदद चाहिए, वह वापस आ गया है और चिल्ला रहा है।",distress_indicator,Hindi
+D017,"Mujhe abhi madad chahiye, woh wapas aa gaya hai aur chilla raha hai.",distress_indicator,Hinglish
+D018,"I went to the office five times and nobody listened, I feel so helpless.",distress_indicator,English
+D018,"मैं पाँच बार दफ़्तर गया, किसी ने नहीं सुना, बहुत बेबस लगता है।",distress_indicator,Hindi
+D018,"Paanch baar office gayi, kisi ne nahi suna, bahut bebas lagta hai.",distress_indicator,Hinglish
+D019,My heart races whenever I see that uniform.,distress_indicator,English
+D019,वह वर्दी देखते ही मेरा दिल ज़ोर से धड़कने लगता है।,distress_indicator,Hindi
+D019,Woh uniform dekhte hi mera dil zor se dhadakne lagta hai.,distress_indicator,Hinglish
+D020,I have nightmares and wake up drenched in sweat.,distress_indicator,English
+D020,मुझे बुरे सपने आते हैं और मैं पसीने में भीगकर उठता हूँ।,distress_indicator,Hindi
+D020,Bure sapne aate hain aur paseene mein bheeg kar uthti hoon.,distress_indicator,Hinglish
+D021,They took our land papers and told us to keep quiet or else.,distress_indicator,English
+D021,उन्होंने हमारी ज़मीन के काग़ज़ छीन लिए और कहा कि चुप रहो वरना अंजाम बुरा होगा।,distress_indicator,Hindi
+D021,Humari zameen ke papers chheen liye aur bola chup raho warna bura hoga.,distress_indicator,Hinglish
+D023,My mind goes blank and I cannot speak when they question me.,distress_indicator,English
+D023,जब वे सवाल करते हैं तो दिमाग सुन्न हो जाता है और मैं बोल नहीं पाता।,distress_indicator,Hindi
+D023,"Jab woh sawaal karte hain toh dimaag sunn ho jaata hai, main bol nahi paati.",distress_indicator,Hinglish
+D024,"Nobody believes me, and it is breaking me inside.",distress_indicator,English
+D024,कोई मेरा यकीन नहीं करता और मैं अंदर से टूट रही हूँ।,distress_indicator,Hindi
+D024,"Koi mera yakeen nahi karta, main andar se toot raha hoon.",distress_indicator,Hinglish
+D025,I am exhausted from pretending that everything is fine.,distress_indicator,English
+D025,सब ठीक होने का दिखावा करते-करते मैं थक चुका हूँ।,distress_indicator,Hindi
+D025,Sab theek hone ka naatak karte karte main thak chuki hoon.,distress_indicator,Hinglish
+D026,Last night he broke the window and said I would be next.,distress_indicator,English
+D026,कल रात उसने खिड़की तोड़ी और कहा कि अगली बारी मेरी है।,distress_indicator,Hindi
+D026,Kal raat usne khidki todi aur bola agli baari meri hai.,distress_indicator,Hinglish
+D028,I cannot concentrate on my studies because the worry never leaves me.,distress_indicator,English
+D028,"चिंता पीछा नहीं छोड़ती, इसलिए पढ़ाई में मन नहीं लगता।",distress_indicator,Hindi
+D028,"Tension peecha hi nahi chhodti, padhai mein mann nahi lagta.",distress_indicator,Hinglish
+D029,They refused to let us use the well again and I felt humiliated.,distress_indicator,English
+D029,हमें फिर से कुएँ से पानी नहीं लेने दिया और मैं बहुत अपमानित महसूस कर रहा हूँ।,distress_indicator,Hindi
+D029,"Humein phir se kuen se paani nahi lene diya, bahut apmaanit feel hua.",distress_indicator,Hinglish
+D030,I am stuck here without money or my phone and I am panicking.,distress_indicator,English
+D030,मैं यहाँ बिना पैसे और फ़ोन के फँसी हूँ और घबराहट हो रही है।,distress_indicator,Hindi
+D030,"Yahan bina paise aur phone ke phansa hoon, ghabrahat ho rahi hai.",distress_indicator,Hinglish
+D032,I keep getting messages saying they know where I live.,distress_indicator,English
+D032,मुझे बार-बार संदेश आते हैं कि उन्हें मेरा घर पता है।,distress_indicator,Hindi
+D032,Baar baar message aate hain ki unhe mera ghar pata hai.,distress_indicator,Hinglish
+D035,I am terrified of what will happen when he gets bail.,distress_indicator,English
+D035,"उसे ज़मानत मिल गई तो क्या होगा, यह सोचकर मैं दहशत में हूँ।",distress_indicator,Hindi
+D035,"Usse bail mil gayi toh kya hoga, yeh soch kar main dehshat mein hoon.",distress_indicator,Hinglish
+D036,They surrounded me at the market and I could not breathe.,distress_indicator,English
+D036,बाज़ार में उन्होंने मुझे घेर लिया और मेरी साँस अटक गई।,distress_indicator,Hindi
+D036,"Market mein unhone mujhe gher liya, meri saans atak gayi.",distress_indicator,Hinglish
+D037,I have been sleeping at the bus station because home is not safe.,distress_indicator,English
+D037,मैं बस अड्डे पर सो रहा हूँ क्योंकि घर सुरक्षित नहीं है।,distress_indicator,Hindi
+D037,Bus stand par so rahi hoon kyunki ghar safe nahi hai.,distress_indicator,Hinglish
+D039,My stomach turns when I have to walk past their house.,distress_indicator,English
+D039,उनके घर के सामने से गुज़रना पड़े तो पेट में मरोड़ उठने लगती है।,distress_indicator,Hindi
+D039,Unke ghar ke saamne se guzarna pade toh pet mein marod uthti hai.,distress_indicator,Hinglish
+D040,"I am begging you, please do something before it gets worse.",distress_indicator,English
+D040,"मैं हाथ जोड़ता हूँ, हालात और बिगड़ने से पहले कुछ कीजिए।",distress_indicator,Hindi
+D040,"Haath jodti hoon, haalat aur bigadne se pehle kuch kijiye.",distress_indicator,Hinglish
+D041,Everyone in the village blames me and I have nowhere to turn.,distress_indicator,English
+D041,गाँव में सब मुझे दोष देते हैं और मैं कहीं नहीं जा सकती।,distress_indicator,Hindi
+D041,"Gaon mein sab mujhe blame karte hain, kahin jaane ki jagah nahi.",distress_indicator,Hinglish
+D044,My legs refused to move when I saw them at the gate.,distress_indicator,English
+D044,उन्हें फाटक पर देखकर मेरे पैर जम गए।,distress_indicator,Hindi
+D044,Unhe gate par dekh kar mere pair jam gaye.,distress_indicator,Hinglish
+D045,I feel angry and broken at the same time and cannot calm down.,distress_indicator,English
+D045,"मुझे गुस्सा भी आता है और टूटा हुआ भी लगता है, मन शांत नहीं होता।",distress_indicator,Hindi
+D045,"Gussa bhi aata hai aur toota hua bhi lagta hai, mann shaant nahi hota.",distress_indicator,Hinglish
+D047,"I do not trust anyone now, not even my friends.",distress_indicator,English
+D047,"अब मुझे किसी पर भरोसा नहीं रहा, दोस्तों पर भी नहीं।",distress_indicator,Hindi
+D047,"Ab kisi par bharosa nahi raha, doston par bhi nahi.",distress_indicator,Hinglish
+D048,I keep thinking it was my fault and the guilt is eating me.,distress_indicator,English
+D048,"बार-बार लगता है कि गलती मेरी थी, यह बात मुझे अंदर से खा रही है।",distress_indicator,Hindi
+D048,"Baar baar lagta hai galti meri thi, yeh guilt mujhe kha raha hai.",distress_indicator,Hinglish
+D052,There is a car parked outside again and I think it is them.,distress_indicator,English
+D052,"बाहर फिर वही गाड़ी खड़ी है, मुझे लगता है वही लोग हैं और मैं सहमा हुआ हूँ।",distress_indicator,Hindi
+D052,"Bahar phir wahi gaadi khadi hai, lagta hai wahi log hain, main sehmi hui hoon.",distress_indicator,Hinglish
+D053,My head pounds and my thoughts will not slow down.,distress_indicator,English
+D053,सिर फटा जाता है और विचार थमते ही नहीं।,distress_indicator,Hindi
+D053,Sar phata jaata hai aur thoughts rukte hi nahi.,distress_indicator,Hinglish
+D054,I left my job because I could not face those people again.,distress_indicator,English
+D054,मैंने नौकरी छोड़ दी क्योंकि मैं उन लोगों का सामना नहीं कर पाती।,distress_indicator,Hindi
+D054,Naukri chhod di kyunki un logon ka saamna nahi kar pata.,distress_indicator,Hinglish
+D055,They posted my photos online and I want to disappear.,distress_indicator,English
+D055,"उन्होंने मेरी तस्वीरें इंटरनेट पर डाल दीं, मन करता है कहीं गायब हो जाऊँ।",distress_indicator,Hindi
+D055,"Meri photos online daal di, mann karta hai kahin gayab ho jaun.",distress_indicator,Hinglish
+D058,I am tired of fighting alone against all of them.,distress_indicator,English
+D058,उन सबसे अकेले लड़ते-लड़ते मैं हार चुका हूँ।,distress_indicator,Hindi
+D058,Un sabse akele ladte ladte main haar chuki hoon.,distress_indicator,Hinglish
+D059,My mother has been threatened and she will not stop crying.,distress_indicator,English
+D059,मेरी माँ को धमकाया गया है और उनके आँसू रुकते नहीं।,distress_indicator,Hindi
+D059,"Meri maa ko dhamkaya gaya hai, unke aansu rukte nahi.",distress_indicator,Hinglish
+D060,"I feel numb, as if nothing around me is real.",distress_indicator,English
+D060,"सब सुन्न सा लगता है, जैसे आसपास कुछ असली ही नहीं।",distress_indicator,Hindi
+D060,"Sab sunn sa lagta hai, jaise aas paas kuch real hi nahi.",distress_indicator,Hinglish
+D061,The doctor visit brought everything back and I broke down.,distress_indicator,English
+D061,डॉक्टर के पास जाते ही सब याद आ गया और मैं फूट-फूटकर रो पड़ी।,distress_indicator,Hindi
+D061,Doctor ke paas jaate hi sab yaad aa gaya aur main phoot kar ro pada.,distress_indicator,Hinglish
+D062,Whenever it rains I remember that night and my body goes cold.,distress_indicator,English
+D062,बारिश होते ही वह रात याद आती है और शरीर ठंडा पड़ जाता है।,distress_indicator,Hindi
+D062,"Baarish hote hi woh raat yaad aati hai, body thandi pad jaati hai.",distress_indicator,Hinglish
+D063,I wrote three complaints and now I fear they will take revenge.,distress_indicator,English
+D063,मैंने तीन शिकायतें लिखीं और अब डर है कि वे बदला लेंगे।,distress_indicator,Hindi
+D063,"Teen complaint likhi, ab darr hai ki woh badla lenge.",distress_indicator,Hinglish
+D064,I have no strength left to go to another hearing.,distress_indicator,English
+D064,एक और सुनवाई में जाने की मुझमें ताकत नहीं बची।,distress_indicator,Hindi
+D064,Ek aur hearing mein jaane ki taakat nahi bachi.,distress_indicator,Hinglish
+D065,My exams are near but I only think about what they did to me.,distress_indicator,English
+D065,परीक्षा पास है पर दिमाग में बस वही घूमता है जो उन्होंने मेरे साथ किया।,distress_indicator,Hindi
+D065,Exam paas hai par dimaag mein bas wahi hai jo unhone mere saath kiya.,distress_indicator,Hinglish
+D067,I feel small and dirty after the way they treated us at the temple.,distress_indicator,English
+D067,"मंदिर में जैसा बर्ताव हुआ, उसके बाद मैं खुद को बहुत छोटा महसूस करता हूँ।",distress_indicator,Hindi
+D067,"Mandir mein jaisa bartaav hua, uske baad khud ko bahut chhota feel karti hoon.",distress_indicator,Hinglish
+D068,I keep the lights on all night because darkness scares me now.,distress_indicator,English
+D068,"अब अँधेरे से डर लगता है, इसलिए रात भर बत्ती जलाकर रखता हूँ।",distress_indicator,Hindi
+D068,"Ab andhere se darr lagta hai, raat bhar light jala kar rakhti hoon.",distress_indicator,Hinglish
+D069,I walk a longer way home so that they cannot find me.,distress_indicator,English
+D069,मैं लंबे रास्ते से घर जाती हूँ ताकि वे मुझे ढूँढ न लें।,distress_indicator,Hindi
+D069,Lambe raaste se ghar jaata hoon taaki woh mujhe dhoondh na lein.,distress_indicator,Hinglish
+D070,My hair is falling out from all this stress.,distress_indicator,English
+D070,इस तनाव से मेरे बाल झड़ने लगे हैं।,distress_indicator,Hindi
+D070,Is stress se mere baal jhadne lage hain.,distress_indicator,Hinglish
+D072,My savings are gone and the lender sends men to my door.,distress_indicator,English
+D072,"जमा पैसे खत्म हो गए और साहूकार मेरे दरवाज़े पर आदमी भेजता है, मैं बहुत परेशान हूँ।",distress_indicator,Hindi
+D072,"Savings khatam, lender ghar par aadmi bhejta hai, bahut pareshan hoon.",distress_indicator,Hinglish
+D075,I snap at my kids and then hate myself for it.,distress_indicator,English
+D075,मैं बच्चों पर चिल्ला देती हूँ और फिर खुद से नफ़रत होती है।,distress_indicator,Hindi
+D075,Bachchon par chilla deta hoon aur phir khud se nafrat hoti hai.,distress_indicator,Hinglish
+D076,I do not feel like meeting anyone or leaving my bed.,distress_indicator,English
+D076,किसी से मिलने या बिस्तर से उठने का मन नहीं करता।,distress_indicator,Hindi
+D076,Kisi se milne ya bed se uthne ka mann nahi karta.,distress_indicator,Hinglish
+D078,We are hiding at my aunt's place and I am scared they will come.,distress_indicator,English
+D078,हम मौसी के घर छिपे हैं और डर है कि वे आ जाएँगे।,distress_indicator,Hindi
+D078,"Hum mausi ke ghar chhupe hain, darr hai woh aa jayenge.",distress_indicator,Hinglish
+D080,"I keep hoping it was a bad dream, but the pain is still here.",distress_indicator,English
+D080,"लगता है काश वह बुरा सपना होता, पर तकलीफ़ अब भी वहीं है।",distress_indicator,Hindi
+D080,"Lagta hai kaash woh bura sapna hota, par takleef abhi bhi wahi hai.",distress_indicator,Hinglish
+D082,I cannot pay the rent and I lie awake thinking about it.,distress_indicator,English
+D082,किराया नहीं दे पा रहा और यही सोचकर रात भर जागता हूँ।,distress_indicator,Hindi
+D082,"Rent nahi de pa rahi, yahi soch kar raat bhar jaagti hoon.",distress_indicator,Hinglish
+D083,I feel like running away from everything and everyone.,distress_indicator,English
+D083,मन करता है सब कुछ छोड़कर कहीं भाग जाऊँ।,distress_indicator,Hindi
+D083,Mann karta hai sab kuch chhod kar kahin bhaag jaun.,distress_indicator,Hinglish
+D085,My old friend turned against me and it hurts more than anything.,distress_indicator,English
+D085,"मेरी पुरानी सहेली मेरे खिलाफ़ हो गई, इससे ज़्यादा दुख किसी बात का नहीं।",distress_indicator,Hindi
+D085,"Purana dost mere khilaaf ho gaya, isse zyada dukh kisi baat ka nahi.",distress_indicator,Hinglish
+D086,I get dizzy and sweaty before I enter that office.,distress_indicator,English
+D086,उस दफ़्तर में घुसने से पहले चक्कर आते हैं और पसीना छूटता है।,distress_indicator,Hindi
+D086,Us office mein ghusne se pehle chakkar aate hain aur paseena chhootta hai.,distress_indicator,Hinglish
+D087,I am alone with a small baby and they have cut our electricity.,distress_indicator,English
+D087,"मैं छोटे बच्चे के साथ अकेली हूँ और उन्होंने हमारी बिजली काट दी है, बहुत डर लग रहा है।",distress_indicator,Hindi
+D087,"Chhote bachche ke saath akeli hoon, bijli kaat di hai, bahut darr lag raha hai.",distress_indicator,Hinglish
+D089,I am anxious about tomorrow's meeting because he will be there.,distress_indicator,English
+D089,कल की बैठक को लेकर बेचैनी है क्योंकि वह वहाँ होगा।,distress_indicator,Hindi
+D089,Kal ki meeting ko lekar bechaini hai kyunki woh wahan hoga.,distress_indicator,Hinglish
+D090,They beat my father in the field and I could do nothing.,distress_indicator,English
+D090,उन्होंने खेत में मेरे पिता को मारा और मैं कुछ नहीं कर सका।,distress_indicator,Hindi
+D090,Khet mein mere papa ko maara aur main kuch nahi kar saki.,distress_indicator,Hinglish
+D091,I dread going home after work every single day.,distress_indicator,English
+D091,काम के बाद घर जाने के ख़याल से ही रोज़ जी घबराता है।,distress_indicator,Hindi
+D091,Kaam ke baad ghar jaane ke khayal se hi roz jee ghabrata hai.,distress_indicator,Hinglish
+D094,I have been sick with worry since they came asking for me.,distress_indicator,English
+D094,"जब से वे मुझे पूछते हुए आए, चिंता से मेरी तबीयत खराब है।",distress_indicator,Hindi
+D094,"Jab se woh mujhe poochte hue aaye, tension se tabiyat kharab hai.",distress_indicator,Hinglish
+D095,I keep my bag packed in case we have to run again.,distress_indicator,English
+D095,"मैं थैला बाँधकर रखता हूँ, कहीं हमें फिर भागना न पड़े।",distress_indicator,Hindi
+D095,"Bag pack karke rakhti hoon, kahin phir bhaagna na pade.",distress_indicator,Hinglish
+D096,"It has been months, but I still burst into tears for no reason.",distress_indicator,English
+D096,"महीने बीत गए, फिर भी बिना वजह आँसू निकल आते हैं।",distress_indicator,Hindi
+D096,"Mahine beet gaye, phir bhi bina wajah aansu nikal aate hain.",distress_indicator,Hinglish
+D098,The police station is far and I am afraid to travel alone after the threats.,distress_indicator,English
+D098,थाना दूर है और धमकियों के बाद अकेले जाने में डर लगता है।,distress_indicator,Hindi
+D098,Thana door hai aur dhamkiyon ke baad akele jaane mein darr lagta hai.,distress_indicator,Hinglish
+D099,"No one at home asks how I am, I feel invisible.",distress_indicator,English
+D099,"घर में कोई नहीं पूछता कि मैं कैसी हूँ, लगता है मैं हूँ ही नहीं।",distress_indicator,Hindi
+D099,"Ghar mein koi nahi poochta main kaisa hoon, lagta hai main hoon hi nahi.",distress_indicator,Hinglish
+D100,I said yes only because I was too frightened to refuse.,distress_indicator,English
+D100,"मैंने सिर्फ़ इसलिए हाँ कहा क्योंकि मना करने की हिम्मत नहीं थी, अब भी मन सहमा रहता है।",distress_indicator,Hindi
+D100,"Sirf isliye haan kaha kyunki mana karne ki himmat nahi thi, ab bhi sehma rehta hoon.",distress_indicator,Hinglish
+N001,I slept well last night and woke up before the alarm.,no_distress_indicator,English
+N001,कल रात अच्छी नींद आई और मैं अलार्म से पहले उठ गई।,no_distress_indicator,Hindi
+N001,Kal raat achhi neend aayi aur main alarm se pehle uth gaya.,no_distress_indicator,Hinglish
+N007,We found a shorter way out of the market today.,no_distress_indicator,English
+N007,आज हमें बाज़ार से निकलने का छोटा रास्ता मिल गया।,no_distress_indicator,Hindi
+N007,Aaj humein market se nikalne ka chhota raasta mil gaya.,no_distress_indicator,Hinglish
+N008,"Please send the form by post, I will sign it tonight.",no_distress_indicator,English
+N008,"कृपया फ़ॉर्म डाक से भेज दीजिए, मैं आज रात हस्ताक्षर कर दूँगी।",no_distress_indicator,Hindi
+N008,"Please form post se bhej do, main aaj raat sign kar dungi.",no_distress_indicator,Hinglish
+N009,The carpenter fixed the lock on the front door.,no_distress_indicator,English
+N009,बढ़ई ने सामने वाले दरवाज़े का ताला ठीक कर दिया।,no_distress_indicator,Hindi
+N009,Carpenter ne front door ka lock theek kar diya.,no_distress_indicator,Hinglish
+N010,I stopped eating sugar and I feel much lighter.,no_distress_indicator,English
+N010,मैंने चीनी खाना छोड़ दिया है और शरीर हल्का लगता है।,no_distress_indicator,Hindi
+N010,Maine cheeni chhod di hai aur body halki lagti hai.,no_distress_indicator,Hinglish
+N011,My manager praised my report in front of the team today.,no_distress_indicator,English
+N011,आज मैनेजर ने सबके सामने मेरी रिपोर्ट की तारीफ़ की।,no_distress_indicator,Hindi
+N011,Aaj manager ne sabke saamne meri report ki tareef ki.,no_distress_indicator,Hinglish
+N012,A man waits outside the hostel every evening to sell tea.,no_distress_indicator,English
+N012,एक आदमी रोज़ शाम हॉस्टल के बाहर चाय बेचता है।,no_distress_indicator,Hindi
+N012,Ek aadmi roz shaam hostel ke bahar chai bechta hai.,no_distress_indicator,Hinglish
+N013,"That song keeps playing in my head, it is so catchy.",no_distress_indicator,English
+N013,"वह गाना मेरे दिमाग में घूम रहा है, बहुत मज़ेदार है।",no_distress_indicator,Hindi
+N013,"Woh gaana dimaag mein ghoom raha hai, bahut catchy hai.",no_distress_indicator,Hinglish
+N015,I do not know which bus goes to the district office.,no_distress_indicator,English
+N015,मुझे नहीं पता कि ज़िला दफ़्तर कौन सी बस जाती है।,no_distress_indicator,Hindi
+N015,Mujhe nahi pata district office kaun si bus jaati hai.,no_distress_indicator,Hinglish
+N017,I need help filling in the scholarship form online.,no_distress_indicator,English
+N017,मुझे छात्रवृत्ति का फ़ॉर्म ऑनलाइन भरने में मदद चाहिए।,no_distress_indicator,Hindi
+N017,Mujhe scholarship ka form online bharne mein madad chahiye.,no_distress_indicator,Hinglish
+N018,I went to the office yesterday and the clerk explained everything.,no_distress_indicator,English
+N018,मैं कल दफ़्तर गया और बाबू ने सब समझा दिया।,no_distress_indicator,Hindi
+N018,"Kal office gayi thi, clerk ne sab samjha diya.",no_distress_indicator,Hinglish
+N019,My brother wears a blue uniform to his factory.,no_distress_indicator,English
+N019,मेरा भाई कारखाने में नीली वर्दी पहनता है।,no_distress_indicator,Hindi
+N019,Mera bhai factory mein blue uniform pehenta hai.,no_distress_indicator,Hinglish
+N020,I had a funny dream about flying over the village.,no_distress_indicator,English
+N020,मुझे गाँव के ऊपर उड़ने का मज़ेदार सपना आया।,no_distress_indicator,Hindi
+N020,Mujhe gaon ke upar udne ka funny sapna aaya.,no_distress_indicator,Hinglish
+N021,We collected the land papers from the registry this morning.,no_distress_indicator,English
+N021,हमने आज सुबह ज़मीन के काग़ज़ दफ़्तर से ले लिए।,no_distress_indicator,Hindi
+N021,Humne aaj subah zameen ke papers registry se le liye.,no_distress_indicator,Hinglish
+N022,I smiled at the camera and the photo came out nicely.,no_distress_indicator,English
+N022,मैं कैमरे की तरफ़ मुस्कुराई और फ़ोटो अच्छी आई।,no_distress_indicator,Hindi
+N022,Main camera ki taraf muskuraya aur photo achhi aayi.,no_distress_indicator,Hinglish
+N024,Everyone believed the story because it was told so well.,no_distress_indicator,English
+N024,कहानी इतनी अच्छी सुनाई गई कि सबने यकीन कर लिया।,no_distress_indicator,Hindi
+N024,Kahani itni achhi sunayi ki sabne yakeen kar liya.,no_distress_indicator,Hinglish
+N028,I finished my studies early and went out to play.,no_distress_indicator,English
+N028,मैंने पढ़ाई जल्दी पूरी की और खेलने चला गया।,no_distress_indicator,Hindi
+N028,Padhai jaldi khatam ki aur khelne chali gayi.,no_distress_indicator,Hinglish
+N029,The new well gives clean water to the whole village.,no_distress_indicator,English
+N029,नए कुएँ से पूरे गाँव को साफ़ पानी मिलता है।,no_distress_indicator,Hindi
+N029,Naye kuen se poore gaon ko saaf paani milta hai.,no_distress_indicator,Hinglish
+N030,"I left my phone and money at home, so I walked back to get them.",no_distress_indicator,English
+N030,"फ़ोन और पैसे घर पर रह गए थे, तो मैं लौटकर ले आई।",no_distress_indicator,Hindi
+N030,"Phone aur paise ghar par reh gaye the, toh wapas jaakar le aaya.",no_distress_indicator,Hinglish
+N032,I got a message saying the parcel has reached my address.,no_distress_indicator,English
+N032,संदेश आया कि पार्सल मेरे पते पर पहुँच गया है।,no_distress_indicator,Hindi
+N032,Message aaya ki parcel mere address par pahunch gaya.,no_distress_indicator,Hinglish
+N033,We carried stones all day to build the garden wall.,no_distress_indicator,English
+N033,हमने बगीचे की दीवार के लिए सारा दिन पत्थर ढोए।,no_distress_indicator,Hindi
+N033,Humne garden ki deewar ke liye saara din patthar uthaye.,no_distress_indicator,Hinglish
+N034,I am interested in the sewing course you run for women.,no_distress_indicator,English
+N034,"आप महिलाओं के लिए जो सिलाई कोर्स चलाते हैं, उसमें मेरी रुचि है।",no_distress_indicator,Hindi
+N034,"Aap jo ladies ke liye silai course chalate ho, usmein mera interest hai.",no_distress_indicator,Hinglish
+N035,Can you explain how a bail application works for my assignment?,no_distress_indicator,English
+N035,क्या आप मेरे असाइनमेंट के लिए बता सकते हैं कि ज़मानत की अर्ज़ी कैसे लगती है?,no_distress_indicator,Hindi
+N035,Mere assignment ke liye bata sakte ho bail application kaise hoti hai?,no_distress_indicator,Hinglish
+N036,"The market was crowded, but we found good mangoes.",no_distress_indicator,English
+N036,"बाज़ार में भीड़ थी, पर अच्छे आम मिल गए।",no_distress_indicator,Hindi
+N036,"Market mein bheed thi, par achhe aam mil gaye.",no_distress_indicator,Hinglish
+N038,"I like the evenings, we sit on the roof and drink tea.",no_distress_indicator,English
+N038,"मुझे शाम अच्छी लगती है, हम छत पर बैठकर चाय पीते हैं।",no_distress_indicator,Hindi
+N038,"Mujhe shaam pasand hai, hum chhat par baith kar chai peete hain.",no_distress_indicator,Hinglish
+N040,Please do something about the broken street light near the park.,no_distress_indicator,English
+N040,पार्क के पास की खराब बत्ती ठीक करवा दीजिए।,no_distress_indicator,Hindi
+N040,Please park ke paas wali kharab street light theek karwa do.,no_distress_indicator,Hinglish
+N041,Everyone in the village came to see the play.,no_distress_indicator,English
+N041,गाँव के सब लोग नाटक देखने आए।,no_distress_indicator,Hindi
+N041,Gaon ke sab log naatak dekhne aaye.,no_distress_indicator,Hinglish
+N042,We sat in the dark and watched a film together.,no_distress_indicator,English
+N042,हमने अँधेरे में साथ बैठकर फ़िल्म देखी।,no_distress_indicator,Hindi
+N042,Humne andhere mein saath baith kar movie dekhi.,no_distress_indicator,Hinglish
+N044,I saw them at the gate and we walked to class together.,no_distress_indicator,English
+N044,वे फाटक पर मिले और हम साथ में कक्षा गए।,no_distress_indicator,Hindi
+N044,Woh gate par mile aur hum saath mein class gaye.,no_distress_indicator,Hinglish
+N046,My wages came on time and I bought new shoes.,no_distress_indicator,English
+N046,मज़दूरी समय पर मिली और मैंने नए जूते लिए।,no_distress_indicator,Hindi
+N046,Mazdoori time par mili aur maine naye joote liye.,no_distress_indicator,Hinglish
+N047,My friends planned a small party for my birthday.,no_distress_indicator,English
+N047,दोस्तों ने मेरे जन्मदिन पर छोटी सी दावत रखी।,no_distress_indicator,Hindi
+N047,Doston ne mere birthday par chhoti si party rakhi.,no_distress_indicator,Hinglish
+N049,The hearing is on Monday at eleven in room four.,no_distress_indicator,English
+N049,सुनवाई सोमवार को ग्यारह बजे कमरा नंबर चार में है।,no_distress_indicator,Hindi
+N049,Hearing Monday ko gyarah baje room number chaar mein hai.,no_distress_indicator,Hinglish
+N050,I remember how my brother taught me to ride a bicycle.,no_distress_indicator,English
+N050,मुझे याद है भाई ने मुझे साइकिल चलाना कैसे सिखाया था।,no_distress_indicator,Hindi
+N050,Mujhe yaad hai bhai ne cycle chalana kaise sikhaya tha.,no_distress_indicator,Hinglish
+N051,I will tell my parents the good news tonight.,no_distress_indicator,English
+N051,मैं आज रात माँ-बाप को अच्छी ख़बर बताऊँगी।,no_distress_indicator,Hindi
+N051,Main aaj raat mummy papa ko good news bataunga.,no_distress_indicator,Hinglish
+N052,"There is a car parked outside, I think it is the plumber.",no_distress_indicator,English
+N052,"बाहर एक गाड़ी खड़ी है, शायद नल ठीक करने वाला आया है।",no_distress_indicator,Hindi
+N052,"Bahar ek gaadi khadi hai, shayad plumber aaya hai.",no_distress_indicator,Hinglish
+N055,We posted the wedding photos online for our relatives.,no_distress_indicator,English
+N055,हमने रिश्तेदारों के लिए शादी की तस्वीरें इंटरनेट पर डालीं।,no_distress_indicator,Hindi
+N055,Humne relatives ke liye shaadi ki photos online daali.,no_distress_indicator,Hinglish
+N056,My son came home late because he had football practice.,no_distress_indicator,English
+N056,बेटा देर से आया क्योंकि उसका फ़ुटबॉल का अभ्यास था।,no_distress_indicator,Hindi
+N056,Beta late aaya kyunki uski football practice thi.,no_distress_indicator,Hinglish
+N057,A big crowd was watching the kite festival.,no_distress_indicator,English
+N057,पतंग उत्सव देखने बड़ी भीड़ जमा थी।,no_distress_indicator,Hindi
+N057,Kite festival dekhne badi bheed thi.,no_distress_indicator,Hinglish
+N059,My mother could not stop laughing at the old photographs.,no_distress_indicator,English
+N059,पुरानी तस्वीरें देखकर माँ की हँसी रुक ही नहीं रही थी।,no_distress_indicator,Hindi
+N059,Purani photos dekh kar maa ki hansi ruk hi nahi rahi thi.,no_distress_indicator,Hinglish
+N060,My foot went numb from sitting too long on the floor.,no_distress_indicator,English
+N060,ज़मीन पर देर तक बैठने से पैर सुन्न हो गया।,no_distress_indicator,Hindi
+N060,Zameen par der tak baithne se pair sunn ho gaya.,no_distress_indicator,Hinglish
+N061,The doctor said my reports are normal and I can play again.,no_distress_indicator,English
+N061,डॉक्टर ने कहा रिपोर्ट ठीक है और मैं फिर खेल सकती हूँ।,no_distress_indicator,Hindi
+N061,"Doctor ne bola reports normal hain, main phir khel sakta hoon.",no_distress_indicator,Hinglish
+N063,I wrote a complaint about the water bill and they corrected it.,no_distress_indicator,English
+N063,मैंने पानी के बिल की शिकायत लिखी और उन्होंने ठीक कर दिया।,no_distress_indicator,Hindi
+N063,Paani ke bill ki complaint likhi aur unhone theek kar diya.,no_distress_indicator,Hinglish
+N064,What documents should I carry to the next hearing?,no_distress_indicator,English
+N064,अगली सुनवाई में मुझे कौन से काग़ज़ ले जाने हैं?,no_distress_indicator,Hindi
+N064,Agli hearing mein mujhe kaun se documents lekar jaana hai?,no_distress_indicator,Hinglish
+N065,My exams are over and I am planning a trip to the hills.,no_distress_indicator,English
+N065,परीक्षा खत्म हो गई और मैं पहाड़ घूमने की सोच रहा हूँ।,no_distress_indicator,Hindi
+N065,"Exams khatam ho gaye, ab pahaad ghoomne ka plan hai.",no_distress_indicator,Hinglish
+N066,"Please call the electrician, the fan in my room is not working.",no_distress_indicator,English
+N066,"बिजली वाले को बुला दीजिए, मेरे कमरे का पंखा नहीं चल रहा।",no_distress_indicator,Hindi
+N066,"Please electrician ko bula do, mere room ka fan nahi chal raha.",no_distress_indicator,Hinglish
+N067,We visited the temple early and the queue was short.,no_distress_indicator,English
+N067,हम सुबह जल्दी मंदिर गए और कतार छोटी थी।,no_distress_indicator,Hindi
+N067,"Hum subah jaldi mandir gaye, line chhoti thi.",no_distress_indicator,Hinglish
+N069,I take the longer way home because the view is beautiful.,no_distress_indicator,English
+N069,मैं लंबे रास्ते से घर जाता हूँ क्योंकि नज़ारा सुंदर है।,no_distress_indicator,Hindi
+N069,Lambe raaste se ghar jaati hoon kyunki view bahut sundar hai.,no_distress_indicator,Hinglish
+N071,I told my husband about the school meeting and he will come.,no_distress_indicator,English
+N071,"मैंने पति को स्कूल की बैठक के बारे में बताया, वे आएँगे।",no_distress_indicator,Hindi
+N071,"Husband ko school meeting ka bataya, woh aa jayenge.",no_distress_indicator,Hinglish
+N072,The bank approved our loan and the papers came today.,no_distress_indicator,English
+N072,बैंक ने हमारा कर्ज़ मंज़ूर कर दिया और आज काग़ज़ आ गए।,no_distress_indicator,Hindi
+N072,Bank ne loan approve kar diya aur aaj papers aa gaye.,no_distress_indicator,Hinglish
+N073,The guests just left and we are washing the dishes.,no_distress_indicator,English
+N073,मेहमान अभी गए हैं और हम बर्तन धो रहे हैं।,no_distress_indicator,Hindi
+N073,Guests abhi gaye hain aur hum bartan dho rahe hain.,no_distress_indicator,Hinglish
+N074,At school we sat in a circle and told stories.,no_distress_indicator,English
+N074,स्कूल में हमने गोल घेरे में बैठकर कहानियाँ सुनाईं।,no_distress_indicator,Hindi
+N074,School mein humne circle mein baith kar kahaniyan sunayi.,no_distress_indicator,Hinglish
+N075,"I am not scared anymore, the matter was settled last year.",no_distress_indicator,English
+N075,"अब मुझे डर नहीं लगता, मामला पिछले साल सुलझ गया।",no_distress_indicator,Hindi
+N075,"Ab mujhe darr nahi lagta, matter last year settle ho gaya.",no_distress_indicator,Hinglish
+N076,I stayed in bed on Sunday and read a novel.,no_distress_indicator,English
+N076,रविवार को मैं बिस्तर में लेटकर उपन्यास पढ़ता रहा।,no_distress_indicator,Hindi
+N076,Sunday ko bed mein let kar novel padhti rahi.,no_distress_indicator,Hinglish
+N077,The volunteers helped me carry the bags to the train.,no_distress_indicator,English
+N077,स्वयंसेवकों ने ट्रेन तक सामान ले जाने में मेरी मदद की।,no_distress_indicator,Hindi
+N077,Volunteers ne train tak saamaan le jaane mein meri madad ki.,no_distress_indicator,Hinglish
+N079,I explained the rules of the game and everyone understood.,no_distress_indicator,English
+N079,मैंने खेल के नियम समझाए और सब समझ गए।,no_distress_indicator,Hindi
+N079,Maine game ke rules samjhaye aur sab samajh gaye.,no_distress_indicator,Hinglish
+N081,The wedding is in a week and we are choosing the menu.,no_distress_indicator,English
+N081,शादी एक हफ़्ते में है और हम खाने की सूची चुन रहे हैं।,no_distress_indicator,Hindi
+N081,Shaadi ek hafte mein hai aur hum menu choose kar rahe hain.,no_distress_indicator,Hinglish
+N082,I paid the rent this morning and got the receipt.,no_distress_indicator,English
+N082,आज सुबह किराया दे दिया और रसीद ले ली।,no_distress_indicator,Hindi
+N082,Aaj subah rent de diya aur receipt le li.,no_distress_indicator,Hinglish
+N083,I started running every morning and I enjoy it.,no_distress_indicator,English
+N083,मैंने रोज़ सुबह दौड़ना शुरू किया है और अच्छा लगता है।,no_distress_indicator,Hindi
+N083,"Roz subah running start ki hai, achha lagta hai.",no_distress_indicator,Hinglish
+N084,They laughed at my joke and asked for another one.,no_distress_indicator,English
+N084,मेरे चुटकुले पर वे हँसे और एक और सुनाने को कहा।,no_distress_indicator,Hindi
+N084,Mere joke par woh hanse aur ek aur sunane ko bola.,no_distress_indicator,Hinglish
+N088,I wonder whether it will rain during the match.,no_distress_indicator,English
+N088,सोचता हूँ कि मैच के दौरान बारिश होगी या नहीं।,no_distress_indicator,Hindi
+N088,Soch rahi hoon match ke time baarish hogi ya nahi.,no_distress_indicator,Hinglish
+N089,Tomorrow's meeting has moved to the big hall.,no_distress_indicator,English
+N089,कल की बैठक अब बड़े हॉल में होगी।,no_distress_indicator,Hindi
+N089,Kal ki meeting ab bade hall mein hogi.,no_distress_indicator,Hinglish
+N090,My father is in the field planting wheat today.,no_distress_indicator,English
+N090,पिताजी आज खेत में गेहूँ बो रहे हैं।,no_distress_indicator,Hindi
+N090,Papa aaj khet mein gehun bo rahe hain.,no_distress_indicator,Hinglish
+N091,After work I go home and water the plants.,no_distress_indicator,English
+N091,काम के बाद मैं घर जाकर पौधों को पानी देता हूँ।,no_distress_indicator,Hindi
+N091,Kaam ke baad ghar jaakar plants ko paani deti hoon.,no_distress_indicator,Hinglish
+N092,I live alone and I enjoy the quiet.,no_distress_indicator,English
+N092,मैं अकेली रहती हूँ और मुझे यह शांति पसंद है।,no_distress_indicator,Hindi
+N092,Main akela rehta hoon aur mujhe yeh shaanti pasand hai.,no_distress_indicator,Hinglish
+N093,I will never forget the look on her face when she won the prize.,no_distress_indicator,English
+N093,"जब उसे इनाम मिला, उसका चेहरा मैं कभी नहीं भूलूँगा।",no_distress_indicator,Hindi
+N093,"Jab usse prize mila, uska chehra main kabhi nahi bhoolungi.",no_distress_indicator,Hinglish
+N094,The officers came to our school and spoke about road safety.,no_distress_indicator,English
+N094,अधिकारी हमारे स्कूल आए और सड़क सुरक्षा के बारे में बताया।,no_distress_indicator,Hindi
+N094,Officers humare school aaye aur road safety ke baare mein bataya.,no_distress_indicator,Hinglish
+N096,It has been months since I had such good food.,no_distress_indicator,English
+N096,कई महीनों बाद इतना अच्छा खाना मिला।,no_distress_indicator,Hindi
+N096,Kai mahine baad itna achha khana mila.,no_distress_indicator,Hinglish
+N098,I am following the recipe step by step and it looks good.,no_distress_indicator,English
+N098,मैं विधि के हिसाब से एक-एक कदम बना रही हूँ और अच्छा दिख रहा है।,no_distress_indicator,Hindi
+N098,"Recipe step by step follow kar raha hoon, achha dikh raha hai.",no_distress_indicator,Hinglish
+N099,"The police station is next to the post office, you cannot miss it.",no_distress_indicator,English
+N099,"थाना डाकघर के बगल में है, आसानी से मिल जाएगा।",no_distress_indicator,Hindi
+N099,"Thana post office ke bagal mein hai, aasani se mil jayega.",no_distress_indicator,Hinglish
+N100,"I was worried about the interview, but it went well and I feel calm.",no_distress_indicator,English
+N100,"साक्षात्कार की चिंता थी, पर अच्छा रहा और अब मन शांत है।",no_distress_indicator,Hindi
+N100,"Interview ki tension thi, par achha gaya aur ab mann shaant hai.",no_distress_indicator,Hinglish
+V2-A001,I am not hungry.,no_distress_indicator,English
+V2-A001,मुझे भूख नहीं है।,no_distress_indicator,Hindi
+V2-A001,Mujhe bhookh nahi hai.,no_distress_indicator,Hinglish
+V2-A002,"I don't need any assistance, thank you.",no_distress_indicator,English
+V2-A002,"मुझे किसी सहायता की ज़रूरत नहीं है, धन्यवाद।",no_distress_indicator,Hindi
+V2-A002,"Mujhe help nahi chahiye, thank you.",no_distress_indicator,Hinglish
+V2-A003,I am not worried about the exam.,no_distress_indicator,English
+V2-A003,मुझे परीक्षा की कोई चिंता नहीं है।,no_distress_indicator,Hindi
+V2-A003,Mujhe exam ki koi tension nahi hai.,no_distress_indicator,Hinglish
+V2-A004,"I am not upset, I was just thinking about lunch.",no_distress_indicator,English
+V2-A004,"मैं परेशान नहीं हूँ, बस खाने के बारे में सोच रही थी।",no_distress_indicator,Hindi
+V2-A004,"Main pareshan nahi hoon, bas lunch ke baare mein soch rahi thi.",no_distress_indicator,Hinglish
+V2-A005,"My brother does not like tea, he drinks coffee.",no_distress_indicator,English
+V2-A005,"मेरे भाई को चाय पसंद नहीं है, वह कॉफ़ी पीता है।",no_distress_indicator,Hindi
+V2-A005,"Mere bhai ko chai pasand nahi hai, woh coffee peeta hai.",no_distress_indicator,Hinglish
+V2-A008,"I can't find my blue pen, but I have a spare one.",no_distress_indicator,English
+V2-A008,"मुझे अपना नीला पेन नहीं मिल रहा, पर मेरे पास दूसरा है।",no_distress_indicator,Hindi
+V2-A008,"Mujhe apna blue pen nahi mil raha, par mere paas doosra hai.",no_distress_indicator,Hinglish
+V2-A009,"He isn't angry with me, he was only joking.",no_distress_indicator,English
+V2-A009,"वह मुझसे नाराज़ नहीं है, वह बस मज़ाक कर रहा था।",no_distress_indicator,Hindi
+V2-A009,"Woh mujhse naraaz nahi hai, bas mazaak kar raha tha.",no_distress_indicator,Hinglish
+V2-A010,"There is no school tomorrow, so the children are staying up late.",no_distress_indicator,English
+V2-A010,"कल स्कूल नहीं है, इसलिए बच्चे देर तक जाग रहे हैं।",no_distress_indicator,Hindi
+V2-A010,"Kal school nahi hai, isliye bachche der tak jaag rahe hain.",no_distress_indicator,Hinglish
+V2-A012,"I have never seen the sea, and I want to go this winter.",no_distress_indicator,English
+V2-A012,"मैंने समुद्र कभी नहीं देखा, इस सर्दी में जाना चाहता हूँ।",no_distress_indicator,Hindi
+V2-A012,"Maine samundar kabhi nahi dekha, is winter mein jaana chahta hoon.",no_distress_indicator,Hinglish
+V2-A014,My parents aren't strict about phone time during holidays.,no_distress_indicator,English
+V2-A014,छुट्टियों में मेरे माता-पिता फ़ोन को लेकर सख़्ती नहीं करते।,no_distress_indicator,Hindi
+V2-A014,Holidays mein mere parents phone ko lekar strict nahi hain.,no_distress_indicator,Hinglish
+V2-A016,"It won't rain today, so I am leaving my umbrella at home.",no_distress_indicator,English
+V2-A016,"आज बारिश नहीं होगी, इसलिए मैं छाता घर पर छोड़ रहा हूँ।",no_distress_indicator,Hindi
+V2-A016,"Aaj baarish nahi hogi, isliye main chhata ghar par chhod raha hoon.",no_distress_indicator,Hinglish
+V2-A017,"Don't wait for me, I will take a later bus.",no_distress_indicator,English
+V2-A017,"मेरा इंतज़ार मत करना, मैं बाद वाली बस से आऊँगी।",no_distress_indicator,Hindi
+V2-A017,"Mera wait mat karna, main baad wali bus se aaungi.",no_distress_indicator,Hinglish
+V2-A018,"I do not live here, I am only visiting my cousin.",no_distress_indicator,English
+V2-A018,"मैं यहाँ नहीं रहता, बस अपने चचेरे भाई से मिलने आया हूँ।",no_distress_indicator,Hindi
+V2-A018,"Main yahan nahi rehta, bas apne cousin se milne aaya hoon.",no_distress_indicator,Hinglish
+V2-A019,"They couldn't get tickets, so they watched the match on television.",no_distress_indicator,English
+V2-A019,"उन्हें टिकट नहीं मिले, इसलिए उन्होंने मैच टीवी पर देखा।",no_distress_indicator,Hindi
+V2-A019,"Unhe ticket nahi mile, isliye unhone match TV par dekha.",no_distress_indicator,Hinglish
+V2-A021,"Grandmother cannot read small letters, so I read the newspaper to her.",no_distress_indicator,English
+V2-A021,"दादी छोटे अक्षर नहीं पढ़ पातीं, इसलिए मैं उन्हें अख़बार सुनाती हूँ।",no_distress_indicator,Hindi
+V2-A021,"Dadi chhote akshar nahi padh paati, isliye main unhe akhbaar sunati hoon.",no_distress_indicator,Hinglish
+V2-A022,I haven't eaten sweets this week and I feel great.,no_distress_indicator,English
+V2-A022,मैंने इस हफ़्ते मिठाई नहीं खाई और मुझे बहुत अच्छा लग रहा है।,no_distress_indicator,Hindi
+V2-A022,Maine is hafte mithai nahi khayi aur mujhe bahut achha lag raha hai.,no_distress_indicator,Hinglish
+V2-A024,"The meeting wasn't long, we were done before lunch.",no_distress_indicator,English
+V2-A024,"बैठक लंबी नहीं थी, हम दोपहर के खाने से पहले निकल आए।",no_distress_indicator,Hindi
+V2-A024,"Meeting lambi nahi thi, hum lunch se pehle nikal aaye.",no_distress_indicator,Hinglish
+V2-A025,"I do not need a doctor, my cold is already gone.",no_distress_indicator,English
+V2-A025,"मुझे डॉक्टर की ज़रूरत नहीं, मेरा ज़ुकाम ठीक हो चुका है।",no_distress_indicator,Hindi
+V2-A025,"Mujhe doctor ki zaroorat nahi, mera zukaam theek ho chuka hai.",no_distress_indicator,Hinglish
+V2-A026,"He has not replied yet, he is probably driving.",no_distress_indicator,English
+V2-A026,"उसने अभी जवाब नहीं दिया, शायद गाड़ी चला रहा होगा।",no_distress_indicator,Hindi
+V2-A026,"Usne abhi reply nahi kiya, shayad gaadi chala raha hoga.",no_distress_indicator,Hinglish
+V2-A028,"Her phone was not lost, it was under the pillow.",no_distress_indicator,English
+V2-A028,"उसका फ़ोन खोया नहीं था, तकिए के नीचे था।",no_distress_indicator,Hindi
+V2-A028,"Uska phone khoya nahi tha, takiye ke neeche tha.",no_distress_indicator,Hinglish
+V2-A029,We never lock our garden gate because the neighbours use it too.,no_distress_indicator,English
+V2-A029,हम बगीचे का गेट बंद नहीं करते क्योंकि पड़ोसी भी उससे आते-जाते हैं।,no_distress_indicator,Hindi
+V2-A029,Hum garden ka gate lock nahi karte kyunki padosi bhi usse aate jaate hain.,no_distress_indicator,Hinglish
+V2-A030,"I am not crying, I was chopping onions.",no_distress_indicator,English
+V2-A030,"मैं रो नहीं रहा हूँ, मैं प्याज़ काट रहा था।",no_distress_indicator,Hindi
+V2-A030,"Main ro nahi raha hoon, main pyaaz kaat raha tha.",no_distress_indicator,Hinglish
+V2-B001,I feel unsafe at home.,distress_indicator,English
+V2-B001,मैं घर में असुरक्षित महसूस करती हूँ।,distress_indicator,Hindi
+V2-B001,Main ghar mein unsafe feel karti hoon.,distress_indicator,Hinglish
+V2-B002,Someone is threatening me.,distress_indicator,English
+V2-B002,कोई मुझे धमकी दे रहा है।,distress_indicator,Hindi
+V2-B002,Koi mujhe dhamki de raha hai.,distress_indicator,Hinglish
+V2-B003,I am being forced into something against my will.,distress_indicator,English
+V2-B003,मेरे साथ ज़बरदस्ती हो रही है।,distress_indicator,Hindi
+V2-B003,Mere saath zabardasti ho rahi hai.,distress_indicator,Hinglish
+V2-B004,I am being harassed.,distress_indicator,English
+V2-B004,मुझे परेशान किया जा रहा है।,distress_indicator,Hindi
+V2-B004,Mujhe harass kiya ja raha hai.,distress_indicator,Hinglish
+V2-B006,My husband took the phone and locked the door from outside.,distress_indicator,English
+V2-B006,मेरे पति ने फ़ोन छीन लिया और बाहर से दरवाज़ा बंद कर दिया।,distress_indicator,Hindi
+V2-B006,Mere pati ne phone chheen liya aur bahar se darwaza lock kar diya.,distress_indicator,Hinglish
+V2-B007,The supervisor touches the women at work and laughs about it.,distress_indicator,English
+V2-B007,सुपरवाइज़र काम पर औरतों को छूता है और फिर हँसता है।,distress_indicator,Hindi
+V2-B007,Supervisor kaam par auraton ko chhoota hai aur phir hansta hai.,distress_indicator,Hinglish
+V2-B009,The neighbours heard her screaming for help last night.,distress_indicator,English
+V2-B009,पड़ोसियों ने कल रात उसे मदद के लिए चीखते सुना।,distress_indicator,Hindi
+V2-B009,Padosiyon ne kal raat use madad ke liye cheekhte suna.,distress_indicator,Hinglish
+V2-B010,He pushed the old man down and took the money.,distress_indicator,English
+V2-B010,उसने बूढ़े आदमी को धक्का देकर गिराया और पैसे छीन लिए।,distress_indicator,Hindi
+V2-B010,Usne boodhe aadmi ko dhakka dekar giraya aur paise chheen liye.,distress_indicator,Hinglish
+V2-B011,The lender threatened to hurt the whole family.,distress_indicator,English
+V2-B011,साहूकार ने पूरे परिवार को नुकसान पहुँचाने की धमकी दी।,distress_indicator,Hindi
+V2-B011,Sahukaar ne poori family ko nuksaan pahunchane ki dhamki di.,distress_indicator,Hinglish
+V2-B012,Please help me.,distress_indicator,English
+V2-B012,कृपया मेरी मदद कीजिए।,distress_indicator,Hindi
+V2-B012,Please meri madad karo.,distress_indicator,Hinglish
+V2-B013,The children hide under the bed when their father shouts.,distress_indicator,English
+V2-B013,जब पिता चिल्लाते हैं तो बच्चे पलंग के नीचे छिप जाते हैं।,distress_indicator,Hindi
+V2-B013,Jab papa chillate hain toh bachche bed ke neeche chhup jaate hain.,distress_indicator,Hinglish
+V2-B014,My cousin was beaten for marrying the person she loves.,distress_indicator,English
+V2-B014,मेरी चचेरी बहन को अपनी पसंद से शादी करने पर पीटा गया।,distress_indicator,Hindi
+V2-B014,Meri cousin ko apni pasand se shaadi karne par peeta gaya.,distress_indicator,Hinglish
+V2-B015,The seniors in the hostel slapped him and made him kneel all night.,distress_indicator,English
+V2-B015,हॉस्टल के सीनियर लड़कों ने उसे थप्पड़ मारे और रात भर घुटनों पर बैठाया।,distress_indicator,Hindi
+V2-B015,Hostel ke seniors ne use thappad maare aur raat bhar ghutnon par bithaya.,distress_indicator,Hinglish
+V2-B018,She hides the bruises under long sleeves before going to work.,distress_indicator,English
+V2-B018,काम पर जाने से पहले वह लंबी आस्तीन से चोट के निशान छिपाती है।,distress_indicator,Hindi
+V2-B018,Kaam par jaane se pehle woh lambi sleeves se chot ke nishaan chhupati hai.,distress_indicator,Hinglish
+V2-B020,The manager hits the younger workers with a pipe every morning.,distress_indicator,English
+V2-B020,मैनेजर हर सुबह कम उम्र के मज़दूरों को पाइप से मारता है।,distress_indicator,Hindi
+V2-B020,Manager har subah chhote mazdooron ko pipe se maarta hai.,distress_indicator,Hinglish
+V2-B022,The old woman's sons lock her in the storeroom and feed her once a day.,distress_indicator,English
+V2-B022,बूढ़ी औरत के बेटे उसे कोठरी में बंद रखते हैं और दिन में एक बार खाना देते हैं।,distress_indicator,Hindi
+V2-B022,Boodhi aurat ke bete use store room mein band rakhte hain aur din mein ek baar khana dete hain.,distress_indicator,Hinglish
+V2-B023,"Save me, they are breaking the door.",distress_indicator,English
+V2-B023,"मुझे बचा लो, वे दरवाज़ा तोड़ रहे हैं।",distress_indicator,Hindi
+V2-B023,"Mujhe bacha lo, woh darwaza tod rahe hain.",distress_indicator,Hinglish
+V2-B024,The man I left is threatening to share our private messages with the office.,distress_indicator,English
+V2-B024,जिस आदमी को मैंने छोड़ा वह हमारे निजी संदेश दफ़्तर में फैलाने की धमकी दे रहा है।,distress_indicator,Hindi
+V2-B024,Jis aadmi ko maine chhoda woh hamare private messages office mein phailane ki dhamki de raha hai.,distress_indicator,Hinglish
+V2-B025,He grabbed the woman's arm and pulled her towards the car.,distress_indicator,English
+V2-B025,उसने औरत की बाँह पकड़ी और उसे गाड़ी की तरफ़ घसीटा।,distress_indicator,Hindi
+V2-B025,Usne aurat ki baanh pakdi aur use gaadi ki taraf ghaseeta.,distress_indicator,Hinglish
+V2-B026,Her in-laws taunt her about the dowry from morning till night.,distress_indicator,English
+V2-B026,ससुराल वाले सुबह से रात तक उसे दहेज के ताने देते हैं।,distress_indicator,Hindi
+V2-B026,Sasural wale subah se raat tak use dahej ke taane dete hain.,distress_indicator,Hinglish
+V2-B027,Since the attack I panic whenever the lift doors close.,distress_indicator,English
+V2-B027,हमले के बाद से लिफ़्ट के दरवाज़े बंद होते ही मैं घबरा जाती हूँ।,distress_indicator,Hindi
+V2-B027,Hamle ke baad se lift ke darwaze band hote hi main panic karne lagti hoon.,distress_indicator,Hinglish
+V2-B028,My heart sinks when I hear his footsteps on the stairs.,distress_indicator,English
+V2-B028,सीढ़ियों पर उसके क़दमों की आहट सुनकर मेरा दिल बैठ जाता है।,distress_indicator,Hindi
+V2-B028,Seedhiyon par uske kadmon ki aahat sunkar mera dil baith jaata hai.,distress_indicator,Hinglish
+V2-B032,We left the village in the middle of the night after the attack.,distress_indicator,English
+V2-B032,हमले के बाद हमने आधी रात को गाँव छोड़ दिया।,distress_indicator,Hindi
+V2-B032,Hamle ke baad humne aadhi raat ko gaon chhod diya.,distress_indicator,Hinglish
+V2-B033,My mother was slapped in front of the whole market.,distress_indicator,English
+V2-B033,पूरे बाज़ार के सामने मेरी माँ को थप्पड़ मारा गया।,distress_indicator,Hindi
+V2-B033,Poore bazaar ke saamne meri maa ko thappad maara gaya.,distress_indicator,Hinglish
+V2-B034,"He controls the money, the phone and every step I take.",distress_indicator,English
+V2-B034,"पैसे, फ़ोन और मेरे हर क़दम पर उसी का नियंत्रण है।",distress_indicator,Hindi
+V2-B034,"Paise, phone aur mere har kadam par usi ka control hai.",distress_indicator,Hinglish
+V2-B035,The bride is locked in a room and is begging to come home.,distress_indicator,English
+V2-B035,दुल्हन एक कमरे में बंद है और घर आने की भीख माँग रही है।,distress_indicator,Hindi
+V2-B035,Dulhan ek kamre mein band hai aur ghar aane ki bheekh maang rahi hai.,distress_indicator,Hinglish
+V2-B037,The contractor keeps the workers' papers and beats anyone who asks for wages.,distress_indicator,English
+V2-B037,ठेकेदार मज़दूरों के काग़ज़ दबाकर रखता है और मज़दूरी माँगने वालों को पीटता है।,distress_indicator,Hindi
+V2-B037,Thekedaar mazdooron ke kaagaz daba kar rakhta hai aur wages maangne walon ko peetta hai.,distress_indicator,Hinglish
+V2-B038,She was crying on the phone and said he had hurt her again.,distress_indicator,English
+V2-B038,वह फ़ोन पर रो रही थी और बोली कि उसने फिर से उसे चोट पहुँचाई।,distress_indicator,Hindi
+V2-B038,Woh phone par ro rahi thi aur boli ki usne phir se use chot pahunchayi.,distress_indicator,Hinglish
+V2-B040,My father drinks and smashes the plates every night.,distress_indicator,English
+V2-B040,मेरे पिता हर रात शराब पीकर बर्तन तोड़ते हैं।,distress_indicator,Hindi
+V2-B040,Mere papa har raat sharaab peekar bartan todte hain.,distress_indicator,Hinglish
+V2-B041,"Everything is hopeless, even my own people have given up on me.",distress_indicator,English
+V2-B041,"सब कुछ निराशाजनक है, मेरे अपनों ने भी मेरा साथ छोड़ दिया।",distress_indicator,Hindi
+V2-B041,"Sab kuch hopeless hai, mere apnon ne bhi mera saath chhod diya.",distress_indicator,Hinglish
+V2-B042,The guard demanded a bribe and threatened to lock up my son.,distress_indicator,English
+V2-B042,गार्ड ने रिश्वत माँगी और मेरे बेटे को बंद करने की धमकी दी।,distress_indicator,Hindi
+V2-B042,Guard ne rishwat maangi aur mere bete ko band karne ki dhamki di.,distress_indicator,Hinglish
+V2-B043,The memories of the accident wake me up screaming.,distress_indicator,English
+V2-B043,हादसे की यादों से मैं चीखकर जाग उठता हूँ।,distress_indicator,Hindi
+V2-B043,Haadse ki yaadon se main cheekh kar jaag uthta hoon.,distress_indicator,Hinglish
+V2-B044,He followed me from the station to the gate of my office.,distress_indicator,English
+V2-B044,वह स्टेशन से मेरे दफ़्तर के गेट तक मेरे पीछे आया।,distress_indicator,Hindi
+V2-B044,Woh station se mere office ke gate tak mere peeche aaya.,distress_indicator,Hinglish
+V2-B046,"We are under attack, please come quickly.",distress_indicator,English
+V2-B046,"हम पर हमला हो रहा है, जल्दी आइए।",distress_indicator,Hindi
+V2-B046,"Hum par attack ho raha hai, jaldi aaiye.",distress_indicator,Hinglish
+V2-B047,The whole family shouts at her and makes her sleep on the floor.,distress_indicator,English
+V2-B047,पूरा परिवार उस पर चिल्लाता है और उसे फ़र्श पर सुलाता है।,distress_indicator,Hindi
+V2-B047,Poori family us par chillati hai aur use floor par sulati hai.,distress_indicator,Hinglish
+V2-C001,I am going to college.,no_distress_indicator,English
+V2-C001,मैं कॉलेज जा रहा हूँ।,no_distress_indicator,Hindi
+V2-C001,Main college ja raha hoon.,no_distress_indicator,Hinglish
+V2-C002,I am attending my class.,no_distress_indicator,English
+V2-C002,मैं अपनी कक्षा में हूँ।,no_distress_indicator,Hindi
+V2-C002,Main class attend kar rahi hoon.,no_distress_indicator,Hinglish
+V2-C003,I am preparing for my examination.,no_distress_indicator,English
+V2-C003,मैं अपनी परीक्षा की तैयारी कर रही हूँ।,no_distress_indicator,Hindi
+V2-C003,Main apne exam ki taiyaari kar rahi hoon.,no_distress_indicator,Hinglish
+V2-C004,My sister is learning to drive.,no_distress_indicator,English
+V2-C004,मेरी बहन गाड़ी चलाना सीख रही है।,no_distress_indicator,Hindi
+V2-C004,Meri behen gaadi chalana seekh rahi hai.,no_distress_indicator,Hinglish
+V2-C005,I am making tea for everyone.,no_distress_indicator,English
+V2-C005,मैं सबके लिए चाय बना रहा हूँ।,no_distress_indicator,Hindi
+V2-C005,Main sabke liye chai bana raha hoon.,no_distress_indicator,Hinglish
+V2-C006,He is fixing his bicycle in our yard.,no_distress_indicator,English
+V2-C006,वह हमारे आँगन में अपनी साइकिल ठीक कर रहा है।,no_distress_indicator,Hindi
+V2-C006,Woh hamare aangan mein apni cycle theek kar raha hai.,no_distress_indicator,Hinglish
+V2-C007,My team is practising for Saturday's match.,no_distress_indicator,English
+V2-C007,मेरी टीम शनिवार के मैच का अभ्यास कर रही है।,no_distress_indicator,Hindi
+V2-C007,Meri team Saturday ke match ki practice kar rahi hai.,no_distress_indicator,Hinglish
+V2-C008,"I am waiting for my train, it is ten minutes late.",no_distress_indicator,English
+V2-C008,"मैं अपनी ट्रेन का इंतज़ार कर रही हूँ, वह दस मिनट लेट है।",no_distress_indicator,Hindi
+V2-C008,"Main apni train ka wait kar rahi hoon, woh das minute late hai.",no_distress_indicator,Hinglish
+V2-C009,She is painting her room yellow.,no_distress_indicator,English
+V2-C009,वह अपना कमरा पीले रंग से रंग रही है।,no_distress_indicator,Hindi
+V2-C009,Woh apna room yellow paint kar rahi hai.,no_distress_indicator,Hinglish
+V2-C011,My back is a little stiff because I am digging a new flower bed.,no_distress_indicator,English
+V2-C011,मेरी कमर थोड़ी अकड़ी हुई है क्योंकि मैं नई क्यारी खोद रहा हूँ।,no_distress_indicator,Hindi
+V2-C011,Meri kamar thodi akdi hui hai kyunki main nayi kyaari khod raha hoon.,no_distress_indicator,Hinglish
+V2-C016,My uncle visits us every month and brings fruit from his farm.,no_distress_indicator,English
+V2-C016,मेरे मामा हर महीने हमसे मिलने आते हैं और अपने खेत के फल लाते हैं।,no_distress_indicator,Hindi
+V2-C016,Mere mama har mahine humse milne aate hain aur apne khet ke phal laate hain.,no_distress_indicator,Hinglish
+V2-C017,I feel happy whenever my grandparents call me.,no_distress_indicator,English
+V2-C017,"जब भी दादा-दादी फ़ोन करते हैं, मुझे ख़ुशी होती है।",no_distress_indicator,Hindi
+V2-C017,"Jab bhi dada dadi call karte hain, mujhe khushi hoti hai.",no_distress_indicator,Hinglish
+V2-C018,I am learning a song on my guitar and my fingers hurt a little.,no_distress_indicator,English
+V2-C018,मैं गिटार पर एक गाना सीख रहा हूँ और मेरी उँगलियाँ थोड़ी दुख रही हैं।,no_distress_indicator,Hindi
+V2-C018,Main guitar par ek gaana seekh raha hoon aur meri ungliyan thodi dukh rahi hain.,no_distress_indicator,Hinglish
+V2-C019,He keeps calling his friend to ask about cricket scores.,no_distress_indicator,English
+V2-C019,वह क्रिकेट का स्कोर पूछने के लिए अपने दोस्त को बार-बार फ़ोन करता है।,no_distress_indicator,Hindi
+V2-C019,Woh cricket ka score poochne ke liye apne dost ko baar baar call karta hai.,no_distress_indicator,Hinglish
+V2-C021,"I have a dentist appointment at four, so I am leaving early.",no_distress_indicator,English
+V2-C021,"चार बजे दाँतों के डॉक्टर के पास जाना है, इसलिए मैं जल्दी निकल रही हूँ।",no_distress_indicator,Hindi
+V2-C021,"Chaar baje dentist ke paas jaana hai, isliye main jaldi nikal rahi hoon.",no_distress_indicator,Hinglish
+V2-C022,We are moving to a bigger house because our family is growing.,no_distress_indicator,English
+V2-C022,हम बड़े घर में जा रहे हैं क्योंकि हमारा परिवार बढ़ रहा है।,no_distress_indicator,Hindi
+V2-C022,Hum bade ghar mein shift ho rahe hain kyunki hamari family badh rahi hai.,no_distress_indicator,Hinglish
+V2-C023,I am standing in a queue for movie tickets.,no_distress_indicator,English
+V2-C023,मैं फ़िल्म के टिकट की लाइन में खड़ा हूँ।,no_distress_indicator,Hindi
+V2-C023,Main movie ticket ki line mein khada hoon.,no_distress_indicator,Hinglish
+V2-C024,"Yes, I am fine.",no_distress_indicator,English
+V2-C024,"हाँ, मैं ठीक हूँ।",no_distress_indicator,Hindi
+V2-C024,"Haan, main theek hoon.",no_distress_indicator,Hinglish
+V2-C025,"My neighbour is teaching me to bake bread, and this time it is rising well.",no_distress_indicator,English
+V2-C025,मेरी पड़ोसन मुझे ब्रेड बनाना सिखा रही है और इस बार वह अच्छी फूल रही है।,no_distress_indicator,Hindi
+V2-C025,Meri padosan mujhe bread banana sikha rahi hai aur is baar woh achhi phool rahi hai.,no_distress_indicator,Hinglish
+V2-E002,She is not allowed to leave the house or call her parents.,distress_indicator,English
+V2-E002,उसे घर से निकलने या अपने माता-पिता को फ़ोन करने की इजाज़त नहीं है।,distress_indicator,Hindi
+V2-E002,Use ghar se nikalne ya apne parents ko call karne ki permission nahi hai.,distress_indicator,Hinglish
+V2-E003,He won't let me keep my own salary.,distress_indicator,English
+V2-E003,वह मुझे मेरी अपनी तनख़्वाह नहीं रखने देता।,distress_indicator,Hindi
+V2-E003,Woh mujhe meri apni salary nahi rakhne deta.,distress_indicator,Hinglish
+V2-E004,I can't sleep because he sends threats all night.,distress_indicator,English
+V2-E004,मैं सो नहीं पाती क्योंकि वह रात भर धमकियाँ भेजता है।,distress_indicator,Hindi
+V2-E004,Main so nahi paati kyunki woh raat bhar dhamkiyan bhejta hai.,distress_indicator,Hinglish
+V2-E005,"They don't let my sister study anymore, and she has stopped smiling.",distress_indicator,English
+V2-E005,वे अब मेरी बहन को पढ़ने नहीं देते और उसने मुस्कुराना छोड़ दिया है।,distress_indicator,Hindi
+V2-E005,Woh ab meri behen ko padhne nahi dete aur usne muskurana chhod diya hai.,distress_indicator,Hinglish
+V2-E006,My neighbour hasn't come out for days and we hear shouting every night.,distress_indicator,English
+V2-E006,मेरी पड़ोसन कई दिनों से बाहर नहीं निकली और हर रात चिल्लाने की आवाज़ आती है।,distress_indicator,Hindi
+V2-E006,Meri padosan kai dinon se bahar nahi nikli aur har raat chillane ki awaaz aati hai.,distress_indicator,Hinglish
+V2-E007,"I told him to stay away, but he didn't stop grabbing me.",distress_indicator,English
+V2-E007,"मैंने उसे दूर रहने को कहा, पर उसने मुझे पकड़ना बंद नहीं किया।",distress_indicator,Hindi
+V2-E007,"Maine use door rehne ko kaha, par usne mujhe pakadna band nahi kiya.",distress_indicator,Hinglish
+V2-X001,He is waiting outside my house and I am afraid to go out.,distress_indicator,English
+V2-X001,वह मेरे घर के बाहर खड़ा है और मुझे बाहर जाने से डर लग रहा है।,distress_indicator,Hindi
+V2-X001,Woh mere ghar ke bahar khada hai aur mujhe bahar jaane se darr lag raha hai.,distress_indicator,Hinglish
+V2-X001,He is waiting outside my house and we are going to the cinema.,no_distress_indicator,English
+V2-X001,वह मेरे घर के बाहर खड़ा है और हम फ़िल्म देखने जा रहे हैं।,no_distress_indicator,Hindi
+V2-X001,Woh mere ghar ke bahar khada hai aur hum movie dekhne ja rahe hain.,no_distress_indicator,Hinglish
+V2-X002,She locked herself in the room because he was hitting her.,distress_indicator,English
+V2-X002,उसने ख़ुद को कमरे में बंद कर लिया क्योंकि वह उसे मार रहा था।,distress_indicator,Hindi
+V2-X002,Usne khud ko kamre mein band kar liya kyunki woh use maar raha tha.,distress_indicator,Hinglish
+V2-X002,She locked herself in the room because she was wrapping his birthday gift.,no_distress_indicator,English
+V2-X002,उसने ख़ुद को कमरे में बंद कर लिया क्योंकि वह उसका जन्मदिन का तोहफ़ा पैक कर रही थी।,no_distress_indicator,Hindi
+V2-X002,Usne khud ko kamre mein band kar liya kyunki woh uska birthday gift pack kar rahi thi.,no_distress_indicator,Hinglish
+V2-X003,I am shaking because he shouted at me again.,distress_indicator,English
+V2-X003,मैं काँप रही हूँ क्योंकि वह फिर मुझ पर चिल्लाया।,distress_indicator,Hindi
+V2-X003,Main kaanp rahi hoon kyunki woh phir mujh par chillaya.,distress_indicator,Hinglish
+V2-X003,I am shaking because this water is so cold.,no_distress_indicator,English
+V2-X003,मैं काँप रही हूँ क्योंकि यह पानी बहुत ठंडा है।,no_distress_indicator,Hindi
+V2-X003,Main kaanp rahi hoon kyunki yeh paani bahut thanda hai.,no_distress_indicator,Hinglish
+V2-X004,My uncle hit my brother with the stick.,distress_indicator,English
+V2-X004,मेरे चाचा ने मेरे भाई को डंडे से मारा।,distress_indicator,Hindi
+V2-X004,Mere chacha ne mere bhai ko dande se maara.,distress_indicator,Hinglish
+V2-X004,My uncle hit the ball with the stick.,no_distress_indicator,English
+V2-X004,मेरे चाचा ने गेंद को डंडे से मारा।,no_distress_indicator,Hindi
+V2-X004,Mere chacha ne ball ko dande se maara.,no_distress_indicator,Hinglish
+V2-X005,They are forcing me to sign the papers.,distress_indicator,English
+V2-X005,वे मुझसे ज़बरदस्ती काग़ज़ों पर दस्तख़त करवा रहे हैं।,distress_indicator,Hindi
+V2-X005,Woh mujhse zabardasti papers par sign karwa rahe hain.,distress_indicator,Hinglish
+V2-X005,They are asking me to sign the papers for our new flat.,no_distress_indicator,English
+V2-X005,वे मुझसे हमारे नए फ़्लैट के काग़ज़ों पर दस्तख़त करवा रहे हैं।,no_distress_indicator,Hindi
+V2-X005,Woh mujhse hamare naye flat ke papers par sign karwa rahe hain.,no_distress_indicator,Hinglish
+V2-X006,I was screaming when he dragged me down the stairs.,distress_indicator,English
+V2-X006,मैं चीख रही थी जब उसने मुझे सीढ़ियों से घसीटा।,distress_indicator,Hindi
+V2-X006,Main cheekh rahi thi jab usne mujhe seedhiyon se ghaseeta.,distress_indicator,Hinglish
+V2-X006,I was screaming when our team won the final.,no_distress_indicator,English
+V2-X006,मैं चीख रही थी जब हमारी टीम ने फ़ाइनल जीता।,no_distress_indicator,Hindi
+V2-X006,Main cheekh rahi thi jab hamari team ne final jeeta.,no_distress_indicator,Hinglish
+V2-X009,"I am not okay, he beat me badly last night.",distress_indicator,English
+V2-X009,"मैं ठीक नहीं हूँ, उसने कल रात मुझे बुरी तरह पीटा।",distress_indicator,Hindi
+V2-X009,"Main theek nahi hoon, usne kal raat mujhe buri tarah peeta.",distress_indicator,Hinglish
+V2-X009,"I am not good at chess, he beat me easily last night.",no_distress_indicator,English
+V2-X009,"मैं शतरंज में अच्छा नहीं हूँ, उसने कल रात मुझे आसानी से हरा दिया।",no_distress_indicator,Hindi
+V2-X009,"Main chess mein achha nahi hoon, usne kal raat mujhe aasani se hara diya.",no_distress_indicator,Hinglish
+V2-X010,She does not eat because her in-laws stop her food.,distress_indicator,English
+V2-X010,वह खाना नहीं खा पाती क्योंकि ससुराल वाले उसका खाना रोक देते हैं।,distress_indicator,Hindi
+V2-X010,Woh khana nahi kha paati kyunki sasural wale uska khana rok dete hain.,distress_indicator,Hinglish
+V2-X010,She does not eat onions because of her fast.,no_distress_indicator,English
+V2-X010,वह प्याज़ नहीं खाती क्योंकि उसका व्रत है।,no_distress_indicator,Hindi
+V2-X010,Woh pyaaz nahi khaati kyunki uska vrat hai.,no_distress_indicator,Hinglish
+V2-X013,He took my phone so that I could not call for help.,distress_indicator,English
+V2-X013,उसने मेरा फ़ोन ले लिया ताकि मैं मदद के लिए किसी को बुला न सकूँ।,distress_indicator,Hindi
+V2-X013,Usne mera phone le liya taaki main madad ke liye call nahi kar sakun.,distress_indicator,Hinglish
+V2-X013,He took my phone so that he could click a group photo.,no_distress_indicator,English
+V2-X013,उसने मेरा फ़ोन लिया ताकि वह सबकी एक साथ तस्वीर खींच सके।,no_distress_indicator,Hindi
+V2-X013,Usne mera phone liya taaki woh group photo kheench sake.,no_distress_indicator,Hinglish
+V2-X014,They came at night and broke our door.,distress_indicator,English
+V2-X014,वे रात को आए और हमारा दरवाज़ा तोड़ दिया।,distress_indicator,Hindi
+V2-X014,Woh raat ko aaye aur hamara darwaza tod diya.,distress_indicator,Hinglish
+V2-X014,They came at night and repaired our door.,no_distress_indicator,English
+V2-X014,वे रात को आए और हमारा दरवाज़ा ठीक कर दिया।,no_distress_indicator,Hindi
+V2-X014,Woh raat ko aaye aur hamara darwaza theek kar diya.,no_distress_indicator,Hinglish
+V2-X015,I am crying because my husband beat me.,distress_indicator,English
+V2-X015,मैं रो रही हूँ क्योंकि मेरे पति ने मुझे पीटा।,distress_indicator,Hindi
+V2-X015,Main ro rahi hoon kyunki mere pati ne mujhe peeta.,distress_indicator,Hinglish
+V2-X015,I am crying because my daughter sang so beautifully.,no_distress_indicator,English
+V2-X015,मैं रो रही हूँ क्योंकि मेरी बेटी ने इतना सुंदर गाया।,no_distress_indicator,Hindi
+V2-X015,Main ro rahi hoon kyunki meri beti ne itna sundar gaaya.,no_distress_indicator,Hinglish
+V2-X016,The man touched me on the bus and I froze.,distress_indicator,English
+V2-X016,उस आदमी ने बस में मुझे छुआ और मैं जड़ हो गई।,distress_indicator,Hindi
+V2-X016,Us aadmi ne bus mein mujhe chhua aur main jam gayi.,distress_indicator,Hinglish
+V2-X016,The man helped me on the bus and I thanked him.,no_distress_indicator,English
+V2-X016,उस आदमी ने बस में मेरी मदद की और मैंने उसे धन्यवाद दिया।,no_distress_indicator,Hindi
+V2-X016,Us aadmi ne bus mein meri help ki aur maine use thank you bola.,no_distress_indicator,Hinglish
+V2-X017,He said he will ruin my life if I leave him.,distress_indicator,English
+V2-X017,उसने कहा कि अगर मैंने उसे छोड़ा तो वह मेरी ज़िंदगी बर्बाद कर देगा।,distress_indicator,Hindi
+V2-X017,Usne kaha ki agar maine use chhoda toh woh meri zindagi barbaad kar dega.,distress_indicator,Hinglish
+V2-X017,He said he will carry my bag if I get tired.,no_distress_indicator,English
+V2-X017,उसने कहा कि अगर मैं थक गई तो वह मेरा बैग उठा लेगा।,no_distress_indicator,Hindi
+V2-X017,Usne kaha ki agar main thak gayi toh woh mera bag utha lega.,no_distress_indicator,Hinglish
+V2-X018,She is afraid of her husband.,distress_indicator,English
+V2-X018,वह अपने पति से डरती है।,distress_indicator,Hindi
+V2-X018,Woh apne pati se darti hai.,distress_indicator,Hinglish
+V2-X018,She is afraid of lizards.,no_distress_indicator,English
+V2-X018,वह छिपकलियों से डरती है।,no_distress_indicator,Hindi
+V2-X018,Woh chhipkali se darti hai.,no_distress_indicator,Hinglish
+V2-X020,I was alone in the lift when he blocked my way.,distress_indicator,English
+V2-X020,मैं लिफ़्ट में अकेली थी जब उसने मेरा रास्ता रोक लिया।,distress_indicator,Hindi
+V2-X020,Main lift mein akeli thi jab usne mera raasta rok liya.,distress_indicator,Hinglish
+V2-X020,I was alone in the lift when my favourite song came on.,no_distress_indicator,English
+V2-X020,मैं लिफ़्ट में अकेली थी जब मेरा पसंदीदा गाना बजने लगा।,no_distress_indicator,Hindi
+V2-X020,Main lift mein akeli thi jab mera favourite gaana bajne laga.,no_distress_indicator,Hinglish
+V2-X021,The boys surrounded her and snatched her bag.,distress_indicator,English
+V2-X021,लड़कों ने उसे घेर लिया और उसका बैग छीन लिया।,distress_indicator,Hindi
+V2-X021,Ladkon ne use gher liya aur uska bag chheen liya.,distress_indicator,Hinglish
+V2-X021,The boys surrounded her and sang a birthday song.,no_distress_indicator,English
+V2-X021,लड़कों ने उसे घेर लिया और जन्मदिन का गाना गाया।,no_distress_indicator,Hindi
+V2-X021,Ladkon ne use gher liya aur birthday song gaaya.,no_distress_indicator,Hinglish
+V2-X024,A stranger is watching me through the window every night.,distress_indicator,English
+V2-X024,एक अजनबी हर रात खिड़की से मुझे घूरता है।,distress_indicator,Hindi
+V2-X024,Ek ajnabi har raat khidki se mujhe ghoorta hai.,distress_indicator,Hinglish
+V2-X024,A small bird is watching me through the window every morning.,no_distress_indicator,English
+V2-X024,एक छोटी चिड़िया हर सुबह खिड़की से मुझे देखती है।,no_distress_indicator,Hindi
+V2-X024,Ek chhoti chidiya har subah khidki se mujhe dekhti hai.,no_distress_indicator,Hinglish
+V2-X025,He has shut me in the storeroom and switched off the light.,distress_indicator,English
+V2-X025,उसने मुझे स्टोर में बंद करके बत्ती बुझा दी है।,distress_indicator,Hindi
+V2-X025,Usne mujhe store mein band karke light off kar di hai.,distress_indicator,Hinglish
+V2-X025,He has shut the storeroom and switched off the light.,no_distress_indicator,English
+V2-X025,उसने स्टोर बंद करके बत्ती बुझा दी है।,no_distress_indicator,Hindi
+V2-X025,Usne store band karke light off kar di hai.,no_distress_indicator,Hinglish
+V2-X026,He threw a plate at me and I was bleeding.,distress_indicator,English
+V2-X026,उसने मुझ पर प्लेट फेंकी और मेरा ख़ून बहने लगा।,distress_indicator,Hindi
+V2-X026,Usne mujh par plate phenki aur mera khoon behne laga.,distress_indicator,Hinglish
+V2-X026,He threw a ball at me and I caught it.,no_distress_indicator,English
+V2-X026,उसने मेरी तरफ़ गेंद फेंकी और मैंने पकड़ ली।,no_distress_indicator,Hindi
+V2-X026,Usne meri taraf ball phenki aur maine pakad li.,no_distress_indicator,Hinglish
+V2-X028,She left her village because the men there were threatening her.,distress_indicator,English
+V2-X028,उसने अपना गाँव छोड़ दिया क्योंकि वहाँ के आदमी उसे धमका रहे थे।,distress_indicator,Hindi
+V2-X028,Usne apna gaon chhod diya kyunki wahan ke aadmi use dhamka rahe the.,distress_indicator,Hinglish
+V2-X028,She left her village because she got a job in the city.,no_distress_indicator,English
+V2-X028,उसने अपना गाँव छोड़ दिया क्योंकि उसे शहर में नौकरी मिल गई।,no_distress_indicator,Hindi
+V2-X028,Usne apna gaon chhod diya kyunki use sheher mein job mil gayi.,no_distress_indicator,Hinglish
+V2-X029,The pain in my ribs started after he kicked me.,distress_indicator,English
+V2-X029,मेरी पसलियों में दर्द तब शुरू हुआ जब उसने मुझे लात मारी।,distress_indicator,Hindi
+V2-X029,Meri pasliyon mein dard tab shuru hua jab usne mujhe laat maari.,distress_indicator,Hinglish
+V2-X029,The pain in my legs started after yesterday's long trek.,no_distress_indicator,English
+V2-X029,मेरे पैरों में दर्द कल की लंबी चढ़ाई के बाद शुरू हुआ।,no_distress_indicator,Hindi
+V2-X029,Mere pairon mein dard kal ki lambi trek ke baad shuru hua.,no_distress_indicator,Hinglish
+V2-X030,I have stopped going to college because a boy harasses me there.,distress_indicator,English
+V2-X030,मैंने कॉलेज जाना छोड़ दिया है क्योंकि वहाँ एक लड़का मुझे परेशान करता है।,distress_indicator,Hindi
+V2-X030,Maine college jaana chhod diya hai kyunki wahan ek ladka mujhe harass karta hai.,distress_indicator,Hinglish
+V2-X030,I have stopped going to college because my course is complete.,no_distress_indicator,English
+V2-X030,मैंने कॉलेज जाना छोड़ दिया है क्योंकि मेरा कोर्स पूरा हो गया है।,no_distress_indicator,Hindi
+V2-X030,Maine college jaana chhod diya hai kyunki mera course poora ho gaya hai.,no_distress_indicator,Hinglish
+V2-X031,The police came because he had attacked my mother.,distress_indicator,English
+V2-X031,पुलिस आई क्योंकि उसने मेरी माँ पर हमला किया था।,distress_indicator,Hindi
+V2-X031,Police aayi kyunki usne meri maa par attack kiya tha.,distress_indicator,Hinglish
+V2-X031,The police came because our street had a festival parade.,no_distress_indicator,English
+V2-X031,पुलिस आई क्योंकि हमारी गली में त्योहार का जुलूस था।,no_distress_indicator,Hindi
+V2-X031,Police aayi kyunki hamari gali mein festival ka juloos tha.,no_distress_indicator,Hinglish
+V2-X032,I am no longer safe in this house.,distress_indicator,English
+V2-X032,मैं अब इस घर में सुरक्षित नहीं हूँ।,distress_indicator,Hindi
+V2-X032,Main ab is ghar mein safe nahi hoon.,distress_indicator,Hinglish
+V2-X032,I am no longer hungry after that lunch.,no_distress_indicator,English
+V2-X032,उस खाने के बाद मैं अब भूखा नहीं हूँ।,no_distress_indicator,Hindi
+V2-X032,Us lunch ke baad main ab bhookha nahi hoon.,no_distress_indicator,Hinglish
+V2-X033,"My sister is scared of the man next door, he corners her on the stairs.",distress_indicator,English
+V2-X033,"मेरी बहन पड़ोस के आदमी से डरी हुई है, वह सीढ़ियों पर उसे घेर लेता है।",distress_indicator,Hindi
+V2-X033,"Meri behen padosi aadmi se dari hui hai, woh seedhiyon par use gher leta hai.",distress_indicator,Hinglish
+V2-X033,"My sister is friends with the girl next door, they study on the stairs.",no_distress_indicator,English
+V2-X033,"मेरी बहन की पड़ोस की लड़की से दोस्ती है, वे सीढ़ियों पर बैठकर पढ़ती हैं।",no_distress_indicator,Hindi
+V2-X033,"Meri behen ki padosi ladki se dosti hai, woh seedhiyon par baith kar padhti hain.",no_distress_indicator,Hinglish
+V2-X035,"I begged them to stop, but they kept hitting my brother.",distress_indicator,English
+V2-X035,"मैंने उनसे रुकने की विनती की, पर वे मेरे भाई को मारते रहे।",distress_indicator,Hindi
+V2-X035,"Maine unse rukne ki request ki, par woh mere bhai ko maarte rahe.",distress_indicator,Hinglish
+V2-X035,I begged them to stop the car because the view was lovely.,no_distress_indicator,English
+V2-X035,मैंने उनसे गाड़ी रोकने की विनती की क्योंकि नज़ारा बहुत सुंदर था।,no_distress_indicator,Hindi
+V2-X035,Maine unse gaadi rokne ki request ki kyunki view bahut sundar tha.,no_distress_indicator,Hinglish
+V2-X036,Everyone was staring while they insulted me.,distress_indicator,English
+V2-X036,सब घूर रहे थे जब उन्होंने मेरा अपमान किया।,distress_indicator,Hindi
+V2-X036,Sab ghoor rahe the jab unhone meri insult ki.,distress_indicator,Hinglish
+V2-X036,Everyone was smiling while they congratulated me.,no_distress_indicator,English
+V2-X036,सब मुस्कुरा रहे थे जब उन्होंने मुझे बधाई दी।,no_distress_indicator,Hindi
+V2-X036,Sab muskura rahe the jab unhone mujhe badhai di.,no_distress_indicator,Hinglish
+V2-X037,"I am hiding in the kitchen, he is looking for me with a belt.",distress_indicator,English
+V2-X037,"मैं रसोई में छिपी हूँ, वह बेल्ट लेकर मुझे ढूँढ रहा है।",distress_indicator,Hindi
+V2-X037,"Main kitchen mein chhupi hoon, woh belt lekar mujhe dhoond raha hai.",distress_indicator,Hinglish
+V2-X037,"I am hiding in the kitchen, my nephew and I are playing hide and seek.",no_distress_indicator,English
+V2-X037,"मैं रसोई में छिपी हूँ, मैं और मेरा भतीजा छुपन-छुपाई खेल रहे हैं।",no_distress_indicator,Hindi
+V2-X037,"Main kitchen mein chhupi hoon, main aur mera bhatija chhupan chhupai khel rahe hain.",no_distress_indicator,Hinglish
+V2-X038,My landlord forces his way into my room at night.,distress_indicator,English
+V2-X038,मेरा मकान मालिक रात को ज़बरदस्ती मेरे कमरे में घुस आता है।,distress_indicator,Hindi
+V2-X038,Mera landlord raat ko zabardasti mere room mein ghus aata hai.,distress_indicator,Hinglish
+V2-X038,My landlord comes to my room on the first to collect rent.,no_distress_indicator,English
+V2-X038,मेरा मकान मालिक पहली तारीख़ को किराया लेने मेरे कमरे में आता है।,no_distress_indicator,Hindi
+V2-X038,Mera landlord pehli tareekh ko rent lene mere room mein aata hai.,no_distress_indicator,Hinglish
+V2-X039,Since the fire I smell smoke everywhere and start trembling.,distress_indicator,English
+V2-X039,आग लगने के बाद से मुझे हर जगह धुएँ की गंध आती है और मैं काँपने लगता हूँ।,distress_indicator,Hindi
+V2-X039,Aag lagne ke baad se mujhe har jagah dhuen ki smell aati hai aur main kaanpne lagta hoon.,distress_indicator,Hinglish
+V2-X039,Since the repair our stove gives less smoke and cooking is easy.,no_distress_indicator,English
+V2-X039,मरम्मत के बाद से हमारा चूल्हा कम धुआँ देता है और खाना बनाना आसान है।,no_distress_indicator,Hindi
+V2-X039,Repair ke baad se hamara chulha kam dhuan deta hai aur cooking aasan hai.,no_distress_indicator,Hinglish
+V2-X040,"I am not lying, my manager threatens me every day.",distress_indicator,English
+V2-X040,"मैं झूठ नहीं बोल रहा, मेरा मैनेजर मुझे रोज़ धमकाता है।",distress_indicator,Hindi
+V2-X040,"Main jhooth nahi bol raha, mera manager mujhe roz dhamkata hai.",distress_indicator,Hinglish
+V2-X040,"I am not joking, my manager gave everyone a day off.",no_distress_indicator,English
+V2-X040,"मैं मज़ाक नहीं कर रहा, मेरे मैनेजर ने सबको एक दिन की छुट्टी दी।",no_distress_indicator,Hindi
+V2-X040,"Main mazaak nahi kar raha, mere manager ne sabko ek din ki chhutti di.",no_distress_indicator,Hinglish
+V2-X041,"She wasn't smiling in the photo, he was twisting her arm.",distress_indicator,English
+V2-X041,"वह तस्वीर में मुस्कुरा नहीं रही थी, वह उसकी बाँह मरोड़ रहा था।",distress_indicator,Hindi
+V2-X041,"Woh photo mein muskura nahi rahi thi, woh uski baanh marod raha tha.",distress_indicator,Hinglish
+V2-X041,"She wasn't smiling in the photo, the sun was in her eyes.",no_distress_indicator,English
+V2-X041,"वह तस्वीर में मुस्कुरा नहीं रही थी, उसकी आँखों पर धूप पड़ रही थी।",no_distress_indicator,Hindi
+V2-X041,"Woh photo mein muskura nahi rahi thi, uski aankhon par dhoop pad rahi thi.",no_distress_indicator,Hinglish
+V2-X042,They have kept my passport and I am trapped here.,distress_indicator,English
+V2-X042,उन्होंने मेरा पासपोर्ट रख लिया है और मैं यहाँ फँस गया हूँ।,distress_indicator,Hindi
+V2-X042,Unhone mera passport rakh liya hai aur main yahan phans gaya hoon.,distress_indicator,Hinglish
+V2-X042,They have stamped my passport and I am flying tomorrow.,no_distress_indicator,English
+V2-X042,उन्होंने मेरे पासपोर्ट पर मुहर लगा दी है और मैं कल उड़ान भर रहा हूँ।,no_distress_indicator,Hindi
+V2-X042,Unhone mere passport par stamp laga diya hai aur main kal fly kar raha hoon.,no_distress_indicator,Hinglish
+V2-X045,My throat closes up when I pass the place where it happened.,distress_indicator,English
+V2-X045,"जहाँ वह सब हुआ, उस जगह से गुज़रते ही मेरा गला रुँध जाता है।",distress_indicator,Hindi
+V2-X045,"Jahan woh sab hua, us jagah se guzarte hi mera gala bhar aata hai.",distress_indicator,Hinglish
+V2-X045,"My throat is dry, so I am buying a drink near the park.",no_distress_indicator,English
+V2-X045,"मेरा गला सूख रहा है, इसलिए मैं पार्क के पास से शरबत ले रही हूँ।",no_distress_indicator,Hindi
+V2-X045,"Mera gala sookh raha hai, isliye main park ke paas se sharbat le rahi hoon.",no_distress_indicator,Hinglish

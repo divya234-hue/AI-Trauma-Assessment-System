@@ -1,0 +1,30 @@
+# Multilingual transformer experiment. See docs/ml-transformer-experiment.md.
+description: Multilingual transformer with a classification head
+seed: 42
+
+# Each candidate is tried with each learning rate. The best validation macro F1
+# wins. Revisions are fixed so that the same weights are always downloaded.
+candidates:
+  - name: google/muril-base-cased
+    revision: afd9f36c7923d54e97903922ff1b260d091d202f
+  - name: distilbert/distilbert-base-multilingual-cased
+    revision: 45c032ab32cc946ad88a166f7cb282f58c753c2e
+learning_rates: [0.00002, 0.00005]
+# The winner is trained again with these seeds, only to see how much chance matters.
+extra_seeds: [43, 44]
+
+training:
+  batch_size: 16
+  gradient_accumulation_steps: 2   # weights change every 32 sentences
+  max_epochs: 20
+  early_stopping_patience: 4       # epochs without a better validation macro F1
+  max_length: 64                   # tokens; longer texts are cut
+  weight_decay: 0.01
+  warmup_share: 0.1
+  max_gradient_norm: 1.0
+  mixed_precision: true            # GPU only
+
+# For final evaluation only. See ml/training/prepare_test_v3.py.
+final_test:
+  dataset_path: ml/data/raw/synthetic_test_v3.csv
+  dataset_version: synthetic-test-v3

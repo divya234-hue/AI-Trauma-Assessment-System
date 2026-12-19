@@ -296,6 +296,9 @@ The app never diagnoses, scores risk, decides whether someone is safe, or contac
 | [API](docs/api-documentation.md) | Endpoints, examples and errors |
 | [AI methodology](docs/ai-methodology.md) | Rules, speech pipeline, evaluation and weaknesses |
 | [ML baseline](docs/ml-baseline.md) | Experimental text classifier: training, use, results and limits |
+| [ML baseline version 2](docs/ml-baseline-v2.md) | Same classifier on dataset version 2, compared with the first |
+| [Transformer experiment](docs/ml-transformer-experiment.md) | Multilingual transformer compared with the classifier |
+| [ML dataset version 2](docs/ml-dataset-v2.md) | Synthetic sentences that reduce language shortcuts, and how they were split |
 | [Security and privacy](docs/security-and-privacy.md) | Encryption, keys, backups, deletion |
 | [Security audit](docs/security-audit.md) | Problems found, fixed and still open |
 | [Ethical guidelines](docs/ethical_guidelines.md) | Principles and limits on use |

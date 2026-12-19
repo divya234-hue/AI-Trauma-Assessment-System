@@ -1,0 +1,9 @@
+﻿language,actual_label,predicted_no_distress_indicator,predicted_distress_indicator,data
+All,no_distress_indicator,65,10,synthetic
+All,distress_indicator,20,55,synthetic
+English,no_distress_indicator,21,4,synthetic
+English,distress_indicator,4,21,synthetic
+Hindi,no_distress_indicator,22,3,synthetic
+Hindi,distress_indicator,9,16,synthetic
+Hinglish,no_distress_indicator,22,3,synthetic
+Hinglish,distress_indicator,7,18,synthetic

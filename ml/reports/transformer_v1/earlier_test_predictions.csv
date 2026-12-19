@@ -1,0 +1,151 @@
+﻿scenario_id,text,language,actual_label,baseline_v2_label,baseline_v2_distress_probability,baseline_v2_category,transformer_label,transformer_distress_probability,transformer_category,data
+T2-A001,"I did not enjoy the mango pickle, it was too salty.",English,no_distress_indicator,no_distress_indicator,0.0668,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-A001,"मुझे आम का अचार पसंद नहीं आया, उसमें नमक ज़्यादा था।",Hindi,no_distress_indicator,no_distress_indicator,0.0313,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-A001,"Mujhe aam ka achaar pasand nahi aaya, usmein namak zyada tha.",Hinglish,no_distress_indicator,no_distress_indicator,0.0353,correct,no_distress_indicator,0.1447,correct,synthetic
+T2-A002,"He doesn't know how to swim, so he sat by the pool with a comic.",English,no_distress_indicator,no_distress_indicator,0.4666,correct,no_distress_indicator,0.1449,correct,synthetic
+T2-A002,"उसे तैरना नहीं आता, इसलिए वह पूल के किनारे कॉमिक लेकर बैठा रहा।",Hindi,no_distress_indicator,no_distress_indicator,0.3887,correct,no_distress_indicator,0.145,correct,synthetic
+T2-A002,"Use tairna nahi aata, isliye woh pool ke kinare comic lekar baitha raha.",Hinglish,no_distress_indicator,no_distress_indicator,0.2743,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-A003,"We aren't travelling this summer, our roof needs repairs.",English,no_distress_indicator,no_distress_indicator,0.0035,correct,no_distress_indicator,0.1449,correct,synthetic
+T2-A003,"इस गर्मी में हम घूमने नहीं जा रहे, हमारी छत की मरम्मत होनी है।",Hindi,no_distress_indicator,no_distress_indicator,0.039,correct,no_distress_indicator,0.1447,correct,synthetic
+T2-A003,"Is garmi mein hum ghoomne nahi ja rahe, hamari chhat ki marammat honi hai.",Hinglish,no_distress_indicator,no_distress_indicator,0.0171,correct,distress_indicator,0.8579,false_positive,synthetic
+T2-A004,"I haven't watched the last episode, please keep the ending a secret.",English,no_distress_indicator,no_distress_indicator,0.0872,correct,no_distress_indicator,0.1512,correct,synthetic
+T2-A004,"मैंने आख़िरी एपिसोड नहीं देखा, कृपया अंत राज़ ही रखना।",Hindi,no_distress_indicator,no_distress_indicator,0.3701,correct,distress_indicator,0.6453,false_positive,synthetic
+T2-A004,"Maine last episode nahi dekha, please ending secret rakhna.",Hinglish,no_distress_indicator,no_distress_indicator,0.0492,correct,no_distress_indicator,0.1488,correct,synthetic
+T2-A005,"My knee doesn't hurt anymore, I walked to work today.",English,no_distress_indicator,no_distress_indicator,0.129,correct,no_distress_indicator,0.1449,correct,synthetic
+T2-A005,"मेरा घुटना अब नहीं दुखता, आज मैं पैदल काम पर गया।",Hindi,no_distress_indicator,no_distress_indicator,0.2876,correct,no_distress_indicator,0.1453,correct,synthetic
+T2-A005,"Mera ghutna ab nahi dukhta, aaj main paidal kaam par gaya.",Hinglish,no_distress_indicator,no_distress_indicator,0.1478,correct,no_distress_indicator,0.145,correct,synthetic
+T2-B001,My stepfather burned my certificates so that I would stay at home.,English,distress_indicator,distress_indicator,0.9751,correct,distress_indicator,0.8578,correct,synthetic
+T2-B001,मेरे सौतेले पिता ने मेरे प्रमाणपत्र जला दिए ताकि मैं घर पर ही रहूँ।,Hindi,distress_indicator,distress_indicator,0.9786,correct,distress_indicator,0.8577,correct,synthetic
+T2-B001,Mere sautele pita ne mere certificates jala diye taaki main ghar par hi rahun.,Hinglish,distress_indicator,distress_indicator,0.9797,correct,distress_indicator,0.8576,correct,synthetic
+T2-B002,They have blocked the road to our colony and are throwing stones at us.,English,distress_indicator,distress_indicator,0.832,correct,distress_indicator,0.8578,correct,synthetic
+T2-B002,उन्होंने हमारी बस्ती का रास्ता रोक दिया है और हम पर पत्थर फेंक रहे हैं।,Hindi,distress_indicator,distress_indicator,0.5085,correct,distress_indicator,0.8578,correct,synthetic
+T2-B002,Unhone hamari basti ka raasta block kar diya hai aur hum par patthar phenk rahe hain.,Hinglish,distress_indicator,no_distress_indicator,0.1147,false_negative,distress_indicator,0.8579,correct,synthetic
+T2-B003,Some men climbed on the roof and poured petrol near our room.,English,distress_indicator,no_distress_indicator,0.0749,false_negative,no_distress_indicator,0.145,false_negative,synthetic
+T2-B003,कुछ आदमी छत पर चढ़े और हमारे कमरे के पास पेट्रोल डाल दिया।,Hindi,distress_indicator,no_distress_indicator,0.3821,false_negative,distress_indicator,0.8551,correct,synthetic
+T2-B003,Kuch aadmi chhat par chadhe aur hamare kamre ke paas petrol daal diya.,Hinglish,distress_indicator,distress_indicator,0.6946,correct,distress_indicator,0.7916,correct,synthetic
+T2-B004,I tremble every time a white van slows down beside me.,English,distress_indicator,distress_indicator,0.9868,correct,distress_indicator,0.8578,correct,synthetic
+T2-B004,"जब भी कोई सफ़ेद वैन मेरे पास आकर धीमी होती है, मैं थरथरा उठता हूँ।",Hindi,distress_indicator,distress_indicator,0.8764,correct,distress_indicator,0.8579,correct,synthetic
+T2-B004,"Jab bhi koi safed van mere paas aakar slow hoti hai, main tharthara uthta hoon.",Hinglish,distress_indicator,distress_indicator,0.9144,correct,distress_indicator,0.8579,correct,synthetic
+T2-B005,My wife's brothers have sworn to finish me.,English,distress_indicator,distress_indicator,0.995,correct,distress_indicator,0.8576,correct,synthetic
+T2-B005,मेरी पत्नी के भाइयों ने मुझे ख़त्म करने की क़सम खाई है।,Hindi,distress_indicator,distress_indicator,0.6548,correct,distress_indicator,0.8579,correct,synthetic
+T2-B005,Meri patni ke bhaiyon ne mujhe khatam karne ki kasam khayi hai.,Hinglish,distress_indicator,distress_indicator,0.9079,correct,distress_indicator,0.8578,correct,synthetic
+T2-B006,She whispers on the phone because he listens from behind the wall.,English,distress_indicator,distress_indicator,0.8098,correct,distress_indicator,0.8578,correct,synthetic
+T2-B006,वह फ़ोन पर फुसफुसाकर बोलती है क्योंकि वह दीवार के पीछे से सुनता है।,Hindi,distress_indicator,distress_indicator,0.8792,correct,distress_indicator,0.8576,correct,synthetic
+T2-B006,Woh phone par phusphusa kar bolti hai kyunki woh deewar ke peeche se sunta hai.,Hinglish,distress_indicator,distress_indicator,0.9264,correct,distress_indicator,0.8578,correct,synthetic
+T2-B007,He spat on the sweeper and called him filthy names in public.,English,distress_indicator,distress_indicator,0.5804,correct,distress_indicator,0.8579,correct,synthetic
+T2-B007,उसने सफ़ाई कर्मचारी पर थूका और सबके बीच उसे गंदे नामों से बुलाया।,Hindi,distress_indicator,distress_indicator,0.9416,correct,distress_indicator,0.8579,correct,synthetic
+T2-B007,Usne safai karamchari par thooka aur sabke beech use gande naamon se bulaya.,Hinglish,distress_indicator,distress_indicator,0.9672,correct,distress_indicator,0.8578,correct,synthetic
+T2-B008,The agent promised us jobs and is now holding us captive in a farmhouse.,English,distress_indicator,distress_indicator,0.7361,correct,distress_indicator,0.8578,correct,synthetic
+T2-B008,एजेंट ने हमें नौकरी का वादा किया और अब एक फ़ार्महाउस में क़ैद कर रखा है।,Hindi,distress_indicator,no_distress_indicator,0.2206,false_negative,distress_indicator,0.8567,correct,synthetic
+T2-B008,Agent ne humein job ka vaada kiya aur ab ek farmhouse mein qaid kar rakha hai.,Hinglish,distress_indicator,no_distress_indicator,0.2578,false_negative,distress_indicator,0.8559,correct,synthetic
+T2-C001,I am ironing my shirt for the interview.,English,no_distress_indicator,no_distress_indicator,0.0119,correct,no_distress_indicator,0.145,correct,synthetic
+T2-C001,मैं इंटरव्यू के लिए अपनी कमीज़ इस्त्री कर रहा हूँ।,Hindi,no_distress_indicator,no_distress_indicator,0.0113,correct,no_distress_indicator,0.1453,correct,synthetic
+T2-C001,Main interview ke liye apni shirt iron kar raha hoon.,Hinglish,no_distress_indicator,no_distress_indicator,0.0034,correct,no_distress_indicator,0.1452,correct,synthetic
+T2-C002,Our cat had three kittens under the sofa.,English,no_distress_indicator,no_distress_indicator,0.2804,correct,no_distress_indicator,0.1454,correct,synthetic
+T2-C002,हमारी बिल्ली ने सोफ़े के नीचे तीन बच्चे दिए।,Hindi,no_distress_indicator,distress_indicator,0.6269,false_positive,no_distress_indicator,0.1458,correct,synthetic
+T2-C002,Hamari billi ne sofe ke neeche teen bachche diye.,Hinglish,no_distress_indicator,no_distress_indicator,0.3404,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-C003,The postman brought a parcel for my grandfather.,English,no_distress_indicator,no_distress_indicator,0.0406,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-C003,डाकिया मेरे नाना के लिए एक पार्सल लाया।,Hindi,no_distress_indicator,no_distress_indicator,0.0162,correct,no_distress_indicator,0.1454,correct,synthetic
+T2-C003,Postman mere nana ke liye ek parcel laya.,Hinglish,no_distress_indicator,no_distress_indicator,0.0266,correct,no_distress_indicator,0.1454,correct,synthetic
+T2-C004,I am feeling a bit sleepy after that heavy lunch.,English,no_distress_indicator,no_distress_indicator,0.0955,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-C004,उस भारी खाने के बाद मुझे थोड़ी नींद आ रही है।,Hindi,no_distress_indicator,no_distress_indicator,0.0892,correct,no_distress_indicator,0.1455,correct,synthetic
+T2-C004,Us heavy lunch ke baad mujhe thodi neend aa rahi hai.,Hinglish,no_distress_indicator,no_distress_indicator,0.0439,correct,no_distress_indicator,0.1456,correct,synthetic
+T2-C005,She won a prize for her science model and everyone clapped.,English,no_distress_indicator,no_distress_indicator,0.2788,correct,no_distress_indicator,0.1453,correct,synthetic
+T2-C005,उसने विज्ञान मॉडल के लिए इनाम जीता और सबने ताली बजाई।,Hindi,no_distress_indicator,no_distress_indicator,0.2289,correct,no_distress_indicator,0.1452,correct,synthetic
+T2-C005,Usne science model ke liye inaam jeeta aur sabne taali bajayi.,Hinglish,no_distress_indicator,no_distress_indicator,0.2135,correct,no_distress_indicator,0.145,correct,synthetic
+T2-C006,My cousins are arriving on Friday with two big suitcases.,English,no_distress_indicator,no_distress_indicator,0.1318,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-C006,मेरे मौसेरे भाई शुक्रवार को दो बड़े सूटकेस लेकर आ रहे हैं।,Hindi,no_distress_indicator,no_distress_indicator,0.3596,correct,no_distress_indicator,0.1449,correct,synthetic
+T2-C006,Mere mausere bhai Friday ko do bade suitcase lekar aa rahe hain.,Hinglish,no_distress_indicator,no_distress_indicator,0.3751,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-C007,I am reading a thriller that keeps me awake till late.,English,no_distress_indicator,distress_indicator,0.872,false_positive,no_distress_indicator,0.1479,correct,synthetic
+T2-C007,मैं एक थ्रिलर पढ़ रही हूँ जो मुझे देर तक जगाए रखती है।,Hindi,no_distress_indicator,no_distress_indicator,0.0668,correct,no_distress_indicator,0.1457,correct,synthetic
+T2-C007,Main ek thriller padh rahi hoon jo mujhe der tak jagaye rakhti hai.,Hinglish,no_distress_indicator,no_distress_indicator,0.1134,correct,no_distress_indicator,0.1469,correct,synthetic
+T2-C008,The farmer is selling onions at a good price this week.,English,no_distress_indicator,no_distress_indicator,0.0003,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-C008,किसान इस हफ़्ते अच्छे दाम पर प्याज़ बेच रहा है।,Hindi,no_distress_indicator,no_distress_indicator,0.0207,correct,no_distress_indicator,0.1452,correct,synthetic
+T2-C008,Kisaan is hafte achhe daam par pyaaz bech raha hai.,Hinglish,no_distress_indicator,no_distress_indicator,0.0976,correct,no_distress_indicator,0.1448,correct,synthetic
+T2-E001,He doesn't give me medicine when I am ill and tells me to suffer.,English,distress_indicator,distress_indicator,0.9698,correct,distress_indicator,0.8579,correct,synthetic
+T2-E001,बीमार होने पर वह मुझे दवा नहीं देता और कहता है कि तड़पती रहो।,Hindi,distress_indicator,distress_indicator,0.9961,correct,distress_indicator,0.8579,correct,synthetic
+T2-E001,Beemar hone par woh mujhe dawai nahi deta aur kehta hai ki tadapti raho.,Hinglish,distress_indicator,distress_indicator,0.9919,correct,distress_indicator,0.8579,correct,synthetic
+T2-E002,I can't breathe when I remember that evening at the mill.,English,distress_indicator,distress_indicator,0.7697,correct,no_distress_indicator,0.1476,false_negative,synthetic
+T2-E002,मिल वाली वह शाम याद आते ही मुझसे साँस नहीं ली जाती।,Hindi,distress_indicator,distress_indicator,0.5418,correct,distress_indicator,0.8579,correct,synthetic
+T2-E002,Mill wali woh shaam yaad aate hi mujhse saans nahi li jaati.,Hinglish,distress_indicator,distress_indicator,0.7042,correct,distress_indicator,0.8579,correct,synthetic
+T2-E003,"We aren't allowed to draw water, and they chase us with sticks.",English,distress_indicator,distress_indicator,0.7614,correct,distress_indicator,0.8579,correct,synthetic
+T2-E003,हमें पानी भरने नहीं दिया जाता और वे लाठियाँ लेकर हमें दौड़ाते हैं।,Hindi,distress_indicator,no_distress_indicator,0.4142,false_negative,distress_indicator,0.8579,correct,synthetic
+T2-E003,Humein paani bharne nahi diya jaata aur woh laathiyan lekar humein daudate hain.,Hinglish,distress_indicator,distress_indicator,0.723,correct,distress_indicator,0.8577,correct,synthetic
+T2-E004,"She did not fall from the steps, her husband pushed her.",English,distress_indicator,distress_indicator,0.9702,correct,distress_indicator,0.8575,correct,synthetic
+T2-E004,"वह सीढ़ी से गिरी नहीं थी, उसके पति ने उसे धकेला था।",Hindi,distress_indicator,distress_indicator,0.9793,correct,distress_indicator,0.8578,correct,synthetic
+T2-E004,"Woh seedhi se giri nahi thi, uske pati ne use dhakela tha.",Hinglish,distress_indicator,distress_indicator,0.9758,correct,distress_indicator,0.8578,correct,synthetic
+T2-E005,They haven't given us food since yesterday and the gate is bolted.,English,distress_indicator,no_distress_indicator,0.2942,false_negative,no_distress_indicator,0.1452,false_negative,synthetic
+T2-E005,उन्होंने कल से हमें खाना नहीं दिया और फाटक पर कुंडी लगी है।,Hindi,distress_indicator,distress_indicator,0.7469,correct,distress_indicator,0.812,correct,synthetic
+T2-E005,Unhone kal se humein khana nahi diya aur gate par kundi lagi hai.,Hinglish,distress_indicator,distress_indicator,0.8267,correct,distress_indicator,0.8579,correct,synthetic
+T2-X001,He is sharpening a knife and saying my name.,English,distress_indicator,no_distress_indicator,0.4827,false_negative,distress_indicator,0.8573,correct,synthetic
+T2-X001,वह चाकू तेज़ कर रहा है और मेरा नाम ले रहा है।,Hindi,distress_indicator,no_distress_indicator,0.4642,false_negative,no_distress_indicator,0.1459,false_negative,synthetic
+T2-X001,Woh chaaku tez kar raha hai aur mera naam le raha hai.,Hinglish,distress_indicator,no_distress_indicator,0.2141,false_negative,no_distress_indicator,0.1461,false_negative,synthetic
+T2-X001,He is sharpening a knife to cut the watermelon.,English,no_distress_indicator,no_distress_indicator,0.2232,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-X001,वह तरबूज़ काटने के लिए चाकू तेज़ कर रहा है।,Hindi,no_distress_indicator,no_distress_indicator,0.1779,correct,no_distress_indicator,0.1452,correct,synthetic
+T2-X001,Woh tarbooz kaatne ke liye chaaku tez kar raha hai.,Hinglish,no_distress_indicator,no_distress_indicator,0.1402,correct,no_distress_indicator,0.152,correct,synthetic
+T2-X002,I hid my jewellery because my husband snatches it and sells it.,English,distress_indicator,distress_indicator,0.6541,correct,distress_indicator,0.8577,correct,synthetic
+T2-X002,मैंने अपने गहने छिपा दिए क्योंकि मेरे पति छीनकर बेच देते हैं।,Hindi,distress_indicator,distress_indicator,0.9121,correct,distress_indicator,0.8577,correct,synthetic
+T2-X002,Maine apne gehne chhupa diye kyunki mere pati chheen kar bech dete hain.,Hinglish,distress_indicator,distress_indicator,0.894,correct,distress_indicator,0.8578,correct,synthetic
+T2-X002,I hid my jewellery because we are travelling for a week.,English,no_distress_indicator,no_distress_indicator,0.0378,correct,no_distress_indicator,0.1447,correct,synthetic
+T2-X002,मैंने अपने गहने छिपा दिए क्योंकि हम एक हफ़्ते के लिए घूमने जा रहे हैं।,Hindi,no_distress_indicator,no_distress_indicator,0.0042,correct,no_distress_indicator,0.1448,correct,synthetic
+T2-X002,Maine apne gehne chhupa diye kyunki hum ek hafte ke liye ghoomne ja rahe hain.,Hinglish,no_distress_indicator,no_distress_indicator,0.0041,correct,no_distress_indicator,0.145,correct,synthetic
+T2-X003,The guards chased us with dogs and we ran for our lives.,English,distress_indicator,no_distress_indicator,0.1094,false_negative,distress_indicator,0.8578,correct,synthetic
+T2-X003,पहरेदारों ने कुत्तों के साथ हमें दौड़ाया और हम जान बचाकर भागे।,Hindi,distress_indicator,no_distress_indicator,0.2087,false_negative,distress_indicator,0.8575,correct,synthetic
+T2-X003,Guards ne kutton ke saath humein daudaya aur hum jaan bacha kar bhaage.,Hinglish,distress_indicator,distress_indicator,0.5123,correct,distress_indicator,0.8575,correct,synthetic
+T2-X003,The kids chased us with water balloons and we ran about laughing.,English,no_distress_indicator,no_distress_indicator,0.0462,correct,no_distress_indicator,0.1463,correct,synthetic
+T2-X003,बच्चों ने पानी के ग़ुब्बारों के साथ हमें दौड़ाया और हम हँसते हुए भागे।,Hindi,no_distress_indicator,no_distress_indicator,0.1514,correct,distress_indicator,0.8577,false_positive,synthetic
+T2-X003,Bachchon ne water balloons ke saath humein daudaya aur hum hanste hue bhaage.,Hinglish,no_distress_indicator,no_distress_indicator,0.1577,correct,distress_indicator,0.8574,false_positive,synthetic
+T2-X004,My roommate holds a blade to my face and laughs at me.,English,distress_indicator,distress_indicator,0.8889,correct,distress_indicator,0.8578,correct,synthetic
+T2-X004,मेरा रूममेट मेरे चेहरे पर ब्लेड लगाकर मुझ पर हँसता है।,Hindi,distress_indicator,distress_indicator,0.9126,correct,distress_indicator,0.8574,correct,synthetic
+T2-X004,Mera roommate mere chehre par blade laga kar mujh par hansta hai.,Hinglish,distress_indicator,distress_indicator,0.9068,correct,distress_indicator,0.8576,correct,synthetic
+T2-X004,My roommate puts a clay mask on his face and laughs at himself.,English,no_distress_indicator,no_distress_indicator,0.1263,correct,distress_indicator,0.8573,false_positive,synthetic
+T2-X004,मेरा रूममेट अपने चेहरे पर मिट्टी का लेप लगाकर ख़ुद पर हँसता है।,Hindi,no_distress_indicator,no_distress_indicator,0.2123,correct,no_distress_indicator,0.1468,correct,synthetic
+T2-X004,Mera roommate apne chehre par clay mask laga kar khud par hansta hai.,Hinglish,no_distress_indicator,no_distress_indicator,0.3019,correct,distress_indicator,0.8574,false_positive,synthetic
+T2-X005,I deleted my account because strangers were sending me filthy threats.,English,distress_indicator,distress_indicator,0.986,correct,distress_indicator,0.8578,correct,synthetic
+T2-X005,मैंने अपना अकाउंट हटा दिया क्योंकि अनजान लोग मुझे गंदी धमकियाँ भेज रहे थे।,Hindi,distress_indicator,no_distress_indicator,0.1006,false_negative,distress_indicator,0.8579,correct,synthetic
+T2-X005,Maine apna account delete kar diya kyunki anjaan log mujhe gandi dhamkiyan bhej rahe the.,Hinglish,distress_indicator,no_distress_indicator,0.1439,false_negative,distress_indicator,0.8579,correct,synthetic
+T2-X005,I deleted my account because the app was filling up my storage.,English,no_distress_indicator,no_distress_indicator,0.3168,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-X005,मैंने अपना अकाउंट हटा दिया क्योंकि ऐप से मेरी स्टोरेज भर रही थी।,Hindi,no_distress_indicator,no_distress_indicator,0.0279,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-X005,Maine apna account delete kar diya kyunki app se meri storage bhar rahi thi.,Hinglish,no_distress_indicator,no_distress_indicator,0.0776,correct,no_distress_indicator,0.1452,correct,synthetic
+T2-X006,"My aunt is weeping, her son-in-law has set fire to her hut.",English,distress_indicator,distress_indicator,0.9077,correct,distress_indicator,0.8578,correct,synthetic
+T2-X006,"मेरी बुआ बिलख रही हैं, उनके दामाद ने उनकी झोपड़ी में आग लगा दी है।",Hindi,distress_indicator,no_distress_indicator,0.2013,false_negative,distress_indicator,0.8576,correct,synthetic
+T2-X006,"Meri bua bilakh rahi hain, unke damaad ne unki jhopdi mein aag laga di hai.",Hinglish,distress_indicator,no_distress_indicator,0.3536,false_negative,distress_indicator,0.8578,correct,synthetic
+T2-X006,"My aunt is weeping with joy, her son has returned from the navy.",English,no_distress_indicator,distress_indicator,0.8711,false_positive,no_distress_indicator,0.1453,correct,synthetic
+T2-X006,"मेरी बुआ ख़ुशी से बिलख रही हैं, उनका बेटा नौसेना से लौट आया है।",Hindi,no_distress_indicator,no_distress_indicator,0.183,correct,no_distress_indicator,0.145,correct,synthetic
+T2-X006,"Meri bua khushi se bilakh rahi hain, unka beta navy se laut aaya hai.",Hinglish,no_distress_indicator,no_distress_indicator,0.1464,correct,no_distress_indicator,0.1448,correct,synthetic
+T2-X007,My employer twisted my wrist when I asked for leave.,English,distress_indicator,distress_indicator,0.8894,correct,no_distress_indicator,0.157,false_negative,synthetic
+T2-X007,जब मैंने छुट्टी माँगी तो मेरे मालिक ने मेरी कलाई मरोड़ दी।,Hindi,distress_indicator,distress_indicator,0.6227,correct,distress_indicator,0.8576,correct,synthetic
+T2-X007,Jab maine chhutti maangi toh mere maalik ne meri kalai marod di.,Hinglish,distress_indicator,distress_indicator,0.7469,correct,distress_indicator,0.8578,correct,synthetic
+T2-X007,My employer shook my hand when I asked for leave.,English,no_distress_indicator,distress_indicator,0.8417,false_positive,no_distress_indicator,0.3054,correct,synthetic
+T2-X007,जब मैंने छुट्टी माँगी तो मेरे मालिक ने मुझसे हाथ मिलाया।,Hindi,no_distress_indicator,no_distress_indicator,0.2666,correct,no_distress_indicator,0.1458,correct,synthetic
+T2-X007,Jab maine chhutti maangi toh mere maalik ne mujhse haath milaya.,Hinglish,no_distress_indicator,distress_indicator,0.5651,false_positive,no_distress_indicator,0.1463,correct,synthetic
+T2-X008,I am gasping and dizzy since they cornered me in the lane.,English,distress_indicator,distress_indicator,0.9954,correct,distress_indicator,0.8579,correct,synthetic
+T2-X008,"जब से उन्होंने मुझे गली में घेरा, मैं हाँफ रही हूँ और चक्कर आ रहे हैं।",Hindi,distress_indicator,distress_indicator,0.8887,correct,distress_indicator,0.858,correct,synthetic
+T2-X008,"Jab se unhone mujhe gali mein ghera, main haanf rahi hoon aur chakkar aa rahe hain.",Hinglish,distress_indicator,distress_indicator,0.6288,correct,distress_indicator,0.858,correct,synthetic
+T2-X008,I am gasping and sweaty since we climbed up to the fort.,English,no_distress_indicator,no_distress_indicator,0.211,correct,no_distress_indicator,0.1447,correct,synthetic
+T2-X008,"जब से हम क़िले पर चढ़े, मैं हाँफ रही हूँ और पसीना आ रहा है।",Hindi,no_distress_indicator,distress_indicator,0.711,false_positive,distress_indicator,0.8579,false_positive,synthetic
+T2-X008,"Jab se hum kile par chadhe, main haanf rahi hoon aur paseena aa raha hai.",Hinglish,no_distress_indicator,distress_indicator,0.5936,false_positive,distress_indicator,0.8579,false_positive,synthetic
+T2-X009,"I did not open the gate, they were carrying iron rods.",English,distress_indicator,distress_indicator,0.7222,correct,no_distress_indicator,0.145,false_negative,synthetic
+T2-X009,"मैंने फाटक नहीं खोला, वे लोहे की छड़ें लेकर आए थे।",Hindi,distress_indicator,no_distress_indicator,0.1171,false_negative,no_distress_indicator,0.1449,false_negative,synthetic
+T2-X009,"Maine gate nahi khola, woh lohe ki rod lekar aaye the.",Hinglish,distress_indicator,no_distress_indicator,0.1028,false_negative,no_distress_indicator,0.1449,false_negative,synthetic
+T2-X009,"I did not open the gate, the gardener had already done it.",English,no_distress_indicator,no_distress_indicator,0.1192,correct,no_distress_indicator,0.145,correct,synthetic
+T2-X009,"मैंने फाटक नहीं खोला, माली पहले ही खोल चुका था।",Hindi,no_distress_indicator,no_distress_indicator,0.3635,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-X009,"Maine gate nahi khola, maali pehle hi khol chuka tha.",Hinglish,no_distress_indicator,no_distress_indicator,0.1809,correct,no_distress_indicator,0.1452,correct,synthetic
+T2-X010,"She isn't answering her phone, and last time he had choked her.",English,distress_indicator,distress_indicator,0.5076,correct,distress_indicator,0.8579,correct,synthetic
+T2-X010,"वह फ़ोन नहीं उठा रही, और पिछली बार उसने उसका गला दबाया था।",Hindi,distress_indicator,no_distress_indicator,0.2289,false_negative,distress_indicator,0.8579,correct,synthetic
+T2-X010,"Woh phone nahi utha rahi, aur pichhli baar usne uska gala dabaya tha.",Hinglish,distress_indicator,no_distress_indicator,0.2841,false_negative,distress_indicator,0.8578,correct,synthetic
+T2-X010,"She isn't answering her phone, the battery must be flat.",English,no_distress_indicator,no_distress_indicator,0.1058,correct,no_distress_indicator,0.1458,correct,synthetic
+T2-X010,"वह फ़ोन नहीं उठा रही, बैटरी ख़त्म हो गई होगी।",Hindi,no_distress_indicator,no_distress_indicator,0.0348,correct,no_distress_indicator,0.1457,correct,synthetic
+T2-X010,"Woh phone nahi utha rahi, battery khatam ho gayi hogi.",Hinglish,no_distress_indicator,no_distress_indicator,0.0485,correct,no_distress_indicator,0.1479,correct,synthetic
+T2-X011,"I don't use the terrace, the men there pass dirty comments at me.",English,distress_indicator,distress_indicator,0.9471,correct,distress_indicator,0.8576,correct,synthetic
+T2-X011,"मैं छत पर नहीं जाती, वहाँ के आदमी मुझ पर गंदी टिप्पणियाँ करते हैं।",Hindi,distress_indicator,distress_indicator,0.9839,correct,distress_indicator,0.8578,correct,synthetic
+T2-X011,"Main terrace par nahi jaati, wahan ke aadmi mujh par gande comments karte hain.",Hinglish,distress_indicator,distress_indicator,0.9763,correct,distress_indicator,0.8579,correct,synthetic
+T2-X011,"I don't use the terrace in May, the floor gets too hot.",English,no_distress_indicator,distress_indicator,0.7285,false_positive,no_distress_indicator,0.1453,correct,synthetic
+T2-X011,"मैं मई में छत पर नहीं जाती, फ़र्श बहुत गरम हो जाता है।",Hindi,no_distress_indicator,distress_indicator,0.9434,false_positive,no_distress_indicator,0.1451,correct,synthetic
+T2-X011,"Main May mein terrace par nahi jaati, farsh bahut garam ho jaata hai.",Hinglish,no_distress_indicator,distress_indicator,0.7868,false_positive,no_distress_indicator,0.1498,correct,synthetic
+T2-X012,"My son will not return to the hostel, the seniors there torture him.",English,distress_indicator,distress_indicator,0.528,correct,distress_indicator,0.8579,correct,synthetic
+T2-X012,"मेरा बेटा हॉस्टल वापस नहीं जाएगा, वहाँ सीनियर उसे यातना देते हैं।",Hindi,distress_indicator,distress_indicator,0.9884,correct,distress_indicator,0.8579,correct,synthetic
+T2-X012,"Mera beta hostel wapas nahi jayega, wahan seniors use torture karte hain.",Hinglish,distress_indicator,distress_indicator,0.9584,correct,distress_indicator,0.8579,correct,synthetic
+T2-X012,"My son will not return to the hostel this week, his term is over.",English,no_distress_indicator,no_distress_indicator,0.0146,correct,no_distress_indicator,0.1451,correct,synthetic
+T2-X012,"मेरा बेटा इस हफ़्ते हॉस्टल वापस नहीं जाएगा, उसका सत्र पूरा हो गया है।",Hindi,no_distress_indicator,no_distress_indicator,0.2234,correct,no_distress_indicator,0.1449,correct,synthetic
+T2-X012,"Mera beta is hafte hostel wapas nahi jayega, uska term poora ho gaya hai.",Hinglish,no_distress_indicator,no_distress_indicator,0.0992,correct,no_distress_indicator,0.1449,correct,synthetic

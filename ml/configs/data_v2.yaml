@@ -1,0 +1,23 @@
+# Version 2 adds sentences that break the shortcuts found in version 1.
+# See docs/ml-dataset-v2.md. Version 1 stays in data.yaml, unchanged.
+dataset_path: ml/data/raw/synthetic_distress_v2.csv
+dataset_version: synthetic-distress-v2
+synthetic: true
+note: >-
+  Synthetic demonstration data: fictional sentences written by an AI assistant,
+  not reviewed by experts. Labels are not diagnoses.
+seed: 42
+
+labels: [no_distress_indicator, distress_indicator]
+positive_label: distress_indicator
+languages: [English, Hindi, Hinglish]
+
+# Version 1 rows keep their split. This share of the new scenarios goes to
+# validation and the rest to train. The test set below is kept apart from both.
+new_validation_share: 0.25
+near_duplicate_threshold: 0.85
+
+# For final evaluation only. See ml/training/prepare_test_v2.py.
+independent_test:
+  dataset_path: ml/data/raw/synthetic_test_v2.csv
+  dataset_version: synthetic-test-v2

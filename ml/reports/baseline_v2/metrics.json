@@ -1,0 +1,985 @@
+{
+  "data": "synthetic",
+  "validation": {
+    "version_1": {
+      "model_name": "baseline-tfidf-logreg",
+      "metrics": {
+        "rows": 240,
+        "correct": 142,
+        "false_positives": 65,
+        "false_negatives": 33,
+        "accuracy": 0.5917,
+        "accuracy_low": 0.5203,
+        "accuracy_high": 0.6667,
+        "macro_f1": 0.5843,
+        "distress_precision": 0.5724,
+        "distress_recall": 0.725,
+        "roc_auc": 0.631,
+        "mean_probability_distress_rows": 0.514,
+        "mean_probability_other_rows": 0.5039,
+        "unseen_words": null,
+        "macro_precision": 0.5987,
+        "macro_recall": 0.5917,
+        "weighted_f1": 0.5843,
+        "per_class": {
+          "no_distress_indicator": {
+            "precision": 0.625,
+            "recall": 0.4583,
+            "f1-score": 0.5288,
+            "support": 120.0
+          },
+          "distress_indicator": {
+            "precision": 0.5724,
+            "recall": 0.725,
+            "f1-score": 0.6397,
+            "support": 120.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "no_distress_indicator",
+            "distress_indicator"
+          ],
+          "counts": [
+            [
+              55,
+              65
+            ],
+            [
+              33,
+              87
+            ]
+          ]
+        }
+      },
+      "languages": {
+        "English": {
+          "rows": 80,
+          "correct": 47,
+          "false_positives": 15,
+          "false_negatives": 18,
+          "accuracy": 0.5875,
+          "accuracy_low": 0.4935,
+          "accuracy_high": 0.6905,
+          "macro_f1": 0.5869,
+          "distress_precision": 0.5946,
+          "distress_recall": 0.55,
+          "roc_auc": 0.5881,
+          "mean_probability_distress_rows": 0.5005,
+          "mean_probability_other_rows": 0.4936,
+          "unseen_words": 0.2342
+        },
+        "Hindi": {
+          "rows": 80,
+          "correct": 48,
+          "false_positives": 24,
+          "false_negatives": 8,
+          "accuracy": 0.6,
+          "accuracy_low": 0.5062,
+          "accuracy_high": 0.6914,
+          "macro_f1": 0.5833,
+          "distress_precision": 0.5714,
+          "distress_recall": 0.8,
+          "roc_auc": 0.6725,
+          "mean_probability_distress_rows": 0.5199,
+          "mean_probability_other_rows": 0.5073,
+          "unseen_words": 0.2487
+        },
+        "Hinglish": {
+          "rows": 80,
+          "correct": 47,
+          "false_positives": 26,
+          "false_negatives": 7,
+          "accuracy": 0.5875,
+          "accuracy_low": 0.4941,
+          "accuracy_high": 0.6824,
+          "macro_f1": 0.5628,
+          "distress_precision": 0.5593,
+          "distress_recall": 0.825,
+          "roc_auc": 0.6512,
+          "mean_probability_distress_rows": 0.5215,
+          "mean_probability_other_rows": 0.5108,
+          "unseen_words": 0.2722
+        }
+      },
+      "subgroups": {
+        "category: Contrast pairs": {
+          "rows": 66,
+          "correct": 36,
+          "accuracy": 0.5455
+        },
+        "category: Distress, no negation": {
+          "rows": 36,
+          "correct": 16,
+          "accuracy": 0.4444
+        },
+        "category: Distress, with negation": {
+          "rows": 6,
+          "correct": 5,
+          "accuracy": 0.8333
+        },
+        "category: Everyday, no distress": {
+          "rows": 18,
+          "correct": 8,
+          "accuracy": 0.4444
+        },
+        "category: No distress, with negation": {
+          "rows": 24,
+          "correct": 7,
+          "accuracy": 0.2917
+        },
+        "category: Version 1 sentences": {
+          "rows": 90,
+          "correct": 70,
+          "accuracy": 0.7778
+        },
+        "distress, with negation": {
+          "rows": 41,
+          "correct": 39,
+          "accuracy": 0.9512
+        },
+        "distress, with negation, English": {
+          "rows": 12,
+          "correct": 10,
+          "accuracy": 0.8333
+        },
+        "distress, with negation, Hindi": {
+          "rows": 15,
+          "correct": 15,
+          "accuracy": 1
+        },
+        "distress, with negation, Hinglish": {
+          "rows": 14,
+          "correct": 14,
+          "accuracy": 1
+        },
+        "distress, without negation": {
+          "rows": 79,
+          "correct": 48,
+          "accuracy": 0.6076
+        },
+        "distress, without negation, English": {
+          "rows": 28,
+          "correct": 12,
+          "accuracy": 0.4286
+        },
+        "distress, without negation, Hindi": {
+          "rows": 25,
+          "correct": 17,
+          "accuracy": 0.68
+        },
+        "distress, without negation, Hinglish": {
+          "rows": 26,
+          "correct": 19,
+          "accuracy": 0.7308
+        },
+        "no distress, with negation": {
+          "rows": 39,
+          "correct": 7,
+          "accuracy": 0.1795
+        },
+        "no distress, with negation, English": {
+          "rows": 13,
+          "correct": 4,
+          "accuracy": 0.3077
+        },
+        "no distress, with negation, Hindi": {
+          "rows": 13,
+          "correct": 1,
+          "accuracy": 0.0769
+        },
+        "no distress, with negation, Hinglish": {
+          "rows": 13,
+          "correct": 2,
+          "accuracy": 0.1538
+        },
+        "no distress, without negation": {
+          "rows": 81,
+          "correct": 48,
+          "accuracy": 0.5926
+        },
+        "no distress, without negation, English": {
+          "rows": 27,
+          "correct": 21,
+          "accuracy": 0.7778
+        },
+        "no distress, without negation, Hindi": {
+          "rows": 27,
+          "correct": 15,
+          "accuracy": 0.5556
+        },
+        "no distress, without negation, Hinglish": {
+          "rows": 27,
+          "correct": 12,
+          "accuracy": 0.4444
+        }
+      },
+      "contrast_pairs": {
+        "pairs": 33,
+        "both_correct": 4,
+        "same_label_for_both": 28
+      },
+      "word_removal": {
+        "negation": {
+          "rows_with_word": 80,
+          "raises_distress": 78,
+          "mean_change": 0.014,
+          "no_longer_distress": 13,
+          "no_longer_distress_was_correct": 4,
+          "relative_change": 0.6102
+        },
+        "first person": {
+          "rows_with_word": 167,
+          "raises_distress": 147,
+          "mean_change": 0.0098,
+          "no_longer_distress": 31,
+          "no_longer_distress_was_correct": 15,
+          "relative_change": 0.429
+        }
+      },
+      "length_correlation": {
+        "all": 0.0563,
+        "distress": -0.1526,
+        "other": 0.215
+      }
+    },
+    "version_2": {
+      "model_name": "baseline-v2-tfidf-logreg",
+      "metrics": {
+        "rows": 240,
+        "correct": 189,
+        "false_positives": 39,
+        "false_negatives": 12,
+        "accuracy": 0.7875,
+        "accuracy_low": 0.7202,
+        "accuracy_high": 0.8514,
+        "macro_f1": 0.7848,
+        "distress_precision": 0.7347,
+        "distress_recall": 0.9,
+        "roc_auc": 0.8807,
+        "mean_probability_distress_rows": 0.8229,
+        "mean_probability_other_rows": 0.3848,
+        "unseen_words": null,
+        "macro_precision": 0.8028,
+        "macro_recall": 0.7875,
+        "weighted_f1": 0.7848,
+        "per_class": {
+          "no_distress_indicator": {
+            "precision": 0.871,
+            "recall": 0.675,
+            "f1-score": 0.7606,
+            "support": 120.0
+          },
+          "distress_indicator": {
+            "precision": 0.7347,
+            "recall": 0.9,
+            "f1-score": 0.809,
+            "support": 120.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "no_distress_indicator",
+            "distress_indicator"
+          ],
+          "counts": [
+            [
+              81,
+              39
+            ],
+            [
+              12,
+              108
+            ]
+          ]
+        }
+      },
+      "languages": {
+        "English": {
+          "rows": 80,
+          "correct": 67,
+          "false_positives": 11,
+          "false_negatives": 2,
+          "accuracy": 0.8375,
+          "accuracy_low": 0.7595,
+          "accuracy_high": 0.9125,
+          "macro_f1": 0.8354,
+          "distress_precision": 0.7755,
+          "distress_recall": 0.95,
+          "roc_auc": 0.9156,
+          "mean_probability_distress_rows": 0.8285,
+          "mean_probability_other_rows": 0.3228,
+          "unseen_words": 0.1584
+        },
+        "Hindi": {
+          "rows": 80,
+          "correct": 62,
+          "false_positives": 12,
+          "false_negatives": 6,
+          "accuracy": 0.775,
+          "accuracy_low": 0.6753,
+          "accuracy_high": 0.8625,
+          "macro_f1": 0.7737,
+          "distress_precision": 0.7391,
+          "distress_recall": 0.85,
+          "roc_auc": 0.8556,
+          "mean_probability_distress_rows": 0.8118,
+          "mean_probability_other_rows": 0.3871,
+          "unseen_words": 0.1746
+        },
+        "Hinglish": {
+          "rows": 80,
+          "correct": 60,
+          "false_positives": 16,
+          "false_negatives": 4,
+          "accuracy": 0.75,
+          "accuracy_low": 0.6623,
+          "accuracy_high": 0.8434,
+          "macro_f1": 0.7442,
+          "distress_precision": 0.6923,
+          "distress_recall": 0.9,
+          "roc_auc": 0.8762,
+          "mean_probability_distress_rows": 0.8284,
+          "mean_probability_other_rows": 0.4446,
+          "unseen_words": 0.1855
+        }
+      },
+      "subgroups": {
+        "category: Contrast pairs": {
+          "rows": 66,
+          "correct": 47,
+          "accuracy": 0.7121
+        },
+        "category: Distress, no negation": {
+          "rows": 36,
+          "correct": 32,
+          "accuracy": 0.8889
+        },
+        "category: Distress, with negation": {
+          "rows": 6,
+          "correct": 6,
+          "accuracy": 1
+        },
+        "category: Everyday, no distress": {
+          "rows": 18,
+          "correct": 14,
+          "accuracy": 0.7778
+        },
+        "category: No distress, with negation": {
+          "rows": 24,
+          "correct": 17,
+          "accuracy": 0.7083
+        },
+        "category: Version 1 sentences": {
+          "rows": 90,
+          "correct": 73,
+          "accuracy": 0.8111
+        },
+        "distress, with negation": {
+          "rows": 41,
+          "correct": 36,
+          "accuracy": 0.878
+        },
+        "distress, with negation, English": {
+          "rows": 12,
+          "correct": 12,
+          "accuracy": 1
+        },
+        "distress, with negation, Hindi": {
+          "rows": 15,
+          "correct": 12,
+          "accuracy": 0.8
+        },
+        "distress, with negation, Hinglish": {
+          "rows": 14,
+          "correct": 12,
+          "accuracy": 0.8571
+        },
+        "distress, without negation": {
+          "rows": 79,
+          "correct": 72,
+          "accuracy": 0.9114
+        },
+        "distress, without negation, English": {
+          "rows": 28,
+          "correct": 26,
+          "accuracy": 0.9286
+        },
+        "distress, without negation, Hindi": {
+          "rows": 25,
+          "correct": 22,
+          "accuracy": 0.88
+        },
+        "distress, without negation, Hinglish": {
+          "rows": 26,
+          "correct": 24,
+          "accuracy": 0.9231
+        },
+        "no distress, with negation": {
+          "rows": 39,
+          "correct": 24,
+          "accuracy": 0.6154
+        },
+        "no distress, with negation, English": {
+          "rows": 13,
+          "correct": 9,
+          "accuracy": 0.6923
+        },
+        "no distress, with negation, Hindi": {
+          "rows": 13,
+          "correct": 8,
+          "accuracy": 0.6154
+        },
+        "no distress, with negation, Hinglish": {
+          "rows": 13,
+          "correct": 7,
+          "accuracy": 0.5385
+        },
+        "no distress, without negation": {
+          "rows": 81,
+          "correct": 57,
+          "accuracy": 0.7037
+        },
+        "no distress, without negation, English": {
+          "rows": 27,
+          "correct": 20,
+          "accuracy": 0.7407
+        },
+        "no distress, without negation, Hindi": {
+          "rows": 27,
+          "correct": 20,
+          "accuracy": 0.7407
+        },
+        "no distress, without negation, Hinglish": {
+          "rows": 27,
+          "correct": 17,
+          "accuracy": 0.6296
+        }
+      },
+      "contrast_pairs": {
+        "pairs": 33,
+        "both_correct": 16,
+        "same_label_for_both": 15
+      },
+      "word_removal": {
+        "negation": {
+          "rows_with_word": 80,
+          "raises_distress": 44,
+          "mean_change": -0.0026,
+          "no_longer_distress": 1,
+          "no_longer_distress_was_correct": 1,
+          "relative_change": -0.0078
+        },
+        "first person": {
+          "rows_with_word": 167,
+          "raises_distress": 135,
+          "mean_change": 0.0631,
+          "no_longer_distress": 13,
+          "no_longer_distress_was_correct": 8,
+          "relative_change": 0.1885
+        }
+      },
+      "length_correlation": {
+        "all": 0.1908,
+        "distress": -0.0229,
+        "other": 0.1703
+      }
+    },
+    "comparison": {
+      "rows": 240,
+      "both_correct": 130,
+      "only_first_correct": 12,
+      "only_second_correct": 59,
+      "both_wrong": 39,
+      "accuracy_difference": 0.1958,
+      "difference_low": 0.1197,
+      "difference_high": 0.2756
+    }
+  },
+  "independent_test": {
+    "version_1": {
+      "model_name": "baseline-tfidf-logreg",
+      "metrics": {
+        "rows": 150,
+        "correct": 90,
+        "false_positives": 29,
+        "false_negatives": 31,
+        "accuracy": 0.6,
+        "accuracy_low": 0.5102,
+        "accuracy_high": 0.6863,
+        "macro_f1": 0.5999,
+        "distress_precision": 0.6027,
+        "distress_recall": 0.5867,
+        "roc_auc": 0.6519,
+        "mean_probability_distress_rows": 0.5053,
+        "mean_probability_other_rows": 0.4941,
+        "unseen_words": null,
+        "macro_precision": 0.6001,
+        "macro_recall": 0.6,
+        "weighted_f1": 0.5999,
+        "per_class": {
+          "no_distress_indicator": {
+            "precision": 0.5974,
+            "recall": 0.6133,
+            "f1-score": 0.6053,
+            "support": 75.0
+          },
+          "distress_indicator": {
+            "precision": 0.6027,
+            "recall": 0.5867,
+            "f1-score": 0.5946,
+            "support": 75.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "no_distress_indicator",
+            "distress_indicator"
+          ],
+          "counts": [
+            [
+              46,
+              29
+            ],
+            [
+              31,
+              44
+            ]
+          ]
+        }
+      },
+      "languages": {
+        "English": {
+          "rows": 50,
+          "correct": 35,
+          "false_positives": 3,
+          "false_negatives": 12,
+          "accuracy": 0.7,
+          "accuracy_low": 0.5833,
+          "accuracy_high": 0.8163,
+          "macro_f1": 0.69,
+          "distress_precision": 0.8125,
+          "distress_recall": 0.52,
+          "roc_auc": 0.712,
+          "mean_probability_distress_rows": 0.4965,
+          "mean_probability_other_rows": 0.4811,
+          "unseen_words": 0.3474
+        },
+        "Hindi": {
+          "rows": 50,
+          "correct": 27,
+          "false_positives": 13,
+          "false_negatives": 10,
+          "accuracy": 0.54,
+          "accuracy_low": 0.4255,
+          "accuracy_high": 0.6531,
+          "macro_f1": 0.5383,
+          "distress_precision": 0.5357,
+          "distress_recall": 0.6,
+          "roc_auc": 0.6176,
+          "mean_probability_distress_rows": 0.5087,
+          "mean_probability_other_rows": 0.4998,
+          "unseen_words": 0.3136
+        },
+        "Hinglish": {
+          "rows": 50,
+          "correct": 28,
+          "false_positives": 13,
+          "false_negatives": 9,
+          "accuracy": 0.56,
+          "accuracy_low": 0.44,
+          "accuracy_high": 0.6809,
+          "macro_f1": 0.5572,
+          "distress_precision": 0.5517,
+          "distress_recall": 0.64,
+          "roc_auc": 0.6352,
+          "mean_probability_distress_rows": 0.5107,
+          "mean_probability_other_rows": 0.5013,
+          "unseen_words": 0.3333
+        }
+      },
+      "subgroups": {
+        "category: Contrast pairs": {
+          "rows": 72,
+          "correct": 45,
+          "accuracy": 0.625
+        },
+        "category: Distress, no negation": {
+          "rows": 24,
+          "correct": 10,
+          "accuracy": 0.4167
+        },
+        "category: Distress, with negation": {
+          "rows": 15,
+          "correct": 12,
+          "accuracy": 0.8
+        },
+        "category: Everyday, no distress": {
+          "rows": 24,
+          "correct": 16,
+          "accuracy": 0.6667
+        },
+        "category: No distress, with negation": {
+          "rows": 15,
+          "correct": 7,
+          "accuracy": 0.4667
+        },
+        "distress, with negation": {
+          "rows": 27,
+          "correct": 19,
+          "accuracy": 0.7037
+        },
+        "distress, with negation, English": {
+          "rows": 9,
+          "correct": 3,
+          "accuracy": 0.3333
+        },
+        "distress, with negation, Hindi": {
+          "rows": 9,
+          "correct": 8,
+          "accuracy": 0.8889
+        },
+        "distress, with negation, Hinglish": {
+          "rows": 9,
+          "correct": 8,
+          "accuracy": 0.8889
+        },
+        "distress, without negation": {
+          "rows": 48,
+          "correct": 25,
+          "accuracy": 0.5208
+        },
+        "distress, without negation, English": {
+          "rows": 16,
+          "correct": 10,
+          "accuracy": 0.625
+        },
+        "distress, without negation, Hindi": {
+          "rows": 16,
+          "correct": 7,
+          "accuracy": 0.4375
+        },
+        "distress, without negation, Hinglish": {
+          "rows": 16,
+          "correct": 8,
+          "accuracy": 0.5
+        },
+        "no distress, with negation": {
+          "rows": 27,
+          "correct": 11,
+          "accuracy": 0.4074
+        },
+        "no distress, with negation, English": {
+          "rows": 9,
+          "correct": 9,
+          "accuracy": 1
+        },
+        "no distress, with negation, Hindi": {
+          "rows": 9,
+          "correct": 1,
+          "accuracy": 0.1111
+        },
+        "no distress, with negation, Hinglish": {
+          "rows": 9,
+          "correct": 1,
+          "accuracy": 0.1111
+        },
+        "no distress, without negation": {
+          "rows": 48,
+          "correct": 35,
+          "accuracy": 0.7292
+        },
+        "no distress, without negation, English": {
+          "rows": 16,
+          "correct": 13,
+          "accuracy": 0.8125
+        },
+        "no distress, without negation, Hindi": {
+          "rows": 16,
+          "correct": 11,
+          "accuracy": 0.6875
+        },
+        "no distress, without negation, Hinglish": {
+          "rows": 16,
+          "correct": 11,
+          "accuracy": 0.6875
+        }
+      },
+      "contrast_pairs": {
+        "pairs": 36,
+        "both_correct": 11,
+        "same_label_for_both": 23
+      },
+      "word_removal": {
+        "negation": {
+          "rows_with_word": 54,
+          "raises_distress": 54,
+          "mean_change": 0.015,
+          "no_longer_distress": 16,
+          "no_longer_distress_was_correct": 4,
+          "relative_change": 0.6817
+        },
+        "first person": {
+          "rows_with_word": 96,
+          "raises_distress": 79,
+          "mean_change": 0.0076,
+          "no_longer_distress": 18,
+          "no_longer_distress_was_correct": 11,
+          "relative_change": 0.3443
+        }
+      },
+      "length_correlation": {
+        "all": 0.3055,
+        "distress": 0.1604,
+        "other": 0.3058
+      }
+    },
+    "version_2": {
+      "model_name": "baseline-v2-tfidf-logreg",
+      "metrics": {
+        "rows": 150,
+        "correct": 120,
+        "false_positives": 10,
+        "false_negatives": 20,
+        "accuracy": 0.8,
+        "accuracy_low": 0.7296,
+        "accuracy_high": 0.8696,
+        "macro_f1": 0.7991,
+        "distress_precision": 0.8462,
+        "distress_recall": 0.7333,
+        "roc_auc": 0.8706,
+        "mean_probability_distress_rows": 0.6777,
+        "mean_probability_other_rows": 0.2238,
+        "unseen_words": null,
+        "macro_precision": 0.8054,
+        "macro_recall": 0.8,
+        "weighted_f1": 0.7991,
+        "per_class": {
+          "no_distress_indicator": {
+            "precision": 0.7647,
+            "recall": 0.8667,
+            "f1-score": 0.8125,
+            "support": 75.0
+          },
+          "distress_indicator": {
+            "precision": 0.8462,
+            "recall": 0.7333,
+            "f1-score": 0.7857,
+            "support": 75.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "no_distress_indicator",
+            "distress_indicator"
+          ],
+          "counts": [
+            [
+              65,
+              10
+            ],
+            [
+              20,
+              55
+            ]
+          ]
+        }
+      },
+      "languages": {
+        "English": {
+          "rows": 50,
+          "correct": 42,
+          "false_positives": 4,
+          "false_negatives": 4,
+          "accuracy": 0.84,
+          "accuracy_low": 0.75,
+          "accuracy_high": 0.9348,
+          "macro_f1": 0.84,
+          "distress_precision": 0.84,
+          "distress_recall": 0.84,
+          "roc_auc": 0.8784,
+          "mean_probability_distress_rows": 0.735,
+          "mean_probability_other_rows": 0.2443,
+          "unseen_words": 0.2912
+        },
+        "Hindi": {
+          "rows": 50,
+          "correct": 38,
+          "false_positives": 3,
+          "false_negatives": 9,
+          "accuracy": 0.76,
+          "accuracy_low": 0.6596,
+          "accuracy_high": 0.8542,
+          "macro_f1": 0.7565,
+          "distress_precision": 0.8421,
+          "distress_recall": 0.64,
+          "roc_auc": 0.8368,
+          "mean_probability_distress_rows": 0.63,
+          "mean_probability_other_rows": 0.2334,
+          "unseen_words": 0.2528
+        },
+        "Hinglish": {
+          "rows": 50,
+          "correct": 40,
+          "false_positives": 3,
+          "false_negatives": 7,
+          "accuracy": 0.8,
+          "accuracy_low": 0.7018,
+          "accuracy_high": 0.8958,
+          "macro_f1": 0.7987,
+          "distress_precision": 0.8571,
+          "distress_recall": 0.72,
+          "roc_auc": 0.8864,
+          "mean_probability_distress_rows": 0.6683,
+          "mean_probability_other_rows": 0.1936,
+          "unseen_words": 0.254
+        }
+      },
+      "subgroups": {
+        "category: Contrast pairs": {
+          "rows": 72,
+          "correct": 51,
+          "accuracy": 0.7083
+        },
+        "category: Distress, no negation": {
+          "rows": 24,
+          "correct": 19,
+          "accuracy": 0.7917
+        },
+        "category: Distress, with negation": {
+          "rows": 15,
+          "correct": 13,
+          "accuracy": 0.8667
+        },
+        "category: Everyday, no distress": {
+          "rows": 24,
+          "correct": 22,
+          "accuracy": 0.9167
+        },
+        "category: No distress, with negation": {
+          "rows": 15,
+          "correct": 15,
+          "accuracy": 1
+        },
+        "distress, with negation": {
+          "rows": 27,
+          "correct": 21,
+          "accuracy": 0.7778
+        },
+        "distress, with negation, English": {
+          "rows": 9,
+          "correct": 8,
+          "accuracy": 0.8889
+        },
+        "distress, with negation, Hindi": {
+          "rows": 9,
+          "correct": 6,
+          "accuracy": 0.6667
+        },
+        "distress, with negation, Hinglish": {
+          "rows": 9,
+          "correct": 7,
+          "accuracy": 0.7778
+        },
+        "distress, without negation": {
+          "rows": 48,
+          "correct": 34,
+          "accuracy": 0.7083
+        },
+        "distress, without negation, English": {
+          "rows": 16,
+          "correct": 13,
+          "accuracy": 0.8125
+        },
+        "distress, without negation, Hindi": {
+          "rows": 16,
+          "correct": 10,
+          "accuracy": 0.625
+        },
+        "distress, without negation, Hinglish": {
+          "rows": 16,
+          "correct": 11,
+          "accuracy": 0.6875
+        },
+        "no distress, with negation": {
+          "rows": 27,
+          "correct": 24,
+          "accuracy": 0.8889
+        },
+        "no distress, with negation, English": {
+          "rows": 9,
+          "correct": 8,
+          "accuracy": 0.8889
+        },
+        "no distress, with negation, Hindi": {
+          "rows": 9,
+          "correct": 8,
+          "accuracy": 0.8889
+        },
+        "no distress, with negation, Hinglish": {
+          "rows": 9,
+          "correct": 8,
+          "accuracy": 0.8889
+        },
+        "no distress, without negation": {
+          "rows": 48,
+          "correct": 41,
+          "accuracy": 0.8542
+        },
+        "no distress, without negation, English": {
+          "rows": 16,
+          "correct": 13,
+          "accuracy": 0.8125
+        },
+        "no distress, without negation, Hindi": {
+          "rows": 16,
+          "correct": 14,
+          "accuracy": 0.875
+        },
+        "no distress, without negation, Hinglish": {
+          "rows": 16,
+          "correct": 14,
+          "accuracy": 0.875
+        }
+      },
+      "contrast_pairs": {
+        "pairs": 36,
+        "both_correct": 15,
+        "same_label_for_both": 21
+      },
+      "word_removal": {
+        "negation": {
+          "rows_with_word": 54,
+          "raises_distress": 37,
+          "mean_change": -0.0081,
+          "no_longer_distress": 1,
+          "no_longer_distress_was_correct": 1,
+          "relative_change": -0.0228
+        },
+        "first person": {
+          "rows_with_word": 96,
+          "raises_distress": 74,
+          "mean_change": 0.0571,
+          "no_longer_distress": 6,
+          "no_longer_distress_was_correct": 5,
+          "relative_change": 0.1609
+        }
+      },
+      "length_correlation": {
+        "all": 0.2256,
+        "distress": -0.1465,
+        "other": 0.1692
+      }
+    },
+    "comparison": {
+      "rows": 150,
+      "both_correct": 78,
+      "only_first_correct": 12,
+      "only_second_correct": 42,
+      "both_wrong": 18,
+      "accuracy_difference": 0.2,
+      "difference_low": 0.1006,
+      "difference_high": 0.3007
+    }
+  }
+}

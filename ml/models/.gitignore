@@ -1,3 +1,5 @@
-# Made by training; run `python -m ml.training.train_baseline` to rebuild.
+# Made by training; run the commands in docs/ml-baseline.md,
+# docs/ml-baseline-v2.md or docs/ml-transformer-experiment.md to rebuild.
 # The .json files describe each model and can be tracked.
 *.joblib
+*.safetensors

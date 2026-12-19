@@ -1,0 +1,5 @@
+﻿class,precision,recall,f1-score,support,data
+no_distress_indicator,0.7647,0.8667,0.8125,75.0,synthetic
+distress_indicator,0.8462,0.7333,0.7857,75.0,synthetic
+macro avg,0.8054,0.8,0.7991,150.0,synthetic
+weighted avg,0.8054,0.8,0.7991,150.0,synthetic

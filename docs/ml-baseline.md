@@ -93,8 +93,25 @@ The test split has not been used. It is kept for one final comparison between fi
 
 - **The scores do not show real-world accuracy.** They describe synthetic sentences only, and the validation score is slightly favourable because `C` was chosen with it.
 - **It treats negation as distress.** In the data, 40% of distress sentences contain a negation word, against 6% of the others. The model labels "I am not hungry." (0.53) and "I do not like tea." (0.52) as distress. It also gets "I am not scared anymore." wrong (0.52).
+- **The validation score hides this.** No validation sentence without distress contains a negation, so these false alarms are not counted. See the error analysis below. [Dataset version 2](ml-dataset-v2.md) was made to address this, and the [version 2 baseline](ml-baseline-v2.md) is trained on it.
 - **It overfits.** Training accuracy is about 20 points above validation accuracy.
 - **Its probabilities are not confidence.** Most are close to 0.5, even for clear sentences: "He hit me again last night." scores 0.52.
 - **It counts patterns and does not understand meaning.** Nonsense such as "asdf qwer" still gets a label if a few letter groups are familiar.
 - **The validation set is small.** Its 90 rows are 30 situations, each in three languages, so one situation can change accuracy by about 3 points.
 - **The Hindi and Hinglish sentences have not been checked by a fluent speaker.**
+
+## Error analysis
+
+```powershell
+.\.venv\Scripts\python.exe -m ml.evaluation.analyze_errors
+```
+
+This reads the saved model, predicts the synthetic validation sentences and writes to `ml/reports/error_analysis/`. It does not train, change the model or use the test split.
+
+| File | Content |
+|---|---|
+| [`summary.md`](../ml/reports/error_analysis/summary.md) | All findings, and every error |
+| `predictions.csv` | Each sentence with its labels, probability, language and error category |
+| `confusion_matrix.csv`, `classification_report.csv` | Standard measures |
+| `language_report.csv` | Results for each language |
+| `word_effects.csv` | How much each word moves the prediction, with its training counts |

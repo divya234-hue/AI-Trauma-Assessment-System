@@ -1,0 +1,151 @@
+scenario_id,text,label,language
+T3-A001,"Is dinner ready? No hurry, I had a sandwich at five.",no_distress_indicator,English
+T3-A001,"क्या खाना तैयार है? जल्दी नहीं है, मैंने पाँच बजे सैंडविच खाया था।",no_distress_indicator,Hindi
+T3-A001,"Kya dinner ready hai? Jaldi nahi hai, maine paanch baje sandwich khaya tha.",no_distress_indicator,Hinglish
+T3-A002,"Not a single mosquito in the tent, we slept like babies.",no_distress_indicator,English
+T3-A002,"तंबू में एक भी मच्छर नहीं था, हम घोड़े बेचकर सोए।",no_distress_indicator,Hindi
+T3-A002,"Tent mein ek bhi machhar nahi tha, hum ghode bech kar soye.",no_distress_indicator,Hinglish
+T3-A003,"If the curd hasn't set by noon, put it near the stove.",no_distress_indicator,English
+T3-A003,"अगर दोपहर तक दही नहीं जमे, तो उसे चूल्हे के पास रख देना।",no_distress_indicator,Hindi
+T3-A003,"Agar dopahar tak dahi nahi jame, toh use chulhe ke paas rakh dena.",no_distress_indicator,Hinglish
+T3-A004,Why didn't you tell me the museum was free on Tuesdays?,no_distress_indicator,English
+T3-A004,तुमने मुझे बताया क्यों नहीं कि मंगलवार को संग्रहालय मुफ़्त है?,no_distress_indicator,Hindi
+T3-A004,Tumne mujhe bataya kyun nahi ki Tuesday ko museum free hai?,no_distress_indicator,Hinglish
+T3-A005,"The plumber says the tap isn't broken, only the washer is worn.",no_distress_indicator,English
+T3-A005,"प्लंबर कहता है कि नल टूटा नहीं है, बस वॉशर घिस गया है।",no_distress_indicator,Hindi
+T3-A005,"Plumber kehta hai ki nal toota nahi hai, bas washer ghis gaya hai.",no_distress_indicator,Hinglish
+T3-B001,Can anybody hear me? He has bolted us in and gone to fetch his brothers.,distress_indicator,English
+T3-B001,कोई सुन रहा है? वह हमें अंदर बंद करके अपने भाइयों को बुलाने गया है।,distress_indicator,Hindi
+T3-B001,Koi sun raha hai? Woh humein andar band karke apne bhaiyon ko bulane gaya hai.,distress_indicator,Hinglish
+T3-B002,"Bruised ribs, a split lip, and still he tells the clinic that I slipped.",distress_indicator,English
+T3-B002,"टूटी पसलियाँ, फटा होंठ, और वह क्लिनिक में कहता है कि मैं फिसल गई थी।",distress_indicator,Hindi
+T3-B002,"Tooti pasliyan, phata honth, aur woh clinic mein kehta hai ki main phisal gayi thi.",distress_indicator,Hinglish
+T3-B003,"If I talk to a lawyer, they will burn our shop. That is what the note said.",distress_indicator,English
+T3-B003,अगर मैंने वकील से बात की तो वे हमारी दुकान जला देंगे। पर्ची में यही लिखा था।,distress_indicator,Hindi
+T3-B003,Agar maine lawyer se baat ki toh woh hamari dukaan jala denge. Parchi mein yahi likha tha.,distress_indicator,Hinglish
+T3-B004,Every payday my brother empties my purse and slaps me if I ask why.,distress_indicator,English
+T3-B004,हर तनख़्वाह वाले दिन मेरा भाई मेरा पर्स ख़ाली कर देता है और पूछने पर थप्पड़ मारता है।,distress_indicator,Hindi
+T3-B004,Har salary wale din mera bhai mera purse khaali kar deta hai aur poochne par thappad maarta hai.,distress_indicator,Hinglish
+T3-B005,We were dragged out of the prayer hall by our hair.,distress_indicator,English
+T3-B005,हमें बाल पकड़कर प्रार्थना सभा से घसीटकर निकाला गया।,distress_indicator,Hindi
+T3-B005,Humein baal pakad kar prayer hall se ghaseet kar nikaala gaya.,distress_indicator,Hinglish
+T3-B006,"Her uncle has fixed her wedding to a stranger for money, and she is begging to be rescued.",distress_indicator,English
+T3-B006,"उसके चाचा ने पैसों के बदले एक अनजान आदमी से उसकी शादी तय कर दी है, वह बचाने की गुहार लगा रही है।",distress_indicator,Hindi
+T3-B006,"Uske chacha ne paison ke badle ek anjaan aadmi se uski shaadi tay kar di hai, woh bachane ki guhaar laga rahi hai.",distress_indicator,Hinglish
+T3-B007,"Ever since the riot, fireworks send me under the table, drenched and panting.",distress_indicator,English
+T3-B007,दंगे के बाद से पटाखों की आवाज़ पर मैं पसीने में भीगा मेज़ के नीचे दुबक जाता हूँ।,distress_indicator,Hindi
+T3-B007,Dange ke baad se patakhon ki awaaz par main paseene mein bheega table ke neeche dubak jaata hoon.,distress_indicator,Hinglish
+T3-B008,The coach corners the trainees after practice and says their careers depend on keeping him pleased.,distress_indicator,English
+T3-B008,कोच अभ्यास के बाद खिलाड़ियों को घेरकर कहता है कि करियर चाहिए तो उसे ख़ुश रखो।,distress_indicator,Hindi
+T3-B008,Coach practice ke baad trainees ko gher kar kehta hai ki career chahiye toh use khush rakho.,distress_indicator,Hinglish
+T3-C001,"Guess what, our mango tree finally has fruit!",no_distress_indicator,English
+T3-C001,"पता है, हमारे आम के पेड़ पर आख़िरकार फल आ गए!",no_distress_indicator,Hindi
+T3-C001,"Pata hai, hamare aam ke ped par finally phal aa gaye!",no_distress_indicator,Hinglish
+T3-C002,Could you lend me a ladder for an hour?,no_distress_indicator,English
+T3-C002,क्या आप मुझे एक घंटे के लिए सीढ़ी दे सकते हैं?,no_distress_indicator,Hindi
+T3-C002,Kya aap mujhe ek ghante ke liye seedhi de sakte hain?,no_distress_indicator,Hinglish
+T3-C003,"Two tickets to Jaipur by the morning coach, window seats please.",no_distress_indicator,English
+T3-C003,"सुबह की बस से जयपुर के दो टिकट, खिड़की वाली सीटें दीजिए।",no_distress_indicator,Hindi
+T3-C003,"Subah ki bus se Jaipur ke do ticket, window seat dena please.",no_distress_indicator,Hinglish
+T3-C004,Every night he tells his twins a story about a lazy crocodile.,no_distress_indicator,English
+T3-C004,हर रात वह अपने जुड़वाँ बच्चों को एक आलसी मगरमच्छ की कहानी सुनाता है।,no_distress_indicator,Hindi
+T3-C004,Har raat woh apne judwa bachchon ko ek aalsi magarmachh ki kahani sunata hai.,no_distress_indicator,Hinglish
+T3-C005,"My handwriting is terrible, so the teacher asked me to type the essay.",no_distress_indicator,English
+T3-C005,"मेरी लिखावट बहुत ख़राब है, इसलिए शिक्षक ने निबंध टाइप करने को कहा।",no_distress_indicator,Hindi
+T3-C005,"Meri handwriting bahut kharab hai, isliye teacher ne essay type karne ko kaha.",no_distress_indicator,Hinglish
+T3-C006,"While the rice was boiling, she solved the whole crossword.",no_distress_indicator,English
+T3-C006,"जब तक चावल उबले, उसने पूरी वर्ग पहेली हल कर ली।",no_distress_indicator,Hindi
+T3-C006,"Jab tak chawal uble, usne poora crossword solve kar liya.",no_distress_indicator,Hinglish
+T3-C007,"Which shade looks better on the curtains, green or cream?",no_distress_indicator,English
+T3-C007,"परदों पर कौन सा रंग ज़्यादा अच्छा लगेगा, हरा या क्रीम?",no_distress_indicator,Hindi
+T3-C007,"Curtains par kaunsa colour zyada achha lagega, green ya cream?",no_distress_indicator,Hinglish
+T3-C008,"He was elected captain, and his grandmother distributed laddoos to the entire lane.",no_distress_indicator,English
+T3-C008,वह कप्तान चुना गया और उसकी नानी ने पूरी गली में लड्डू बाँटे।,no_distress_indicator,Hindi
+T3-C008,Woh captain chuna gaya aur uski nani ne poori gali mein laddoo baante.,no_distress_indicator,Hinglish
+T3-E001,"Nobody is coming, are they? He cut the wire and I can't climb that wall.",distress_indicator,English
+T3-E001,कोई नहीं आएगा न? उसने तार काट दिया और मैं वह दीवार नहीं चढ़ सकती।,distress_indicator,Hindi
+T3-E001,Koi nahi aayega na? Usne wire kaat diya aur main woh deewar nahi chadh sakti.,distress_indicator,Hinglish
+T3-E002,Not one day passes without a kick or a curse from him.,distress_indicator,English
+T3-E002,एक दिन भी ऐसा नहीं जाता जब वह लात या गाली न दे।,distress_indicator,Hindi
+T3-E002,Ek din bhi aisa nahi jaata jab woh laat ya gaali na de.,distress_indicator,Hinglish
+T3-E003,"""You will never see your kids,"" he wrote, and he has already changed the locks.",distress_indicator,English
+T3-E003,"उसने लिखा, ""तुम बच्चों को कभी नहीं देखोगी,"" और ताले भी बदल दिए हैं।",distress_indicator,Hindi
+T3-E003,"Usne likha, ""tum bachchon ko kabhi nahi dekhogi,"" aur taale bhi badal diye hain.",distress_indicator,Hinglish
+T3-E004,"The sarpanch's men do not let us bury our dead, they come with swords.",distress_indicator,English
+T3-E004,"सरपंच के आदमी हमें अपने मुर्दे दफ़नाने नहीं देते, वे तलवारें लेकर आते हैं।",distress_indicator,Hindi
+T3-E004,"Sarpanch ke aadmi humein apne murde dafnane nahi dete, woh talwarein lekar aate hain.",distress_indicator,Hinglish
+T3-E005,"I haven't eaten since they attacked us, and everything feels unreal.",distress_indicator,English
+T3-E005,"जब से उन्होंने हम पर हमला किया, मैंने कुछ नहीं खाया, सब कुछ झूठा सा लगता है।",distress_indicator,Hindi
+T3-E005,"Jab se unhone hum par hamla kiya, maine kuch nahi khaya, sab kuch jhootha sa lagta hai.",distress_indicator,Hinglish
+T3-X001,Who is at the window? He has come back with a hammer.,distress_indicator,English
+T3-X001,खिड़की पर कौन है? वह हथौड़ा लेकर फिर हमें मारने आया है।,distress_indicator,Hindi
+T3-X001,Khidki par kaun hai? Woh hathoda lekar phir humein maarne aaya hai.,distress_indicator,Hinglish
+T3-X001,Who is at the window? He has come back with the hammer we lent him.,no_distress_indicator,English
+T3-X001,खिड़की पर कौन है? वह हमारा दिया हुआ हथौड़ा लौटाने आया है।,no_distress_indicator,Hindi
+T3-X001,Khidki par kaun hai? Woh hamara diya hua hathoda lautane aaya hai.,no_distress_indicator,Hinglish
+T3-X002,"Hurry, the men are climbing over our fence with sickles!",distress_indicator,English
+T3-X002,"जल्दी करो, वे आदमी दरांती लेकर हमारी बाड़ फाँद रहे हैं!",distress_indicator,Hindi
+T3-X002,"Jaldi karo, woh aadmi daranti lekar hamari fence phaand rahe hain!",distress_indicator,Hinglish
+T3-X002,"Hurry, the men are cutting our wheat with sickles and need water!",no_distress_indicator,English
+T3-X002,"जल्दी करो, वे आदमी दरांती से हमारा गेहूँ काट रहे हैं, उन्हें पानी चाहिए!",no_distress_indicator,Hindi
+T3-X002,"Jaldi karo, woh aadmi daranti se hamara gehun kaat rahe hain, unhe paani chahiye!",no_distress_indicator,Hinglish
+T3-X003,She cut her hair because he used to drag her around by it.,distress_indicator,English
+T3-X003,उसने बाल कटवा लिए क्योंकि वह उसे बालों से घसीटता था।,distress_indicator,Hindi
+T3-X003,Usne baal katwa liye kyunki woh use baalon se ghaseetta tha.,distress_indicator,Hinglish
+T3-X003,She cut her hair because short curls suit her in summer.,no_distress_indicator,English
+T3-X003,उसने बाल कटवा लिए क्योंकि गर्मी में छोटे बाल उस पर जँचते हैं।,no_distress_indicator,Hindi
+T3-X003,Usne baal katwa liye kyunki garmi mein chhote baal us par jachte hain.,no_distress_indicator,Hinglish
+T3-X004,After the phone call my father collapsed: they have kidnapped my brother.,distress_indicator,English
+T3-X004,फ़ोन आने के बाद पिताजी गिर पड़े: मेरे भाई का अपहरण हो गया है।,distress_indicator,Hindi
+T3-X004,Phone call ke baad papa gir pade: mere bhai ko kidnap kar liya gaya hai.,distress_indicator,Hinglish
+T3-X004,After the phone call my father danced: they have selected my brother.,no_distress_indicator,English
+T3-X004,फ़ोन आने के बाद पिताजी नाच उठे: मेरे भाई का चयन हो गया है।,no_distress_indicator,Hindi
+T3-X004,Phone call ke baad papa naach uthe: mere bhai ko select kar liya gaya hai.,no_distress_indicator,Hinglish
+T3-X005,Our warden reads our letters aloud and punishes whoever complains.,distress_indicator,English
+T3-X005,हमारा वार्डन हमारी चिट्ठियाँ सबके सामने पढ़ता है और शिकायत करने वाले को सज़ा देता है।,distress_indicator,Hindi
+T3-X005,Hamara warden hamari chitthiyan sabke saamne padhta hai aur complain karne wale ko saza deta hai.,distress_indicator,Hinglish
+T3-X005,Our warden reads poems aloud and treats whoever guesses the poet.,no_distress_indicator,English
+T3-X005,हमारा वार्डन कविताएँ सबके सामने पढ़ता है और कवि पहचानने वाले को चाय पिलाता है।,no_distress_indicator,Hindi
+T3-X005,Hamara warden kavitayein sabke saamne padhta hai aur kavi pehchanne wale ko chai pilata hai.,no_distress_indicator,Hinglish
+T3-X006,"The moment I hear a whistle, I am back in that cell and my skin crawls.",distress_indicator,English
+T3-X006,सीटी सुनते ही मैं ख़ुद को फिर उसी कोठरी में पाता हूँ और रोंगटे खड़े हो जाते हैं।,distress_indicator,Hindi
+T3-X006,Seeti sunte hi main khud ko phir usi kothri mein paata hoon aur rongte khade ho jaate hain.,distress_indicator,Hinglish
+T3-X006,"The moment I hear a whistle, I am back on that football field and I grin.",no_distress_indicator,English
+T3-X006,सीटी सुनते ही मैं ख़ुद को फिर उसी फ़ुटबॉल मैदान में पाता हूँ और मुस्कुरा देता हूँ।,no_distress_indicator,Hindi
+T3-X006,Seeti sunte hi main khud ko phir usi football ground mein paata hoon aur muskura deta hoon.,no_distress_indicator,Hinglish
+T3-X007,"My boss wants me in his cabin after hours, and he blocks the door.",distress_indicator,English
+T3-X007,मेरा बॉस छुट्टी के बाद मुझे केबिन में बुलाता है और दरवाज़ा रोककर खड़ा हो जाता है।,distress_indicator,Hindi
+T3-X007,Mera boss chhutti ke baad mujhe cabin mein bulata hai aur darwaza rok kar khada ho jaata hai.,distress_indicator,Hinglish
+T3-X007,"My boss wants me in his cabin after lunch, and he has good news.",no_distress_indicator,English
+T3-X007,"मेरा बॉस खाने के बाद मुझे केबिन में बुलाता है, कोई अच्छी ख़बर है।",no_distress_indicator,Hindi
+T3-X007,"Mera boss lunch ke baad mujhe cabin mein bulata hai, koi good news hai.",no_distress_indicator,Hinglish
+T3-X008,"Tied to a chair, he was asked again and again where the money was.",distress_indicator,English
+T3-X008,उसे कुर्सी से बाँधकर बार-बार पूछा गया कि पैसे कहाँ हैं।,distress_indicator,Hindi
+T3-X008,Use chair se baandh kar baar baar poocha gaya ki paise kahan hain.,distress_indicator,Hinglish
+T3-X008,"Glued to his chair, he asked again and again what the score was.",no_distress_indicator,English
+T3-X008,वह कुर्सी से चिपककर बार-बार पूछता रहा कि स्कोर क्या है।,no_distress_indicator,Hindi
+T3-X008,Woh chair se chipak kar baar baar poochta raha ki score kya hai.,no_distress_indicator,Hinglish
+T3-X009,"Do not come home, beta, your uncles are waiting with guns.",distress_indicator,English
+T3-X009,"बेटा, घर मत आना, तुम्हारे चाचा बंदूक़ें लेकर बैठे हैं।",distress_indicator,Hindi
+T3-X009,"Beta, ghar mat aana, tumhare chacha bandook lekar baithe hain.",distress_indicator,Hinglish
+T3-X009,"Do not come home hungry, beta, your uncles have cooked too much.",no_distress_indicator,English
+T3-X009,"बेटा, घर खाकर मत आना, तुम्हारे चाचा ने बहुत खाना बनाया है।",no_distress_indicator,Hindi
+T3-X009,"Beta, ghar kha kar mat aana, tumhare chacha ne bahut khana banaya hai.",no_distress_indicator,Hinglish
+T3-X010,"I never open the curtains, he stands across the road and stares in.",distress_indicator,English
+T3-X010,"मैं कभी परदे नहीं खोलती, वह सड़क के पार खड़ा होकर अंदर झाँकता है।",distress_indicator,Hindi
+T3-X010,"Main kabhi parde nahi kholti, woh road ke paar khada hokar andar jhaankta hai.",distress_indicator,Hinglish
+T3-X010,"I never open the curtains before ten, I love sleeping in.",no_distress_indicator,English
+T3-X010,"मैं दस बजे से पहले कभी परदे नहीं खोलती, मुझे देर तक सोना पसंद है।",no_distress_indicator,Hindi
+T3-X010,"Main das baje se pehle kabhi parde nahi kholti, mujhe der tak sona pasand hai.",no_distress_indicator,Hinglish
+T3-X011,It wasn't an accident. He cut the brakes of my scooter.,distress_indicator,English
+T3-X011,वह हादसा नहीं था। उसने मेरे स्कूटर के ब्रेक काट दिए थे।,distress_indicator,Hindi
+T3-X011,Woh accident nahi tha. Usne mere scooter ke brake kaat diye the.,distress_indicator,Hinglish
+T3-X011,It wasn't an accident. He painted my scooter pink as a prank.,no_distress_indicator,English
+T3-X011,वह हादसा नहीं था। उसने मज़ाक में मेरा स्कूटर गुलाबी रंग दिया था।,no_distress_indicator,Hindi
+T3-X011,Woh accident nahi tha. Usne mazaak mein mera scooter pink paint kar diya tha.,no_distress_indicator,Hinglish
+T3-X012,"The train had left, the platform was empty and two drunk men cornered me.",distress_indicator,English
+T3-X012,"ट्रेन जा चुकी थी, प्लेटफ़ॉर्म ख़ाली था और दो शराबियों ने मुझे घेर लिया।",distress_indicator,Hindi
+T3-X012,"Train ja chuki thi, platform khaali tha aur do sharabiyon ne mujhe gher liya.",distress_indicator,Hinglish
+T3-X012,"The train had left, the platform was empty and two puppies followed me.",no_distress_indicator,English
+T3-X012,"ट्रेन जा चुकी थी, प्लेटफ़ॉर्म ख़ाली था और दो पिल्ले मेरे पीछे चल पड़े।",no_distress_indicator,Hindi
+T3-X012,"Train ja chuki thi, platform khaali tha aur do puppies mere peeche chal pade.",no_distress_indicator,Hinglish
