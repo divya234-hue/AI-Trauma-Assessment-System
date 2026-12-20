@@ -1,6 +1,7 @@
 """SQLAlchemy models for fictional cases and their review trail."""
 
 from datetime import datetime, timezone
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     CheckConstraint,
@@ -13,6 +14,9 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.app.database.connection import Base
 from backend.app.security.encryption import EncryptedJSON, EncryptedText
+
+if TYPE_CHECKING:
+    from backend.app.models.user import User
 
 
 def utc_now() -> datetime:
@@ -51,7 +55,10 @@ class Case(Base):
         nullable=False,
         default=utc_now,
     )
+    # Empty for bundled samples and for rows older than accounts.
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
 
+    created_by: Mapped["User | None"] = relationship()
     assessments: Mapped[list["Assessment"]] = relationship(
         back_populates="case", order_by="Assessment.id"
     )
@@ -99,8 +106,11 @@ class Review(Base):
     )
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+    # Who last wrote the conclusion or changed the status.
+    reviewer_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
 
     case: Mapped[Case] = relationship(back_populates="review")
+    reviewer: Mapped["User | None"] = relationship()
     notes: Mapped[list["ReviewNote"]] = relationship(order_by="ReviewNote.id")
     corrections: Mapped[list["IndicatorCorrection"]] = relationship(
         order_by="IndicatorCorrection.indicator"
@@ -114,6 +124,9 @@ class ReviewNote(Base):
     review_id: Mapped[int] = mapped_column(ForeignKey("reviews.id"), index=True)
     text: Mapped[str] = mapped_column(EncryptedText("review_notes.text"))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
+    author_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+
+    author: Mapped["User | None"] = relationship()
 
 
 class IndicatorCorrection(Base):
@@ -136,6 +149,9 @@ class IndicatorCorrection(Base):
         EncryptedText("indicator_corrections.reason"), default=""
     )
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
+    author_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+
+    author: Mapped["User | None"] = relationship()
 
 
 class Transcription(Base):
@@ -155,6 +171,32 @@ class Transcription(Base):
     )
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
     corrected_at: Mapped[datetime | None] = mapped_column(DateTime)
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+
+
+class AudioRun(Base):
+    """One transcription attempt. Holds figures only, never words or audio."""
+
+    __tablename__ = "audio_runs"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('completed', 'no_speech_detected', 'rejected', 'failed')",
+            name="ck_audio_runs_status",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    source: Mapped[str] = mapped_column(String(16))
+    status: Mapped[str] = mapped_column(String(24))
+    language: Mapped[str | None] = mapped_column(String(16))
+    model_size: Mapped[str] = mapped_column(String(24))
+    duration_seconds: Mapped[float | None]
+    processing_seconds: Mapped[float | None]
+    quality: Mapped[str | None] = mapped_column(String(16))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, default=utc_now, index=True
+    )
 
 
 class EncryptionState(Base):
@@ -178,5 +220,7 @@ class AuditEvent(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=utc_now, index=True
     )
+    actor_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
 
     case: Mapped[Case | None] = relationship(back_populates="audit_events")
+    actor: Mapped["User | None"] = relationship()

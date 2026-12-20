@@ -16,7 +16,7 @@ export function CaseTable({ cases }) {
             <span className="case-main">
               <strong>{item.case_id}</strong>
               <small>
-                {item.language} · {SOURCE_LABELS[item.source]} · added{" "}
+                {item.language}, {SOURCE_LABELS[item.source].toLowerCase()},{" "}
                 {formatDateTime(item.created_at)}
               </small>
             </span>
@@ -42,6 +42,11 @@ const ACTIONS = {
   transcription_saved: "Transcription saved",
   transcription_deleted: "Transcript deleted",
   transcription_corrected: "Transcription corrected",
+  user_created: "Account created",
+  user_updated: "Account changed",
+  password_changed: "Password changed",
+  signed_in: "Signed in",
+  sign_in_failed: "Failed sign-in",
 };
 
 export function ActivityList({ items, showCase = false }) {
@@ -63,10 +68,13 @@ export function ActivityList({ items, showCase = false }) {
               <Link to={`/cases/${item.case_id}`}>{item.case_id}</Link>
             </>
           )}
-          {item.detail && <span> · {humanize(item.detail)}</span>}
-          <time dateTime={item.created_at}>
-            {formatDateTime(item.created_at)}
-          </time>
+          {item.detail && <span>: {humanize(item.detail)}</span>}
+          <small className="block">
+            {item.actor && `${item.actor}, `}
+            <time dateTime={item.created_at}>
+              {formatDateTime(item.created_at)}
+            </time>
+          </small>
         </li>
       ))}
     </ol>

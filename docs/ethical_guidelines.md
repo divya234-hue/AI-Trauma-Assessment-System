@@ -14,7 +14,7 @@ The prototype may organize information and list support options for a human prof
 - Text indicators, sentiment, pitch, pauses, crying, speech rate, and other audio features are uncertain signals. They cannot prove a person's condition, experiences, truthfulness, or safety.
 - Outputs must describe possible indicators and show the supporting evidence and uncertainty. They must not present model output as fact.
 
-**In the app:** each indicator is shown with its sentence and the reasons for uncertainty. No confidence percentage is shown, because the rules do not produce one.
+**In the app:** each indicator is shown with its sentence and the reasons for uncertainty. The rules show no confidence percentage, because they do not produce one. The optional experimental models do show a probability. It describes the wording of one sentence compared with synthetic examples, appears separately from the rules, and is never proof of trauma or abuse.
 
 ## No risk score
 
@@ -30,7 +30,7 @@ The prototype may organize information and list support options for a human prof
 - Support options such as counselling, legal aid, medical assistance, police, witness protection, or emergency support are for a professional to choose.
 - Urgent help must never wait for an AI result. Professionals must follow applicable helpline procedures and use their judgment.
 
-**In the app:** a review cannot be completed without a written human conclusion. The analysis does not suggest support options; the reviewer selects them.
+**In the app:** operators submit cases and reviewers judge them, and a review cannot be completed without a written human conclusion. Reviewers can disagree with any indicator, and the original result stays visible beside their decision. The analysis does not suggest support options; the reviewer selects them.
 
 ## Data restrictions
 
@@ -52,7 +52,7 @@ The prototype may organize information and list support options for a human prof
 - Record human review and changes without storing real victim information.
 - Stop using the prototype if it is being applied outside its synthetic-data academic scope.
 
-**In the app:** saved text is encrypted and actions are recorded with a time. There is no login, so the history does not show who acted. See [Security and privacy](security-and-privacy.md).
+**In the app:** saved text is encrypted. Everyone signs in, and the history records who did what and when. See [Security and privacy](security-and-privacy.md).
 
 ## Limitations
 

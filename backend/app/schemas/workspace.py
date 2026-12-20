@@ -4,12 +4,20 @@ import re
 from datetime import datetime, timezone
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+)
 
 from ai_engine.assessment.explanation import TextAnalysis
 from ai_engine.nlp.indicator_detection import INDICATOR_PATTERNS
 from ai_engine.nlp.text_preprocessing import tokenize_text
 from ai_engine.speech.audio_features import AudioFeatureResult
+from ai_engine.speech.transcript_quality import TranscriptQuality
 from backend.app.schemas.questionnaire import TranscriptSegmentResponse
 
 
@@ -50,6 +58,11 @@ def _as_utc(value: datetime) -> datetime:
 
 
 UtcDatetime = Annotated[datetime, AfterValidator(_as_utc)]
+# Shows an account by name; None for rows made before there were accounts.
+PersonName = Annotated[
+    str | None,
+    BeforeValidator(lambda user: getattr(user, "display_name", user)),
+]
 AnalysisText = Annotated[
     str,
     StringConstraints(strip_whitespace=True, min_length=1, max_length=5000),
@@ -84,6 +97,7 @@ class CaseCreate(_Request):
     confirm_synthetic: Literal[True]
     language: CaseLanguage
     text: StoredText
+    run_analysis: bool = False
 
 
 class ReviewUpdate(_Request):
@@ -134,6 +148,7 @@ class AssessmentRecord(_Row):
 class NoteRecord(_Row):
     id: int
     text: str
+    author: PersonName
     created_at: UtcDatetime
 
 
@@ -141,6 +156,7 @@ class CorrectionRecord(_Row):
     indicator: str
     decision: Literal["confirmed", "rejected", "added"]
     reason: str
+    author: PersonName
     updated_at: UtcDatetime
 
 
@@ -150,6 +166,7 @@ class ReviewRecord(_Row):
     support_pathways: list[SupportPathway]
     updated_at: UtcDatetime
     completed_at: UtcDatetime | None
+    reviewer: PersonName
     notes: list[NoteRecord]
     corrections: list[CorrectionRecord]
 
@@ -159,16 +176,40 @@ class ActivityItem(BaseModel):
     case_id: str | None
     action: str
     detail: str
+    actor: str | None
     created_at: UtcDatetime
+
+
+class ActivityPage(BaseModel):
+    items: list[ActivityItem]
+    total: int
+    page: int
+    page_size: int
+
+
+class CasePermissions(BaseModel):
+    """What the signed-in person may do, so the page can hide the rest."""
+
+    analyze: bool
+    review: bool
+    delete: bool
 
 
 class CaseDetail(CaseListItem):
     text: str
+    submitted_by: str | None
+    permissions: CasePermissions
     latest_assessment: AssessmentRecord | None
     assessment_count: int
     review: ReviewRecord
     allowed_statuses: list[ReviewStatus]
     history: list[ActivityItem]
+
+
+class ReviewedSegment(TranscriptSegmentResponse):
+    """`uncertain` marks a passage worth a second listen."""
+
+    uncertain: bool
 
 
 class TranscriptionResult(BaseModel):
@@ -177,9 +218,10 @@ class TranscriptionResult(BaseModel):
     text: str
     language: str
     language_probability: float
-    segments: list[TranscriptSegmentResponse]
+    segments: list[ReviewedSegment]
     model_size: str
     notice: str
+    quality: TranscriptQuality
     audio_features: AudioFeatureResult
     saved_id: int | None
     save_message: str | None
@@ -215,6 +257,17 @@ class DayCount(BaseModel):
     count: int
 
 
+class AudioStatistics(BaseModel):
+    """Figures about transcription attempts, not about the people speaking."""
+
+    attempts: int
+    audio_minutes: float
+    median_processing_seconds: float | None
+    by_outcome: list[CountItem]
+    by_language: list[CountItem]
+    by_quality: list[CountItem]
+
+
 class AnalyticsResponse(BaseModel):
     data_label: Literal["synthetic"]
     total_cases: int
@@ -227,6 +280,10 @@ class AnalyticsResponse(BaseModel):
     indicators: list[CountItem]
     analyses_per_day: list[DayCount]
     reviews_completed_per_day: list[DayCount]
+    review_actions_per_day: list[DayCount]
+    review_actions_by_person: list[CountItem]
+    corrections_by_decision: list[CountItem]
+    audio: AudioStatistics
 
 
 class DashboardResponse(BaseModel):
@@ -234,7 +291,9 @@ class DashboardResponse(BaseModel):
     awaiting_review: int
     reviewed: int
     analyzed: int
+    pending: int
     cases_by_language: list[CountItem]
+    indicators: list[CountItem]
     recent_cases: list[CaseListItem]
     recent_activity: list[ActivityItem]
 
@@ -254,6 +313,6 @@ class SystemResponse(BaseModel):
     max_upload_mb: int
     max_audio_seconds: int
     languages: list[str]
-    authentication: Literal["not_implemented"]
+    authentication: Literal["local_accounts"]
     encryption: Literal["AES-256-GCM"]
     retention_days: int | None

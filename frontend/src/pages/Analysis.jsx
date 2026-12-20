@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { Save, ScanText } from "lucide-react";
 
 import { api, errorMessage } from "../api.js";
+import { useAuth } from "../auth.jsx";
 import AnalysisView from "../components/AnalysisView.jsx";
 import {
   Card,
@@ -20,6 +21,7 @@ const MAX_LENGTH = 5000;
 
 export default function Analysis() {
   const toast = useToast();
+  const maySave = useAuth().hasRole("administrator", "operator");
   const navigate = useNavigate();
   const location = useLocation();
   const [text, setText] = useState(location.state?.text ?? "");
@@ -71,6 +73,7 @@ export default function Analysis() {
         confirm_synthetic: confirmed,
         language: caseLanguage,
         text,
+        run_analysis: true,
       });
       toast(`Saved as ${created.case_id}`);
       navigate(`/cases/${created.case_id}`);
@@ -120,19 +123,25 @@ export default function Analysis() {
                 <ScanText size={16} aria-hidden />
                 {analysis.status === "loading" ? "Analyzing…" : "Analyze"}
               </button>
-              <button
-                type="button"
-                className="button"
-                disabled={!savable || saving}
-                onClick={saveCase}
-              >
-                <Save size={16} aria-hidden /> Save as case
-              </button>
+              {maySave && (
+                <button
+                  type="button"
+                  className="button"
+                  disabled={!savable || saving}
+                  onClick={saveCase}
+                >
+                  <Save size={16} aria-hidden /> Save as case
+                </button>
+              )}
             </div>
             <p className="hint">
-              Analyzing stores nothing. “Save as case” stores the text in the
-              local database for review
-              {language === "auto" && "; analyze first or choose a language"}.
+              Analyzing stores nothing.
+              {maySave &&
+                ` “Save as case” stores the text and its analysis for a reviewer${
+                  language === "auto"
+                    ? "; analyze first or choose a language"
+                    : ""
+                }.`}
             </p>
           </form>
         </Card>
@@ -150,7 +159,7 @@ export default function Analysis() {
             />
           )}
           {analysis.status === "done" && (
-            <AnalysisView result={analysis.result} />
+            <AnalysisView result={analysis.result} text={text} />
           )}
         </Card>
       </div>

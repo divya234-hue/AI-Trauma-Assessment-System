@@ -1,4 +1,5 @@
 import { api, useApi } from "../api.js";
+import { useAuth } from "../auth.jsx";
 import { Card, PageHeader } from "../components/ui.jsx";
 import { usePreferences } from "../preferences.jsx";
 
@@ -6,7 +7,12 @@ const SECTIONS = ["privacyDoNotEnter", "privacyStored", "privacyNotStored", "pri
 
 export default function Privacy() {
   const { t } = usePreferences();
-  const { data } = useApi(api.system);
+  // The retention setting is shown to signed-in people only.
+  const signedIn = useAuth().status === "in";
+  const { data } = useApi(
+    async () => (signedIn ? api.system() : null),
+    signedIn
+  );
 
   return (
     <div className="narrow stack">

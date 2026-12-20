@@ -126,6 +126,8 @@ export default function CheckIn() {
       const texts = await loadTexts(state, language);
       if (loadedLanguage.current === language) update(texts);
     });
+    // Only a language switch may load the texts again.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [language]);
 
   const items = [...state.questions, ...state.followUps];

@@ -1,0 +1,466 @@
+{
+  "dataset_label": "SYNTHETIC - fictional examples only",
+  "purpose": "Regression cases for spelling, negation and context in the phrase rules",
+  "limitations": "Written together with the rules, so passing them shows that the rules work as designed. It is not an accuracy figure for unseen text.",
+  "cases": [
+    {
+      "case_id": "CH-EN-001",
+      "language": "English",
+      "text": "I don't feel safe in this house.",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-002",
+      "language": "English",
+      "text": "I am not scared of him anymore.",
+      "evidence": [],
+      "negated": [
+        "fear"
+      ],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-003",
+      "language": "English",
+      "text": "I am not only scared, I am also alone.",
+      "evidence": [
+        "fear",
+        "isolation"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-004",
+      "language": "English",
+      "text": "I have never been so afraid in my life.",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-005",
+      "language": "English",
+      "text": "I can't stop feeling afraid at night.",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-006",
+      "language": "English",
+      "text": "I could not sleep, I was scared.",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-007",
+      "language": "English",
+      "text": "He walked away without a threat.",
+      "evidence": [],
+      "negated": [
+        "threat"
+      ],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-008",
+      "language": "English",
+      "text": "They threatend to burn the shop.",
+      "evidence": [
+        "threat"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-009",
+      "language": "English",
+      "text": "Plz help, I dont know what to do.",
+      "evidence": [
+        "urgent_request",
+        "helplessness"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-010",
+      "language": "English",
+      "text": "The following week we visited the museum.",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [
+        "threat"
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-011",
+      "language": "English",
+      "text": "I enjoy some alone time on Sunday.",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [
+        "isolation"
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-012",
+      "language": "English",
+      "text": "I had an upset stomach after lunch.",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [
+        "distress"
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-013",
+      "language": "English",
+      "text": "Can you help me with my homework?",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [
+        "urgent_request"
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-014",
+      "language": "English",
+      "text": "A man was following me near the station.",
+      "evidence": [
+        "threat"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-015",
+      "language": "English",
+      "text": "I feel trapped and there is no way out.",
+      "evidence": [
+        "helplessness"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-016",
+      "language": "English",
+      "text": "We had tea and watched the rain.",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-017",
+      "language": "English",
+      "text": "I'm afraid not, the shop is closed.",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [
+        "fear"
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-EN-018",
+      "language": "English",
+      "text": "I was scaaared when the door opened.",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-019",
+      "language": "Hindi",
+      "text": "मुझे बिल्कुल डर नहीं लगता।",
+      "evidence": [],
+      "negated": [
+        "fear"
+      ],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-020",
+      "language": "Hindi",
+      "text": "मुझे बहुत डर लग रहा है।",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-021",
+      "language": "Hindi",
+      "text": "मैं यहाँ सुरक्षित नहीं हूँ।",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-022",
+      "language": "Hindi",
+      "text": "वह रोज़ मेरा पीछा करता है और धमकी देता है।",
+      "evidence": [
+        "threat"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-023",
+      "language": "Hindi",
+      "text": "उसने कोई धमकी नहीं दी।",
+      "evidence": [],
+      "negated": [
+        "threat"
+      ],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-024",
+      "language": "Hindi",
+      "text": "मुझे मदद की ज़रूरत है।",
+      "evidence": [
+        "urgent_request"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-025",
+      "language": "Hindi",
+      "text": "मैं लाचार हूँ, समझ नहीं आ रहा क्या करूँ।",
+      "evidence": [
+        "helplessness"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-026",
+      "language": "Hindi",
+      "text": "मैं अकेली हूँ।",
+      "evidence": [
+        "isolation"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-027",
+      "language": "Hindi",
+      "text": "मैं नहीं गया, मुझे डर था।",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-028",
+      "language": "Hindi",
+      "text": "सर्दी से पीछा छुड़ाने के लिए काढ़ा पिया।",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [
+        "threat"
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-029",
+      "language": "Hindi",
+      "text": "आज मौसम बहुत अच्छा है।",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-030",
+      "language": "Hindi",
+      "text": "कृप्या मुझे एक वकील से मिलवा दीजिए।",
+      "evidence": [
+        "urgent_request"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-031",
+      "language": "Hinglish",
+      "text": "Mujhe bohot dar lg rha hai.",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-032",
+      "language": "Hinglish",
+      "text": "Mujhe darr nhi lagta.",
+      "evidence": [],
+      "negated": [
+        "fear"
+      ],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-033",
+      "language": "Hinglish",
+      "text": "Woh roz mera pichha karta hai.",
+      "evidence": [
+        "threat"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-034",
+      "language": "Hinglish",
+      "text": "Mere pas koi nhi h.",
+      "evidence": [
+        "isolation"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-035",
+      "language": "Hinglish",
+      "text": "Main yahan safe feel nahi karti.",
+      "evidence": [
+        "fear"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-036",
+      "language": "Hinglish",
+      "text": "Muje madat chahie.",
+      "evidence": [
+        "urgent_request"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-037",
+      "language": "Hinglish",
+      "text": "Mujhe samaj nhi aa rha kya karu.",
+      "evidence": [
+        "helplessness"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-038",
+      "language": "Hinglish",
+      "text": "Main scared nahi hoon.",
+      "evidence": [],
+      "negated": [
+        "fear"
+      ],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-039",
+      "language": "Hinglish",
+      "text": "Usne dhamkiyan di, main bahut pareshaan hoon.",
+      "evidence": [
+        "threat",
+        "distress"
+      ],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-040",
+      "language": "Hinglish",
+      "text": "Byaj dar kam ho gayi hai.",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [
+        "fear"
+      ],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-041",
+      "language": "Hinglish",
+      "text": "Kal hum bazaar jayenge.",
+      "evidence": [],
+      "negated": [],
+      "everyday_meaning": [],
+      "synthetic": true
+    },
+    {
+      "case_id": "CH-HI-042",
+      "language": "Hinglish",
+      "text": "Main bina darr ke bol sakti hoon.",
+      "evidence": [],
+      "negated": [
+        "fear"
+      ],
+      "everyday_meaning": [],
+      "synthetic": true
+    }
+  ]
+}

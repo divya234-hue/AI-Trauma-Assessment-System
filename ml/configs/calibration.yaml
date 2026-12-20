@@ -1,0 +1,19 @@
+# Probability calibration and abstention. See docs/ml-calibration.md.
+# Everything here is chosen on version 2 validation with scenario-grouped
+# cross-fitting. No test set is read while choosing.
+calibration_name: calibration-v1
+seed: 42
+folds: 5
+# The method with the lowest cross-fitted log loss wins; the first wins ties.
+methods: [none, temperature, platt]
+calibration_bins: 10
+# A prediction is marked "uncertain" when its calibrated probability is below the
+# smallest threshold that reaches this accuracy on validation.
+target_accuracy: 0.95
+minimum_coverage: 0.5
+thresholds: [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
+
+# For final evaluation only. See ml/training/prepare_test_v4.py.
+final_test:
+  dataset_path: ml/data/raw/synthetic_test_v4.csv
+  dataset_version: synthetic-test-v4

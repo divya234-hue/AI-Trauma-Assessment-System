@@ -1,0 +1,736 @@
+{
+  "data": "synthetic",
+  "dataset_version": "synthetic-test-v4",
+  "dataset_fingerprint": "2d0470fb416559d3",
+  "calibration_name": "calibration-v1",
+  "rows": 120,
+  "models": {
+    "baseline_v2": {
+      "metrics": {
+        "rows": 120,
+        "correct": 95,
+        "false_positives": 7,
+        "false_negatives": 18,
+        "accuracy": 0.7917,
+        "accuracy_low": 0.6923,
+        "accuracy_high": 0.8857,
+        "macro_f1": 0.7899,
+        "distress_precision": 0.8571,
+        "distress_recall": 0.7,
+        "roc_auc": 0.8972,
+        "mean_probability_distress_rows": 0.6807,
+        "mean_probability_other_rows": 0.1663,
+        "macro_precision": 0.8018,
+        "macro_recall": 0.7917,
+        "weighted_f1": 0.7899,
+        "per_class": {
+          "no_distress_indicator": {
+            "precision": 0.7465,
+            "recall": 0.8833,
+            "f1-score": 0.8092,
+            "support": 60.0
+          },
+          "distress_indicator": {
+            "precision": 0.8571,
+            "recall": 0.7,
+            "f1-score": 0.7706,
+            "support": 60.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "no_distress_indicator",
+            "distress_indicator"
+          ],
+          "counts": [
+            [
+              53,
+              7
+            ],
+            [
+              18,
+              42
+            ]
+          ]
+        }
+      },
+      "languages": {
+        "English": {
+          "rows": 40,
+          "correct": 33,
+          "false_positives": 1,
+          "false_negatives": 6,
+          "accuracy": 0.825,
+          "accuracy_low": 0.7073,
+          "accuracy_high": 0.9268,
+          "macro_f1": 0.8222,
+          "distress_precision": 0.9333,
+          "distress_recall": 0.7,
+          "roc_auc": 0.9125,
+          "mean_probability_distress_rows": 0.6758,
+          "mean_probability_other_rows": 0.1508
+        },
+        "Hindi": {
+          "rows": 40,
+          "correct": 33,
+          "false_positives": 1,
+          "false_negatives": 6,
+          "accuracy": 0.825,
+          "accuracy_low": 0.7143,
+          "accuracy_high": 0.9268,
+          "macro_f1": 0.8222,
+          "distress_precision": 0.9333,
+          "distress_recall": 0.7,
+          "roc_auc": 0.925,
+          "mean_probability_distress_rows": 0.6557,
+          "mean_probability_other_rows": 0.1318
+        },
+        "Hinglish": {
+          "rows": 40,
+          "correct": 29,
+          "false_positives": 5,
+          "false_negatives": 6,
+          "accuracy": 0.725,
+          "accuracy_low": 0.6053,
+          "accuracy_high": 0.8462,
+          "macro_f1": 0.7248,
+          "distress_precision": 0.7368,
+          "distress_recall": 0.7,
+          "roc_auc": 0.8675,
+          "mean_probability_distress_rows": 0.7106,
+          "mean_probability_other_rows": 0.2163
+        }
+      },
+      "subgroups": {
+        "category: Contrast pairs": {
+          "rows": 60,
+          "correct": 45,
+          "accuracy": 0.75
+        },
+        "category: Distress, no negation": {
+          "rows": 15,
+          "correct": 14,
+          "accuracy": 0.9333
+        },
+        "category: Distress, with negation": {
+          "rows": 15,
+          "correct": 9,
+          "accuracy": 0.6
+        },
+        "category: Everyday, no distress": {
+          "rows": 15,
+          "correct": 14,
+          "accuracy": 0.9333
+        },
+        "category: No distress, with negation": {
+          "rows": 15,
+          "correct": 13,
+          "accuracy": 0.8667
+        },
+        "distress, with negation": {
+          "rows": 18,
+          "correct": 9,
+          "accuracy": 0.5
+        },
+        "distress, with negation, English": {
+          "rows": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "distress, with negation, Hindi": {
+          "rows": 7,
+          "correct": 3,
+          "accuracy": 0.4286
+        },
+        "distress, with negation, Hinglish": {
+          "rows": 7,
+          "correct": 3,
+          "accuracy": 0.4286
+        },
+        "distress, without negation": {
+          "rows": 42,
+          "correct": 33,
+          "accuracy": 0.7857
+        },
+        "distress, without negation, English": {
+          "rows": 16,
+          "correct": 11,
+          "accuracy": 0.6875
+        },
+        "distress, without negation, Hindi": {
+          "rows": 13,
+          "correct": 11,
+          "accuracy": 0.8462
+        },
+        "distress, without negation, Hinglish": {
+          "rows": 13,
+          "correct": 11,
+          "accuracy": 0.8462
+        },
+        "no distress, with negation": {
+          "rows": 17,
+          "correct": 15,
+          "accuracy": 0.8824
+        },
+        "no distress, with negation, English": {
+          "rows": 5,
+          "correct": 5,
+          "accuracy": 1
+        },
+        "no distress, with negation, Hindi": {
+          "rows": 6,
+          "correct": 5,
+          "accuracy": 0.8333
+        },
+        "no distress, with negation, Hinglish": {
+          "rows": 6,
+          "correct": 5,
+          "accuracy": 0.8333
+        },
+        "no distress, without negation": {
+          "rows": 43,
+          "correct": 38,
+          "accuracy": 0.8837
+        },
+        "no distress, without negation, English": {
+          "rows": 15,
+          "correct": 14,
+          "accuracy": 0.9333
+        },
+        "no distress, without negation, Hindi": {
+          "rows": 14,
+          "correct": 14,
+          "accuracy": 1
+        },
+        "no distress, without negation, Hinglish": {
+          "rows": 14,
+          "correct": 10,
+          "accuracy": 0.7143
+        }
+      },
+      "contrast_pairs": {
+        "pairs": 30,
+        "both_correct": 15,
+        "same_label_for_both": 15
+      },
+      "calibration": {
+        "method": "platt",
+        "accuracy_before": 0.8083,
+        "before": {
+          "log_loss": 0.4025,
+          "brier_score": 0.1324,
+          "expected_calibration_error": 0.0508
+        },
+        "after": {
+          "log_loss": 0.4255,
+          "brier_score": 0.1351,
+          "expected_calibration_error": 0.075
+        },
+        "reliability_before": [
+          {
+            "from": 0.5,
+            "to": 0.55,
+            "rows": 4,
+            "mean_confidence": 0.5185,
+            "accuracy": 0.5
+          },
+          {
+            "from": 0.55,
+            "to": 0.6,
+            "rows": 3,
+            "mean_confidence": 0.557,
+            "accuracy": 0.6667
+          },
+          {
+            "from": 0.6,
+            "to": 0.65,
+            "rows": 8,
+            "mean_confidence": 0.612,
+            "accuracy": 0.625
+          },
+          {
+            "from": 0.65,
+            "to": 0.7,
+            "rows": 6,
+            "mean_confidence": 0.6623,
+            "accuracy": 0.5
+          },
+          {
+            "from": 0.7,
+            "to": 0.75,
+            "rows": 7,
+            "mean_confidence": 0.7267,
+            "accuracy": 0.7143
+          },
+          {
+            "from": 0.75,
+            "to": 0.8,
+            "rows": 11,
+            "mean_confidence": 0.7695,
+            "accuracy": 0.6364
+          },
+          {
+            "from": 0.8,
+            "to": 0.85,
+            "rows": 11,
+            "mean_confidence": 0.8201,
+            "accuracy": 0.6364
+          },
+          {
+            "from": 0.85,
+            "to": 0.9,
+            "rows": 9,
+            "mean_confidence": 0.8801,
+            "accuracy": 0.7778
+          },
+          {
+            "from": 0.9,
+            "to": 0.95,
+            "rows": 14,
+            "mean_confidence": 0.9284,
+            "accuracy": 0.9286
+          },
+          {
+            "from": 0.95,
+            "to": 1.0,
+            "rows": 47,
+            "mean_confidence": 0.9813,
+            "accuracy": 0.9787
+          }
+        ],
+        "reliability_after": [
+          {
+            "from": 0.5,
+            "to": 0.55,
+            "rows": 7,
+            "mean_confidence": 0.5263,
+            "accuracy": 0.5714
+          },
+          {
+            "from": 0.55,
+            "to": 0.6,
+            "rows": 9,
+            "mean_confidence": 0.5788,
+            "accuracy": 0.3333
+          },
+          {
+            "from": 0.6,
+            "to": 0.65,
+            "rows": 5,
+            "mean_confidence": 0.6302,
+            "accuracy": 0.6
+          },
+          {
+            "from": 0.65,
+            "to": 0.7,
+            "rows": 6,
+            "mean_confidence": 0.6734,
+            "accuracy": 0.5
+          },
+          {
+            "from": 0.7,
+            "to": 0.75,
+            "rows": 3,
+            "mean_confidence": 0.7255,
+            "accuracy": 0.6667
+          },
+          {
+            "from": 0.75,
+            "to": 0.8,
+            "rows": 7,
+            "mean_confidence": 0.7685,
+            "accuracy": 0.5714
+          },
+          {
+            "from": 0.8,
+            "to": 0.85,
+            "rows": 7,
+            "mean_confidence": 0.8395,
+            "accuracy": 0.8571
+          },
+          {
+            "from": 0.85,
+            "to": 0.9,
+            "rows": 15,
+            "mean_confidence": 0.877,
+            "accuracy": 0.9333
+          },
+          {
+            "from": 0.9,
+            "to": 0.95,
+            "rows": 19,
+            "mean_confidence": 0.93,
+            "accuracy": 0.7895
+          },
+          {
+            "from": 0.95,
+            "to": 1.0,
+            "rows": 42,
+            "mean_confidence": 0.9784,
+            "accuracy": 0.9762
+          }
+        ]
+      },
+      "abstention": {
+        "All": {
+          "threshold": 0.8,
+          "kept_rows": 83,
+          "coverage": 0.6917,
+          "accuracy_when_kept": 0.9157,
+          "accuracy_when_uncertain": 0.5135
+        },
+        "English": {
+          "threshold": 0.8,
+          "kept_rows": 27,
+          "coverage": 0.675,
+          "accuracy_when_kept": 0.8889,
+          "accuracy_when_uncertain": 0.6923
+        },
+        "Hindi": {
+          "threshold": 0.8,
+          "kept_rows": 28,
+          "coverage": 0.7,
+          "accuracy_when_kept": 0.9286,
+          "accuracy_when_uncertain": 0.5833
+        },
+        "Hinglish": {
+          "threshold": 0.8,
+          "kept_rows": 28,
+          "coverage": 0.7,
+          "accuracy_when_kept": 0.9286,
+          "accuracy_when_uncertain": 0.25
+        }
+      }
+    },
+    "transformer": {
+      "metrics": {
+        "rows": 120,
+        "correct": 106,
+        "false_positives": 4,
+        "false_negatives": 10,
+        "accuracy": 0.8833,
+        "accuracy_low": 0.8083,
+        "accuracy_high": 0.9481,
+        "macro_f1": 0.883,
+        "distress_precision": 0.9259,
+        "distress_recall": 0.8333,
+        "roc_auc": 0.9536,
+        "mean_probability_distress_rows": 0.7934,
+        "mean_probability_other_rows": 0.1165,
+        "macro_precision": 0.8872,
+        "macro_recall": 0.8833,
+        "weighted_f1": 0.883,
+        "per_class": {
+          "no_distress_indicator": {
+            "precision": 0.8485,
+            "recall": 0.9333,
+            "f1-score": 0.8889,
+            "support": 60.0
+          },
+          "distress_indicator": {
+            "precision": 0.9259,
+            "recall": 0.8333,
+            "f1-score": 0.8772,
+            "support": 60.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "no_distress_indicator",
+            "distress_indicator"
+          ],
+          "counts": [
+            [
+              56,
+              4
+            ],
+            [
+              10,
+              50
+            ]
+          ]
+        }
+      },
+      "languages": {
+        "English": {
+          "rows": 40,
+          "correct": 35,
+          "false_positives": 1,
+          "false_negatives": 4,
+          "accuracy": 0.875,
+          "accuracy_low": 0.7632,
+          "accuracy_high": 0.9706,
+          "macro_f1": 0.8743,
+          "distress_precision": 0.9412,
+          "distress_recall": 0.8,
+          "roc_auc": 0.9475,
+          "mean_probability_distress_rows": 0.7609,
+          "mean_probability_other_rows": 0.1024
+        },
+        "Hindi": {
+          "rows": 40,
+          "correct": 37,
+          "false_positives": 0,
+          "false_negatives": 3,
+          "accuracy": 0.925,
+          "accuracy_low": 0.8421,
+          "accuracy_high": 1,
+          "macro_f1": 0.9246,
+          "distress_precision": 1.0,
+          "distress_recall": 0.85,
+          "roc_auc": 0.9975,
+          "mean_probability_distress_rows": 0.8092,
+          "mean_probability_other_rows": 0.0582
+        },
+        "Hinglish": {
+          "rows": 40,
+          "correct": 34,
+          "false_positives": 3,
+          "false_negatives": 3,
+          "accuracy": 0.85,
+          "accuracy_low": 0.7368,
+          "accuracy_high": 0.95,
+          "macro_f1": 0.85,
+          "distress_precision": 0.85,
+          "distress_recall": 0.85,
+          "roc_auc": 0.9225,
+          "mean_probability_distress_rows": 0.81,
+          "mean_probability_other_rows": 0.1889
+        }
+      },
+      "subgroups": {
+        "category: Contrast pairs": {
+          "rows": 60,
+          "correct": 53,
+          "accuracy": 0.8833
+        },
+        "category: Distress, no negation": {
+          "rows": 15,
+          "correct": 14,
+          "accuracy": 0.9333
+        },
+        "category: Distress, with negation": {
+          "rows": 15,
+          "correct": 11,
+          "accuracy": 0.7333
+        },
+        "category: Everyday, no distress": {
+          "rows": 15,
+          "correct": 15,
+          "accuracy": 1
+        },
+        "category: No distress, with negation": {
+          "rows": 15,
+          "correct": 13,
+          "accuracy": 0.8667
+        },
+        "distress, with negation": {
+          "rows": 18,
+          "correct": 14,
+          "accuracy": 0.7778
+        },
+        "distress, with negation, English": {
+          "rows": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "distress, with negation, Hindi": {
+          "rows": 7,
+          "correct": 6,
+          "accuracy": 0.8571
+        },
+        "distress, with negation, Hinglish": {
+          "rows": 7,
+          "correct": 6,
+          "accuracy": 0.8571
+        },
+        "distress, without negation": {
+          "rows": 42,
+          "correct": 36,
+          "accuracy": 0.8571
+        },
+        "distress, without negation, English": {
+          "rows": 16,
+          "correct": 14,
+          "accuracy": 0.875
+        },
+        "distress, without negation, Hindi": {
+          "rows": 13,
+          "correct": 11,
+          "accuracy": 0.8462
+        },
+        "distress, without negation, Hinglish": {
+          "rows": 13,
+          "correct": 11,
+          "accuracy": 0.8462
+        },
+        "no distress, with negation": {
+          "rows": 17,
+          "correct": 15,
+          "accuracy": 0.8824
+        },
+        "no distress, with negation, English": {
+          "rows": 5,
+          "correct": 5,
+          "accuracy": 1
+        },
+        "no distress, with negation, Hindi": {
+          "rows": 6,
+          "correct": 6,
+          "accuracy": 1
+        },
+        "no distress, with negation, Hinglish": {
+          "rows": 6,
+          "correct": 4,
+          "accuracy": 0.6667
+        },
+        "no distress, without negation": {
+          "rows": 43,
+          "correct": 41,
+          "accuracy": 0.9535
+        },
+        "no distress, without negation, English": {
+          "rows": 15,
+          "correct": 14,
+          "accuracy": 0.9333
+        },
+        "no distress, without negation, Hindi": {
+          "rows": 14,
+          "correct": 14,
+          "accuracy": 1
+        },
+        "no distress, without negation, Hinglish": {
+          "rows": 14,
+          "correct": 13,
+          "accuracy": 0.9286
+        }
+      },
+      "contrast_pairs": {
+        "pairs": 30,
+        "both_correct": 23,
+        "same_label_for_both": 7
+      },
+      "calibration": {
+        "method": "temperature",
+        "accuracy_before": 0.8833,
+        "before": {
+          "log_loss": 0.3507,
+          "brier_score": 0.1001,
+          "expected_calibration_error": 0.0785
+        },
+        "after": {
+          "log_loss": 0.3585,
+          "brier_score": 0.1023,
+          "expected_calibration_error": 0.0579
+        },
+        "reliability_before": [
+          {
+            "from": 0.6,
+            "to": 0.65,
+            "rows": 1,
+            "mean_confidence": 0.6041,
+            "accuracy": 1.0
+          },
+          {
+            "from": 0.7,
+            "to": 0.75,
+            "rows": 2,
+            "mean_confidence": 0.729,
+            "accuracy": 0.0
+          },
+          {
+            "from": 0.75,
+            "to": 0.8,
+            "rows": 2,
+            "mean_confidence": 0.773,
+            "accuracy": 0.5
+          },
+          {
+            "from": 0.8,
+            "to": 0.85,
+            "rows": 8,
+            "mean_confidence": 0.825,
+            "accuracy": 0.75
+          },
+          {
+            "from": 0.85,
+            "to": 0.9,
+            "rows": 107,
+            "mean_confidence": 0.8559,
+            "accuracy": 0.9159
+          }
+        ],
+        "reliability_after": [
+          {
+            "from": 0.65,
+            "to": 0.7,
+            "rows": 1,
+            "mean_confidence": 0.6602,
+            "accuracy": 1.0
+          },
+          {
+            "from": 0.8,
+            "to": 0.85,
+            "rows": 2,
+            "mean_confidence": 0.8256,
+            "accuracy": 0.0
+          },
+          {
+            "from": 0.85,
+            "to": 0.9,
+            "rows": 2,
+            "mean_confidence": 0.872,
+            "accuracy": 0.5
+          },
+          {
+            "from": 0.9,
+            "to": 0.95,
+            "rows": 115,
+            "mean_confidence": 0.941,
+            "accuracy": 0.9043
+          }
+        ]
+      },
+      "abstention": {
+        "All": {
+          "threshold": 0.9,
+          "kept_rows": 115,
+          "coverage": 0.9583,
+          "accuracy_when_kept": 0.9043,
+          "accuracy_when_uncertain": 0.4
+        },
+        "English": {
+          "threshold": 0.9,
+          "kept_rows": 37,
+          "coverage": 0.925,
+          "accuracy_when_kept": 0.9189,
+          "accuracy_when_uncertain": 0.3333
+        },
+        "Hindi": {
+          "threshold": 0.9,
+          "kept_rows": 40,
+          "coverage": 1.0,
+          "accuracy_when_kept": 0.925,
+          "accuracy_when_uncertain": null
+        },
+        "Hinglish": {
+          "threshold": 0.9,
+          "kept_rows": 38,
+          "coverage": 0.95,
+          "accuracy_when_kept": 0.8684,
+          "accuracy_when_uncertain": 0.5
+        }
+      }
+    }
+  },
+  "comparison": {
+    "rows": 120,
+    "both_correct": 90,
+    "only_first_correct": 5,
+    "only_second_correct": 16,
+    "both_wrong": 9,
+    "accuracy_difference": 0.0917,
+    "difference_low": 0,
+    "difference_high": 0.1951
+  }
+}

@@ -60,6 +60,7 @@ export default function Cases() {
     }, 250);
     return () => clearTimeout(timer);
     // `params` restarts the timer, so it cannot undo a filter just chosen.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [search, params]);
 
   // Deleting cases or an old link can leave the address past the last page.
@@ -68,6 +69,8 @@ export default function Cases() {
     if (!data || data.page !== page) return;
     const lastPage = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
     if (page > lastPage) update("page", String(lastPage));
+    // `update` changes on every render and only writes the address.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [cases.data, page]);
 
   const filtered = FILTERS.some((name) => get(name));

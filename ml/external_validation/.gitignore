@@ -1,0 +1,6 @@
+# Sentences from other people stay out of Git until someone has checked that they
+# hold no personal information. Reports contain sample IDs, never sentences.
+raw/*
+annotations/*
+processed/*
+!.gitkeep

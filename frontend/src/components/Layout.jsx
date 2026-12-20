@@ -2,49 +2,53 @@ import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import {
   AudioLines,
+  BrainCircuit,
   ChartColumn,
   ClipboardCheck,
   FolderSearch,
   HeartHandshake,
-  Languages,
   LayoutDashboard,
   LifeBuoy,
+  LogOut,
   Menu,
   MessageCircleHeart,
-  Moon,
   ScanText,
   Settings,
-  Sun,
+  Users,
   X,
 } from "lucide-react";
 
+import { errorMessage } from "../api.js";
+import { ROLES, useAuth } from "../auth.jsx";
 import { usePreferences } from "../preferences.jsx";
+import { useToast } from "../toast.jsx";
 import ErrorBoundary from "./ErrorBoundary.jsx";
+import PreferenceButtons from "./PreferenceButtons.jsx";
 import { Skeleton } from "./ui.jsx";
 
+const EVERYONE = Object.keys(ROLES);
+// The last value lists the roles that can use the page; null means no account
+// is needed. The server checks every request again.
 const NAVIGATION = [
-  ["/", "overview", LayoutDashboard],
-  ["/cases", "cases", FolderSearch],
-  ["/analysis", "analysis", ScanText],
-  ["/reviews", "reviews", ClipboardCheck],
-  ["/audio", "audio", AudioLines],
-  ["/analytics", "analytics", ChartColumn],
-  ["/check-in", "checkIn", MessageCircleHeart],
-  ["/support", "support", LifeBuoy],
-  ["/settings", "settings", Settings],
+  ["/", "overview", LayoutDashboard, EVERYONE],
+  ["/cases", "cases", FolderSearch, EVERYONE],
+  ["/analysis", "analysis", ScanText, EVERYONE],
+  ["/reviews", "reviews", ClipboardCheck, ["administrator", "reviewer"]],
+  ["/audio", "audio", AudioLines, ["administrator", "operator"]],
+  ["/analytics", "analytics", ChartColumn, EVERYONE],
+  ["/models", "models", BrainCircuit, EVERYONE],
+  ["/check-in", "checkIn", MessageCircleHeart, EVERYONE],
+  ["/support", "support", LifeBuoy, null],
+  ["/team", "team", Users, ["administrator"]],
+  ["/settings", "settings", Settings, EVERYONE],
 ];
 
-function isDark(theme) {
-  return theme === "system"
-    ? window.matchMedia("(prefers-color-scheme: dark)").matches
-    : theme === "dark";
-}
-
 export default function Layout() {
-  const { language, theme, t, setPreference } = usePreferences();
+  const { language, t } = usePreferences();
+  const { user, signOut } = useAuth();
+  const toast = useToast();
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
-  const dark = isDark(theme);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -57,6 +61,18 @@ export default function Layout() {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [menuOpen]);
+
+  const visible = NAVIGATION.filter(
+    ([, , , roles]) => !roles || roles.includes(user?.role)
+  );
+
+  async function leave() {
+    try {
+      await signOut();
+    } catch (error) {
+      toast(errorMessage(error, language), "error");
+    }
+  }
 
   return (
     <div className="layout">
@@ -82,7 +98,7 @@ export default function Layout() {
           </button>
         </div>
         <nav aria-label="Main">
-          {NAVIGATION.map(([path, key, Icon]) => (
+          {visible.map(([path, key, Icon]) => (
             <NavLink key={path} to={path} end={path === "/"}>
               <Icon size={18} aria-hidden /> {t(key)}
             </NavLink>
@@ -90,6 +106,8 @@ export default function Layout() {
         </nav>
       </aside>
       {menuOpen && (
+        // A shortcut for the mouse; the close button and Escape do the same.
+        // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
         <div className="backdrop" onClick={() => setMenuOpen(false)} />
       )}
 
@@ -105,22 +123,22 @@ export default function Layout() {
           </button>
           <span className="badge synthetic">{t("syntheticOnly")}</span>
           <div className="topbar-end">
-            <button
-              className="button ghost"
-              onClick={() =>
-                setPreference("language", language === "en" ? "hi" : "en")
-              }
-            >
-              <Languages size={16} aria-hidden />
-              {language === "en" ? "हिन्दी" : "English"}
-            </button>
-            <button
-              className="icon-button"
-              onClick={() => setPreference("theme", dark ? "light" : "dark")}
-              aria-label={t(dark ? "useLight" : "useDark")}
-            >
-              {dark ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
+            {user ? (
+              <>
+                <span className="who">
+                  {user.display_name}
+                  <small>{ROLES[user.role].label}</small>
+                </span>
+                <button className="button" onClick={leave}>
+                  <LogOut size={16} aria-hidden /> {t("signOut")}
+                </button>
+              </>
+            ) : (
+              <Link className="button primary" to="/">
+                {t("signIn")}
+              </Link>
+            )}
+            <PreferenceButtons />
           </div>
         </header>
 

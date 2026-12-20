@@ -1,10 +1,11 @@
-"""Keys, backups, restore and retention for the local Sahaara database.
+"""Keys, backups, restore, retention and passwords for the local Sahaara database.
 
 Run from the project root, with the backend stopped for `restore` and
 `rotate-key`:  python scripts/manage_database.py --help
 """
 
 import argparse
+import getpass
 import os
 import sys
 from pathlib import Path
@@ -14,6 +15,7 @@ from dotenv import set_key
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
+from pydantic import TypeAdapter, ValidationError  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from backend.app.config import DATABASE_PATH, ENV_FILE  # noqa: E402
@@ -32,6 +34,11 @@ from backend.app.security.encryption import (  # noqa: E402
     KeyConfigurationError,
     generate_key,
     get_keyring,
+)
+from backend.app.schemas.user import NewPassword  # noqa: E402
+from backend.app.services.auth_service import (  # noqa: E402
+    AccountError,
+    reset_password,
 )
 from backend.app.services.deletion_service import purge_expired  # noqa: E402
 
@@ -132,6 +139,20 @@ def prune_backups_command(arguments: argparse.Namespace) -> None:
         print(f"Deleted {path.name}")
 
 
+def reset_password_command(arguments: argparse.Namespace) -> None:
+    password = getpass.getpass("New password: ")
+    if getpass.getpass("Repeat it: ") != password:
+        raise AccountError("The two passwords differ. Nothing was changed.")
+    try:
+        TypeAdapter(NewPassword).validate_python(password)
+    except ValidationError as error:
+        # The full error would print the password.
+        raise AccountError(error.errors()[0]["msg"]) from None
+    with Session(engine) as session:
+        reset_password(session, arguments.username, password)
+    print("The password was changed and that account was signed out everywhere.")
+
+
 def _count(minimum: int):
     def parse(value: str) -> int:
         number = int(value)
@@ -164,10 +185,18 @@ def main() -> int:
     prune = add("prune-backups", prune_backups_command, "Delete all but the newest backups")
     prune.add_argument("--keep", type=_count(0), required=True)
 
+    reset = add("reset-password", reset_password_command, "Set a forgotten password")
+    reset.add_argument("username")
+
     arguments = parser.parse_args()
     try:
         arguments.handler(arguments)
-    except (backup.BackupError, DecryptionError, KeyConfigurationError) as error:
+    except (
+        AccountError,
+        backup.BackupError,
+        DecryptionError,
+        KeyConfigurationError,
+    ) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
     return 0

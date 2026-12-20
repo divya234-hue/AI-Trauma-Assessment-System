@@ -28,10 +28,17 @@ const PATHWAYS = [
   "emergency",
 ];
 
+const DECISIONS = {
+  confirmed: "Reviewer agrees",
+  rejected: "Reviewer disagrees",
+  added: "Added by reviewer",
+};
+
 function CorrectionPanel({ detail, indicatorNames, run, busy }) {
   const [reason, setReason] = useState("");
   const [missed, setMissed] = useState("");
-  const editable = detail.review.status === "in_review";
+  const editable =
+    detail.permissions.review && detail.review.status === "in_review";
   const detected = Object.keys(
     detail.latest_assessment?.result.indicators ?? {}
   );
@@ -51,15 +58,19 @@ function CorrectionPanel({ detail, indicatorNames, run, busy }) {
 
   return (
     <>
-      <h3>Your corrections</h3>
+      <h3>Corrections to the AI output</h3>
       {detail.review.corrections.length === 0 && (
         <p className="hint">No corrections recorded.</p>
       )}
       <ul>
         {detail.review.corrections.map((item) => (
           <li key={item.indicator}>
-            <strong>{humanize(item.indicator)}</strong>: {item.decision} by
-            reviewer{item.reason && ` (${item.reason})`}
+            <strong>{humanize(item.indicator)}</strong>:{" "}
+            {DECISIONS[item.decision].toLowerCase()}
+            {item.reason && `, “${item.reason}”`}
+            <small className="block">
+              {item.author ?? "Unknown person"}, {formatDateTime(item.updated_at)}
+            </small>
           </li>
         ))}
       </ul>
@@ -80,17 +91,17 @@ function CorrectionPanel({ detail, indicatorNames, run, busy }) {
                   className="button small"
                   disabled={busy}
                   onClick={() => correct(name, "confirmed")}
-                  aria-label={`Confirm ${humanize(name)}`}
+                  aria-label={`Agree with ${humanize(name)}`}
                 >
-                  <Check size={14} aria-hidden /> Confirm
+                  <Check size={14} aria-hidden /> Agree
                 </button>
                 <button
                   className="button small"
                   disabled={busy}
                   onClick={() => correct(name, "rejected")}
-                  aria-label={`Reject ${humanize(name)}`}
+                  aria-label={`Disagree with ${humanize(name)}`}
                 >
-                  <X size={14} aria-hidden /> Reject
+                  <X size={14} aria-hidden /> Disagree
                 </button>
               </span>
             </div>
@@ -128,7 +139,8 @@ function ReviewPanel({ detail, indicatorNames, run, busy }) {
   const [conclusion, setConclusion] = useState(review.conclusion);
   const [pathways, setPathways] = useState(review.support_pathways);
   const [note, setNote] = useState("");
-  const editable = review.status === "in_review";
+  const mayReview = detail.permissions.review;
+  const editable = mayReview && review.status === "in_review";
 
   const update = (data, message) =>
     run(() => api.updateReview(detail.case_id, data), message);
@@ -141,7 +153,16 @@ function ReviewPanel({ detail, indicatorNames, run, busy }) {
       actions={<StatusBadge status={review.status} />}
       className="human"
     >
-      {!editable && (
+      {!mayReview && (
+        <p className="hint">Only a reviewer can change this part.</p>
+      )}
+      {mayReview && review.status === "pending" && (
+        <p className="hint">
+          Read the case text and form your own view before you compare it with
+          the AI output.
+        </p>
+      )}
+      {mayReview && !editable && (
         <button
           className="button primary"
           disabled={busy}
@@ -158,7 +179,7 @@ function ReviewPanel({ detail, indicatorNames, run, busy }) {
         busy={busy}
       />
 
-      <h3>Your conclusion</h3>
+      <h3>Human conclusion</h3>
       {editable ? (
         <>
           <Field
@@ -234,7 +255,8 @@ function ReviewPanel({ detail, indicatorNames, run, busy }) {
           )}
           {review.completed_at && (
             <p className="hint">
-              Completed {formatDateTime(review.completed_at)}
+              Completed by {review.reviewer ?? "an unknown person"},{" "}
+              {formatDateTime(review.completed_at)}
             </p>
           )}
         </>
@@ -245,36 +267,44 @@ function ReviewPanel({ detail, indicatorNames, run, busy }) {
       <ul>
         {review.notes.map((item) => (
           <li key={item.id}>
-            {item.text} <small>{formatDateTime(item.created_at)}</small>
+            {item.text}
+            <small className="block">
+              {item.author ?? "Unknown person"}, {formatDateTime(item.created_at)}
+            </small>
           </li>
         ))}
       </ul>
-      <form
-        className="inline-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          run(() => api.addNote(detail.case_id, note), "Note added").then(
-            (saved) => saved && setNote("")
-          );
-        }}
-      >
-        <Field label="Add a note">
-          <input
-            value={note}
-            maxLength={2000}
-            onChange={(event) => setNote(event.target.value)}
-          />
-        </Field>
-        <button className="button" disabled={busy || !note.trim()}>
-          Add note
-        </button>
-      </form>
-      <p className="hint">
-        This prototype has no login, so entries show a time but not who wrote
-        them.
-      </p>
+      {mayReview && (
+        <form
+          className="inline-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            run(() => api.addNote(detail.case_id, note), "Note added").then(
+              (saved) => saved && setNote("")
+            );
+          }}
+        >
+          <Field label="Add a note">
+            <input
+              value={note}
+              maxLength={2000}
+              onChange={(event) => setNote(event.target.value)}
+            />
+          </Field>
+          <button className="button" disabled={busy || !note.trim()}>
+            Add note
+          </button>
+        </form>
+      )}
     </Card>
   );
+}
+
+function DecisionBadge({ review, indicator }) {
+  const correction = review.corrections.find((item) => item.indicator === indicator);
+  if (!correction) return null;
+  const tone = correction.decision === "rejected" ? "further_review" : "reviewed";
+  return <span className={`badge ${tone}`}>{DECISIONS[correction.decision]}</span>;
 }
 
 function DeleteCaseDialog({ detail, onClose }) {
@@ -350,20 +380,24 @@ export default function CaseDetail() {
               <div>
                 <h1>{detail.case_id}</h1>
                 <p>
-                  {detail.language} · {SOURCE_LABELS[detail.source]} ·{" "}
-                  {detail.data_label} data · added{" "}
-                  {formatDateTime(detail.created_at)}
+                  {detail.language}, {detail.data_label} data.{" "}
+                  {detail.submitted_by
+                    ? `Added by ${detail.submitted_by}`
+                    : SOURCE_LABELS[detail.source]}
+                  , {formatDateTime(detail.created_at)}
                 </p>
               </div>
               <div className="actions">
                 <StatusBadge status={detail.review_status} />
-                <button
-                  className="button"
-                  disabled={busy}
-                  onClick={() => setDeleting(true)}
-                >
-                  <Trash2 size={16} aria-hidden /> Delete case
-                </button>
+                {detail.permissions.delete && (
+                  <button
+                    className="button"
+                    disabled={busy}
+                    onClick={() => setDeleting(true)}
+                  >
+                    <Trash2 size={16} aria-hidden /> Delete case
+                  </button>
+                )}
               </div>
             </div>
             {deleting && (
@@ -388,24 +422,32 @@ export default function CaseDetail() {
                       : "Not run yet"
                   }
                   actions={
-                    <button
-                      className={`button ${detail.latest_assessment ? "" : "primary"}`}
-                      disabled={busy}
-                      onClick={() =>
-                        run(() => api.assessCase(caseId), "Analysis saved")
-                      }
-                    >
-                      {detail.latest_assessment ? (
-                        <RefreshCw size={16} aria-hidden />
-                      ) : (
-                        <ScanText size={16} aria-hidden />
-                      )}
-                      {detail.latest_assessment ? "Run again" : "Run analysis"}
-                    </button>
+                    detail.permissions.analyze && (
+                      <button
+                        className={`button ${detail.latest_assessment ? "" : "primary"}`}
+                        disabled={busy}
+                        onClick={() =>
+                          run(() => api.assessCase(caseId), "Analysis saved")
+                        }
+                      >
+                        {detail.latest_assessment ? (
+                          <RefreshCw size={16} aria-hidden />
+                        ) : (
+                          <ScanText size={16} aria-hidden />
+                        )}
+                        {detail.latest_assessment ? "Run again" : "Run analysis"}
+                      </button>
+                    )
                   }
                 >
                   {detail.latest_assessment ? (
-                    <AnalysisView result={detail.latest_assessment.result} />
+                    <AnalysisView
+                      result={detail.latest_assessment.result}
+                      text={detail.text}
+                      actions={(name) => (
+                        <DecisionBadge review={detail.review} indicator={name} />
+                      )}
+                    />
                   ) : (
                     <EmptyState title="No analysis yet">
                       Run the rule-based analysis to see possible indicators

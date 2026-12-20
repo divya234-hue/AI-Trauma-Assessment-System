@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from alembic import command
+from accounts import sign_in_administrator
 from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event, func, select, text, update
@@ -33,7 +34,14 @@ from backend.app.database.encrypted_columns import (
 )
 from backend.app.database.init_db import init_db
 from backend.app.main import app
-from backend.app.models import AuditEvent, Case, Review, ReviewNote, Transcription
+from backend.app.models import (
+    Assessment,
+    AuditEvent,
+    Case,
+    Review,
+    ReviewNote,
+    Transcription,
+)
 from backend.app.models.case import utc_now
 from backend.app.security import encryption
 from backend.app.security.encryption import (
@@ -196,7 +204,7 @@ class MigrationTests(FileDatabaseTestCase):
         self.assertEqual(self.rows("SELECT * FROM cases"), before)
         self.assertEqual(self.rows("SELECT * FROM alembic_version"), [("0001",)])
         self.start()
-        self.assertEqual(self.rows("SELECT * FROM alembic_version"), [("0002",)])
+        self.assertEqual(self.rows("SELECT * FROM alembic_version"), [("0003",)])
 
     def test_backup_can_undo_the_migration(self) -> None:
         self.create_unencrypted_database()
@@ -378,6 +386,7 @@ class APITestCase(FileDatabaseTestCase):
         self.client = TestClient(
             app, base_url="http://localhost", raise_server_exceptions=False
         )
+        sign_in_administrator(self.client)
 
 
 class DeletionTests(APITestCase):
@@ -473,13 +482,33 @@ class DeletionTests(APITestCase):
         )
         self.assertEqual(preflight.status_code, 200)
 
-    def test_anyone_on_this_computer_can_delete_because_there_is_no_login(self) -> None:
-        """Records today's assumption, so adding accounts must revisit it."""
-        system = self.client.get(f"{API}/system").json()
-        self.assertEqual(system["authentication"], "not_implemented")
-        self.assertEqual(
-            self.client.delete(f"{API}/cases/SYN-EN-002").status_code, 200
-        )
+    def test_deleting_needs_a_signed_in_administrator(self) -> None:
+        """Operators and reviewers are covered in test_accounts."""
+        sample = f"{API}/cases/SYN-EN-002"
+        stranger = TestClient(app, base_url="http://localhost")
+        self.assertEqual(stranger.delete(sample).status_code, 401)
+        self.assertEqual(self.client.delete(sample).status_code, 200)
+
+    def test_version_1_analysis_results_still_open(self) -> None:
+        """Results saved by the first engine lack positions and statuses."""
+        self.client.post(f"{API}/cases/SYN-EN-001/assessments")
+        with Session(self.engine) as session:
+            saved = session.scalar(select(Assessment))
+            old = {**saved.result, "engine_version": "1.0.0"}
+            old["evidence"] = [
+                {
+                    key: item[key]
+                    for key in ("indicator", "phrase", "sentence", "possibly_negated")
+                }
+                for item in old["evidence"]
+            ]
+            saved.result = old
+            session.commit()
+        response = self.client.get(f"{API}/cases/SYN-EN-001")
+        self.assertEqual(response.status_code, 200)
+        result = response.json()["latest_assessment"]["result"]
+        self.assertEqual(result["engine_version"], "1.0.0")
+        self.assertNotIn("status", result["evidence"][0])
 
     def test_transcript_is_deleted_with_its_correction(self) -> None:
         with Session(self.engine) as session:

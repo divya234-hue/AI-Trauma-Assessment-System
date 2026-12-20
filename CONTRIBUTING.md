@@ -20,6 +20,7 @@ Follow [Getting started](README.md#getting-started), then read the [ethical guid
 | What | Also do this |
 |---|---|
 | Keywords or analysis rules | Raise `ENGINE_VERSION` and run `scripts/evaluate_indicators.py` |
+| A trained model | Use a new test set, then rebuild the [registry](docs/ml-calibration.md#tracking-experiments) |
 | A database model | Add a migration; see [Architecture](docs/architecture.md#database) |
 | Hindi text | Update the [translation review](docs/translation-review.md) |
 | An endpoint | Update the [API documentation](docs/api-documentation.md) |
@@ -39,7 +40,7 @@ Screenshots in `docs/screenshots/` must come from the running app and show ficti
    .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app
    ```
 
-2. Start the frontend and open it in a window 1280 pixels wide, in the light theme. In Chrome, press `F12`, then `Ctrl+Shift+M`, and set the width.
+2. Start the frontend, create a fictional administrator, and open the app in a window 1280 pixels wide, in the light theme. In Chrome, press `F12`, then `Ctrl+Shift+M`, and set the width.
 3. Analyze and review a few bundled cases so the pages are not empty.
 4. In Chrome's developer tools, press `Ctrl+Shift+P` and choose **Capture screenshot**.
 5. Check the image for personal details, then save it under the existing file name:
@@ -52,6 +53,8 @@ Screenshots in `docs/screenshots/` must come from the running app and show ficti
    | `case-review.png` | A case that is being reviewed |
    | `audio-transcription.png` | Audio Transcription, with a result |
    | `analytics.png` | Analytics |
+   | `model-evaluation.png` | Model Evaluation |
+   | `sign-in.png` | Sign in |
    | `support-resources.png` | Support Resources |
    | `privacy-notice.png` | Privacy notice, linked at the bottom of every page |
 

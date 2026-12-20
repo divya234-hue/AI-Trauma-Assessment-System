@@ -1,8 +1,70 @@
+import { useState } from "react";
 import { Link } from "react-router";
 
-import { api, useApi } from "../api.js";
+import { api, errorMessage, useApi } from "../api.js";
+import { ROLES, useAuth } from "../auth.jsx";
 import { Card, Field, Loadable, PageHeader } from "../components/ui.jsx";
 import { usePreferences } from "../preferences.jsx";
+import { useToast } from "../toast.jsx";
+
+function Account() {
+  const toast = useToast();
+  const { user } = useAuth();
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function change(event) {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      await api.changePassword({ current_password: current, new_password: next });
+      toast("Password changed; your other sessions were ended");
+      setCurrent("");
+      setNext("");
+    } catch (error) {
+      toast(errorMessage(error), "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card
+      title="Your account"
+      hint={`${user.display_name} (${user.username}), ${ROLES[user.role].label}`}
+    >
+      <form className="stack" onSubmit={change}>
+        <Field label="Current password">
+          <input
+            type="password"
+            value={current}
+            required
+            maxLength={128}
+            autoComplete="current-password"
+            onChange={(event) => setCurrent(event.target.value)}
+          />
+        </Field>
+        <Field label="New password" hint="At least 10 characters">
+          <input
+            type="password"
+            value={next}
+            required
+            minLength={10}
+            maxLength={128}
+            autoComplete="new-password"
+            onChange={(event) => setNext(event.target.value)}
+          />
+        </Field>
+        <div>
+          <button className="button" disabled={busy}>
+            Change password
+          </button>
+        </div>
+      </form>
+    </Card>
+  );
+}
 
 export default function Settings() {
   const { language, theme, setPreference } = usePreferences();
@@ -40,12 +102,10 @@ export default function Settings() {
                 <option value="dark">Dark</option>
               </select>
             </Field>
-            <p className="hint">
-              Profiles and notifications are not available because this
-              prototype has no user accounts.
-            </p>
           </div>
         </Card>
+
+        <Account />
 
         <Card title="Privacy">
           <ul>
@@ -86,8 +146,8 @@ export default function Settings() {
                     ? `After ${data.retention_days} unchanged days`
                     : "Off"}
                 </dd>
-                <dt>Login and roles</dt>
-                <dd>Not implemented</dd>
+                <dt>Accounts</dt>
+                <dd>Stored on this computer only</dd>
               </dl>
             )}
           </Loadable>

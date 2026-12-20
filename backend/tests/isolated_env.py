@@ -17,3 +17,4 @@ os.environ["SAHAARA_DATABASE_PATH"] = os.path.join(_directory.name, "app.sqlite3
 os.environ["SAHAARA_ENCRYPTION_KEY"] = "dGVzdC1vbmx5LWtleS1kby1ub3QtdXNlLTAwMDAwMDA="
 os.environ["SAHAARA_ENCRYPTION_PREVIOUS_KEYS"] = ""
 os.environ["SAHAARA_RETENTION_DAYS"] = "0"
+os.environ["SAHAARA_TEXT_MODELS"] = "off"

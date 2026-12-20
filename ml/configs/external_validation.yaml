@@ -1,0 +1,37 @@
+# Fictional sentences written and labelled by people outside the project.
+# See docs/external-validation.md. Evaluation only: never train on this data.
+dataset_version: external-validation-v1
+note: >-
+  Fictional sentences written and labelled by volunteers, not reviewed by
+  experts. Labels are not diagnoses.
+
+languages: [English, Hindi, Hinglish]
+labels: [distress, no_distress, ambiguous]
+negation_values: ["yes", "no"]
+
+# Topics, not judgements: sentences of every label belong in each of them.
+scenario_categories:
+  - home_family
+  - relationships
+  - safety_conflict
+  - health_body
+  - food_housing
+  - money_work
+  - study
+  - travel
+  - other
+
+# Statuses each folder may contain. prepare_external.py sets disputed and agreed.
+review_statuses:
+  raw: [pending, rejected]
+  annotations: [pending, annotated, rejected]
+  adjudication: [disputed, adjudicated, rejected]
+
+# How labels are compared with the models. "ambiguous" has no counterpart, so
+# those sentences are counted but not scored.
+model_labels:
+  distress: distress_indicator
+  no_distress: no_distress_indicator
+
+minimum_annotators: 2
+near_duplicate_threshold: 0.85

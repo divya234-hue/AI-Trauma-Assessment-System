@@ -3,11 +3,28 @@ import axios from "axios";
 
 import { translate } from "./i18n.js";
 
+// The session cookie is only sent within one site, and the browser treats
+// localhost and 127.0.0.1 as two. So the API is used on the page's own host.
 export const API_URL = (
-  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+  import.meta.env.VITE_API_URL || `http://${window.location.hostname}:8000`
 ).replace(/\/+$/, "");
 
-const http = axios.create({ baseURL: `${API_URL}/api/v1` });
+const http = axios.create({ baseURL: `${API_URL}/api/v1`, withCredentials: true });
+
+let signedOut = () => {};
+/** Call `listener` when a request shows that the session has ended. */
+export function onSignedOut(listener) {
+  signedOut = listener;
+  return () => {
+    signedOut = () => {};
+  };
+}
+http.interceptors.response.use(undefined, (error) => {
+  if (error.response?.status === 401 && error.config?.url !== "/auth/login") {
+    signedOut();
+  }
+  return Promise.reject(error);
+});
 
 async function request(method, url, options = {}) {
   const response = await http.request({ method, url, ...options });
@@ -17,6 +34,19 @@ async function request(method, url, options = {}) {
 const casePath = (id) => `/cases/${encodeURIComponent(id)}`;
 
 export const api = {
+  authStatus: () => request("get", "/auth/status"),
+  setUp: (data) => request("post", "/auth/setup", { data }),
+  signIn: (data) => request("post", "/auth/login", { data }),
+  signOut: () => request("post", "/auth/logout"),
+  changePassword: (data) => request("post", "/auth/password", { data }),
+  users: () => request("get", "/users"),
+  createUser: (data) => request("post", "/users", { data }),
+  updateUser: (id, data) => request("patch", `/users/${id}`, { data }),
+  activity: (params) => request("get", "/activity", { params }),
+
+  models: () => request("get", "/models"),
+  predictModels: (data) => request("post", "/models/predict", { data }),
+
   system: () => request("get", "/system"),
   dashboard: () => request("get", "/dashboard"),
   analytics: (params) => request("get", "/analytics", { params }),

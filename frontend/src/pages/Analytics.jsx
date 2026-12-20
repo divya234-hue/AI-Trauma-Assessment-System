@@ -5,17 +5,76 @@ import { SOURCE_LABELS } from "../components/CaseParts.jsx";
 import { CategoryChart, DailyChart } from "../components/Charts.jsx";
 import {
   Card,
+  EmptyState,
   Field,
   Loadable,
   PageHeader,
   REVIEW_STATUS,
 } from "../components/ui.jsx";
+import { QUALITY, languageName } from "./Audio.jsx";
 
 const PRESETS = [
   ["All time", null],
   ["Last 7 days", 7],
   ["Last 30 days", 30],
 ];
+
+const DECISIONS = {
+  confirmed: "Agreed",
+  rejected: "Disagreed",
+  added: "Added",
+};
+const OUTCOMES = {
+  completed: "Transcribed",
+  no_speech_detected: "No speech found",
+  rejected: "File refused",
+  failed: "Failed",
+};
+
+const relabel = (items, names) =>
+  items.map((item) => ({ ...item, label: names[item.label] ?? item.label }));
+
+function AudioStatistics({ audio }) {
+  if (audio.attempts === 0) {
+    return (
+      <Card title="Audio processing">
+        <EmptyState title="No audio processed in this period" />
+      </Card>
+    );
+  }
+  return (
+    <>
+      <Card title="Audio processing" hint="About the recordings, not the speakers">
+        <dl className="facts">
+          <dt>Attempts</dt>
+          <dd>{audio.attempts}</dd>
+          <dt>Audio transcribed</dt>
+          <dd>{audio.audio_minutes} minutes</dd>
+          <dt>Median processing time</dt>
+          <dd>
+            {audio.median_processing_seconds === null
+              ? "Not measured"
+              : `${audio.median_processing_seconds} seconds`}
+          </dd>
+        </dl>
+        <h3>Outcome</h3>
+        <CategoryChart heading="Outcome" data={relabel(audio.by_outcome, OUTCOMES)} />
+      </Card>
+      <Card title="Transcripts">
+        <h3>Quality check</h3>
+        <CategoryChart heading="Result" data={relabel(audio.by_quality, QUALITY)} />
+        <h3>Spoken language</h3>
+        <CategoryChart
+          heading="Language"
+          data={audio.by_language.map((item) => ({
+            ...item,
+            label: languageName(item.label),
+          }))}
+        />
+      </Card>
+    </>
+  );
+}
 
 function daysAgo(days) {
   return new Date(Date.now() - (days - 1) * 86_400_000)
@@ -129,6 +188,28 @@ export default function Analytics() {
               >
                 <DailyChart days={data.reviews_completed_per_day} />
               </Card>
+              <Card
+                title="Review actions per day"
+                hint="Status changes, conclusions, notes and corrections"
+              >
+                <DailyChart days={data.review_actions_per_day} />
+              </Card>
+              <Card title="Review actions by person">
+                <CategoryChart
+                  data={data.review_actions_by_person}
+                  heading="Person"
+                />
+              </Card>
+              <Card
+                title="Reviewers and the AI output"
+                hint="How reviewers judged single indicators. Not a measure of accuracy."
+              >
+                <CategoryChart
+                  heading="Decision"
+                  data={relabel(data.corrections_by_decision, DECISIONS)}
+                />
+              </Card>
+              <AudioStatistics audio={data.audio} />
             </div>
           </>
         )}

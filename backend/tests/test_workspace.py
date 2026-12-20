@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from accounts import sign_in_administrator
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event, inspect, select, text
 from sqlalchemy.orm import Session
@@ -26,7 +27,16 @@ FAKE_TRANSCRIPT = {
     "text": "Synthetic example",
     "language": "en",
     "language_probability": 0.9,
-    "segments": [],
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 1.0,
+            "text": "Synthetic example",
+            "average_log_probability": -0.2,
+            "no_speech_probability": 0.01,
+            "compression_ratio": 1.1,
+        }
+    ],
     "model_size": "small",
     "data_label": "synthetic",
     "human_review_required": True,
@@ -90,7 +100,9 @@ class MigrationTests(DatabaseTestCase):
             self.assertEqual(len(session.scalars(select(Case)).all()), 13)
 
 
-class WorkspaceAPITests(DatabaseTestCase):
+class WorkspaceTestCase(DatabaseTestCase):
+    """The API on a temporary database, signed in as an administrator."""
+
     def setUp(self) -> None:
         super().setUp()
         init_db(self.engine)
@@ -102,6 +114,7 @@ class WorkspaceAPITests(DatabaseTestCase):
         app.dependency_overrides[get_db] = override
         self.addCleanup(app.dependency_overrides.clear)
         self.client = TestClient(app, base_url="http://localhost")
+        sign_in_administrator(self.client)
 
     def call(self, method: str, path: str, expected: int = 200, **kwargs):
         response = self.client.request(method, API + path, **kwargs)
@@ -115,6 +128,8 @@ class WorkspaceAPITests(DatabaseTestCase):
         with Session(self.engine) as session:
             return list(session.scalars(select(model)))
 
+
+class WorkspaceAPITests(WorkspaceTestCase):
     # Cases
 
     def test_case_list_filters_sorts_and_paginates(self) -> None:
@@ -205,7 +220,8 @@ class WorkspaceAPITests(DatabaseTestCase):
             any("You selected Hindi" in item for item in result["uncertainty"])
         )
         self.assertEqual(self.rows(Assessment), [])
-        self.assertEqual(self.rows(AuditEvent), [])
+        actions = {event.action for event in self.rows(AuditEvent)}
+        self.assertEqual(actions, {"user_created", "signed_in"})
 
     def test_text_without_words_is_rejected(self) -> None:
         body = {"confirm_synthetic": True, "text": "?!"}
@@ -302,10 +318,10 @@ class WorkspaceAPITests(DatabaseTestCase):
             (empty["total_cases"], empty["completion_percent"]), (0, None)
         )
 
-    def test_system_reports_database_and_missing_authentication(self) -> None:
+    def test_system_reports_database_and_authentication(self) -> None:
         system = self.call("GET", "/system")
         self.assertEqual(system["database"], "ok")
-        self.assertEqual(system["authentication"], "not_implemented")
+        self.assertEqual(system["authentication"], "local_accounts")
 
     # Transcription
 
@@ -372,6 +388,21 @@ class WorkspaceAPITests(DatabaseTestCase):
         ):
             error = self.upload(self.sample_bytes(), 503)
         self.assertNotIn("secret path", str(error))
+
+    def test_audio_statistics_count_every_attempt_without_its_words(self) -> None:
+        with patch(TRANSCRIBE, return_value=FAKE_TRANSCRIPT):
+            result = self.upload(self.sample_bytes())
+        self.upload(b"not audio", 422)
+        self.assertEqual(result["quality"]["level"], "no_warnings")
+        self.assertFalse(result["segments"][0]["uncertain"])
+        audio = self.call("GET", "/analytics")["audio"]
+        self.assertEqual(audio["attempts"], 2)
+        self.assertEqual(
+            {item["label"]: item["count"] for item in audio["by_outcome"]},
+            {"completed": 1, "rejected": 1},
+        )
+        self.assertEqual(audio["by_language"], [{"label": "en", "count": 1}])
+        self.assertIsNotNone(audio["median_processing_seconds"])
 
     # Security
 

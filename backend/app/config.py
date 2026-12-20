@@ -35,6 +35,35 @@ def _read_days(variable: str) -> int:
 # Deletes user records at startup after this many unchanged days; 0 keeps them.
 RETENTION_DAYS = _read_days("SAHAARA_RETENTION_DAYS")
 
+
+def _read_session_hours() -> int:
+    value = os.environ.get("SAHAARA_SESSION_HOURS", "").strip() or "8"
+    if not value.isdecimal() or not 1 <= int(value) <= 168:
+        raise ValueError("SAHAARA_SESSION_HOURS must be between 1 and 168")
+    return int(value)
+
+
+SESSION_HOURS = _read_session_hours()
+# Needs HTTPS. The default is off because the app runs on http://localhost.
+COOKIE_SECURE = os.environ.get("SAHAARA_COOKIE_SECURE", "").strip() == "1"
+
+# Experimental models, shown apart from the phrase rules. "off" hides both.
+TEXT_MODELS = {
+    name.strip()
+    for name in (
+        os.environ.get("SAHAARA_TEXT_MODELS", "").strip() or "baseline_v2,transformer"
+    ).split(",")
+}
+if TEXT_MODELS != {"off"} and not TEXT_MODELS <= {"baseline_v2", "transformer"}:
+    raise ValueError("SAHAARA_TEXT_MODELS takes baseline_v2, transformer or off")
+# PyTorch lives in its own environment; see docs/ml-transformer-experiment.md.
+TRANSFORMER_PYTHON = Path(
+    os.environ.get("SAHAARA_TRANSFORMER_PYTHON")
+    or PROJECT_ROOT / ".venv-ml" / (
+        "Scripts/python.exe" if os.name == "nt" else "bin/python"
+    )
+)
+
 LOG_LEVEL = os.environ.get("SAHAARA_LOG_LEVEL", "INFO").upper()
 
 # Vite development (5173) and preview (4173) servers.
@@ -52,5 +81,5 @@ FRONTEND_ORIGINS = [
 if "*" in FRONTEND_ORIGINS:
     raise ValueError("SAHAARA_FRONTEND_ORIGINS must list exact origins, not '*'")
 
-# The API has no login, so it answers only requests addressed to this machine.
+# The API is meant for this computer only, so it refuses other host names.
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]

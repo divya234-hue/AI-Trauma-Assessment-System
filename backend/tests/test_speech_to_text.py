@@ -20,6 +20,17 @@ from ai_engine.speech.speech_to_text import (
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
+def segment(text: str) -> SimpleNamespace:
+    return SimpleNamespace(
+        start=0.0,
+        end=1.0,
+        text=text,
+        avg_logprob=-0.2,
+        no_speech_prob=0.01,
+        compression_ratio=1.1,
+    )
+
+
 class SpeechToTextTests(unittest.TestCase):
     def create_audio_file(self, contents: bytes = b"synthetic audio placeholder") -> Path:
         with NamedTemporaryFile(
@@ -62,7 +73,7 @@ class SpeechToTextTests(unittest.TestCase):
             with self.subTest(language=requested_language):
                 model = Mock()
                 model.transcribe.return_value = (
-                    iter([SimpleNamespace(start=0.0, end=1.0, text=" Sample text ")]),
+                    iter([segment(" Sample text ")]),
                     SimpleNamespace(
                         language=detected_language,
                         language_probability=0.99,
@@ -90,7 +101,7 @@ class SpeechToTextTests(unittest.TestCase):
     def test_hinglish_uses_hindi_with_a_mixed_script_hint(self) -> None:
         model = Mock()
         model.transcribe.return_value = (
-            iter([SimpleNamespace(start=0.0, end=1.0, text="मुझे help चाहिए")]),
+            iter([segment("मुझे help चाहिए")]),
             SimpleNamespace(language="hi", language_probability=1.0),
         )
         with patch(
@@ -105,7 +116,7 @@ class SpeechToTextTests(unittest.TestCase):
     def test_speech_detected_as_urdu_is_written_in_hindi(self) -> None:
         def answer(language: str, text: str) -> tuple:
             return (
-                iter([SimpleNamespace(start=0.0, end=1.0, text=text)]),
+                iter([segment(text)]),
                 SimpleNamespace(language=language, language_probability=0.6),
             )
 

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { api, useApi } from "../api.js";
+import { useAuth } from "../auth.jsx";
 import { ActivityList, CaseTable } from "../components/CaseParts.jsx";
 import { CategoryChart } from "../components/Charts.jsx";
 import { Card, Loadable, PageHeader } from "../components/ui.jsx";
@@ -64,6 +65,7 @@ function SystemHealth({ system }) {
 export default function Overview() {
   const dashboard = useApi(api.dashboard);
   const system = useApi(api.system);
+  const mayReview = useAuth().hasRole("administrator", "reviewer");
 
   return (
     <>
@@ -74,9 +76,11 @@ export default function Overview() {
             <Link className="button primary" to="/analysis">
               <ScanText size={16} aria-hidden /> Analyze text
             </Link>
-            <Link className="button" to="/reviews">
-              <ClipboardCheck size={16} aria-hidden /> Open review queue
-            </Link>
+            {mayReview && (
+              <Link className="button" to="/reviews">
+                <ClipboardCheck size={16} aria-hidden /> Open review queue
+              </Link>
+            )}
             <button
               className="button"
               disabled={dashboard.loading}
@@ -105,14 +109,14 @@ export default function Overview() {
                 hint="Open the case explorer"
               />
               <StatCard
-                to="/reviews"
+                to="/cases?status=pending"
                 icon={ClipboardList}
-                label="Awaiting human review"
-                value={data.awaiting_review}
-                hint="Not yet marked reviewed"
+                label="Pending review"
+                value={data.pending}
+                hint={`${data.awaiting_review} not completed in total`}
               />
               <StatCard
-                to="/reviews?status=reviewed"
+                to="/cases?status=reviewed"
                 icon={ClipboardCheck}
                 label="Completed reviews"
                 value={data.reviewed}
@@ -142,6 +146,13 @@ export default function Overview() {
                 hint="Demonstration data, not real-world statistics"
               >
                 <CategoryChart data={data.cases_by_language} heading="Language" />
+              </Card>
+              <Card
+                title="Indicators matched"
+                hint="Cases with each indicator in their latest analysis"
+                actions={<Link to="/analytics">All analytics</Link>}
+              >
+                <CategoryChart data={data.indicators} heading="Indicator" />
               </Card>
               <SystemHealth system={system} />
             </div>

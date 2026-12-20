@@ -3,8 +3,8 @@
     from ml.inference.transformer_predictor import load_transformer, predict_text
     predict_text("I don't feel safe at home.", load_transformer())
 
-An experiment on synthetic data. The app does not use it, and its output must
-never decide severity, emergency status or anything about a person. Needs the
+An experiment on synthetic data. The app shows it only on request, and its output
+must never decide severity, emergency status or anything about a person. Needs the
 separate environment described in docs/ml-transformer-experiment.md.
 """
 

@@ -1,6 +1,6 @@
 # Hindi translation review
 
-> **Status: no fluent speaker has checked this text.** Every Hindi string was read and revised with AI help on 18 December 2026. **All 146 strings below need human review** before the app is shown to Hindi-speaking users.
+> **Status: no fluent speaker has checked this text.** Every Hindi string was written or revised with AI help, most recently on 20 December 2026. **All 163 strings below need human review** before the app is shown to Hindi-speaking users.
 
 ## What was corrected
 
@@ -27,7 +27,7 @@ A reviewer with experience in trauma support would be the best choice. Record th
 
 ## What stays in English
 
-- All reviewer pages: overview, cases, analysis, review, audio, analytics and settings, including their buttons, errors and deletion dialog.
+- All staff pages: overview, cases, analysis, review, audio, analytics, model evaluation, team and settings, including their buttons, errors and deletion dialog.
 - Detailed error messages from the server. With Hindi selected, the check-in shows a general Hindi message instead.
 
 ## Full list
@@ -46,6 +46,22 @@ A reviewer with experience in trauma support would be the best choice. Record th
 | audio | Audio Transcription | ऑडियो से लेख |
 | analytics | Analytics | आँकड़े |
 | support | Support Resources | सहायता संसाधन |
+| models | Model Evaluation | मॉडल मूल्यांकन |
+| team | Team | टीम |
+| signIn | Sign in | साइन इन करें |
+| signOut | Sign out | साइन आउट करें |
+| signInIntro | A study project for reviewing fictional cases. The software points at words; a person decides what they mean. | काल्पनिक केस की समीक्षा के लिए एक अध्ययन प्रोजेक्ट। सॉफ़्टवेयर केवल शब्द दिखाता है; उनका मतलब इंसान तय करता है। |
+| signInWrong | The username or password is not correct. | यूज़रनेम या पासवर्ड सही नहीं है। |
+| signedOutNotice | Your session has ended. Please sign in again. | आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें। |
+| setUpTitle | Create the first account | पहला खाता बनाएँ |
+| setUpIntro | This installation has no accounts yet. The first one is an administrator and can add the others. | यहाँ अभी कोई खाता नहीं है। पहला खाता एडमिनिस्ट्रेटर का होगा, जो बाकी खाते जोड़ सकता है। |
+| createAccount | Create account | खाता बनाएँ |
+| username | Username | यूज़रनेम |
+| usernameHint | 3 to 32 letters, digits, dots, dashes or underscores | 3 से 32 अंग्रेज़ी अक्षर, अंक, डॉट, डैश या अंडरस्कोर |
+| displayName | Name shown to others | दूसरों को दिखने वाला नाम |
+| displayNameHint | Use a test name, not a real one | असली नाम नहीं, परीक्षण के लिए कोई नाम लिखें |
+| password | Password | पासवर्ड |
+| passwordHint | At least 10 characters | कम से कम 10 अक्षर |
 | settings | Settings | सेटिंग्स |
 | safetyNotice | Academic prototype for fictional data only. It is not a clinical or safety tool. | केवल काल्पनिक डेटा के लिए अकादमिक प्रोटोटाइप। यह चिकित्सीय या सुरक्षा उपकरण नहीं है। |
 | emergencyNotice | In immediate danger in India, call 112. | भारत में अगर आप तुरंत खतरे में हैं, तो 112 पर कॉल करें। |
@@ -107,8 +123,9 @@ A reviewer with experience in trauma support would be the best choice. Record th
 | privacyStored | What is stored | क्या सहेजा जाता है |
 | privacyStoredItems 1 | Cases, analyses, reviews, notes and transcripts that you choose to save. | वे केस, विश्लेषण, समीक्षाएँ, नोट और ऑडियो से बने लेख जिन्हें आप सहेजना चुनते हैं। |
 | privacyStoredItems 2 | Their text is encrypted in a file on this computer. Case numbers, languages, dates, review status and the names of corrected indicators are not encrypted. | इनका लिखित हिस्सा इसी कंप्यूटर की एक फ़ाइल में एन्क्रिप्ट (सुरक्षित कोड में) करके रखा जाता है। केस नंबर, भाषा, तारीख, समीक्षा की स्थिति और सुधारे गए संकेतों के नाम एन्क्रिप्ट नहीं होते। |
-| privacyStoredItems 3 | There is no login. Anyone who can use the app on this computer can read, change and delete what is saved. | इसमें लॉगिन नहीं है। इस कंप्यूटर पर ऐप चलाने वाला कोई भी व्यक्ति सहेजी गई जानकारी पढ़, बदल और हटा सकता है। |
-| privacyStoredItems 4 | Your language and theme choices are kept in this browser. | आपकी चुनी हुई भाषा और थीम इसी ब्राउज़र में रहती है। |
+| privacyStoredItems 3 | Account names, roles, an unreadable form of each password, and a history of who did what. Names and history are not encrypted. | खातों के नाम, भूमिकाएँ, पासवर्ड का ऐसा रूप जिसे पढ़ा नहीं जा सकता, और किसने क्या किया इसका इतिहास। नाम और इतिहास एन्क्रिप्ट नहीं होते। |
+| privacyStoredItems 4 | Administrators and reviewers can read every case. Operators can read the samples and the cases they added. | एडमिनिस्ट्रेटर और समीक्षक सभी केस पढ़ सकते हैं। ऑपरेटर नमूना केस और अपने जोड़े हुए केस पढ़ सकते हैं। |
+| privacyStoredItems 5 | Your language and theme choices are kept in this browser. | आपकी चुनी हुई भाषा और थीम इसी ब्राउज़र में रहती है। |
 | privacyNotStored | What is not stored | क्या नहीं सहेजा जाता |
 | privacyNotStoredItems 1 | Check-in answers and one-off text analyses. | चेक-इन के जवाब और बिना सहेजे किए गए विश्लेषण। |
 | privacyNotStoredItems 2 | Audio recordings. A large file may be held in a temporary file while it is being processed. | ऑडियो रिकॉर्डिंग। बड़ी फ़ाइल प्रक्रिया के दौरान कुछ समय के लिए अस्थायी फ़ाइल में रह सकती है। |

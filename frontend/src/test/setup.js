@@ -1,4 +1,8 @@
-import "@testing-library/jest-dom/vitest";
+import * as matchers from "@testing-library/jest-dom/matchers";
+
+// Some Windows terminals use a lowercase drive letter ("c:"). Node then loads Vitest
+// twice, and "jest-dom/vitest" would extend the copy that the tests do not use.
+expect.extend(matchers);
 
 // Browser features that jsdom does not provide.
 window.matchMedia = () => ({ matches: false });

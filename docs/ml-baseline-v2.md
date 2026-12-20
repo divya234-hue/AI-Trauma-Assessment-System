@@ -2,7 +2,7 @@
 
 The [first baseline](ml-baseline.md) with the same method and settings, trained on [dataset version 2](ml-dataset-v2.md). Only the training data differs.
 
-**This is an experiment, not part of the app.** All data is synthetic: fictional sentences written by an AI assistant, not reviewed by experts. The labels are not diagnoses. The results do not show clinical or real-world accuracy, and the output must never be used for trauma severity, emergency decisions or any judgement about a real person.
+**This is an experiment.** The app can show its answer for single sentences [on request](ml-calibration.md#in-the-app), but no indicator, review or decision uses it. All data is synthetic: fictional sentences written by an AI assistant, not reviewed by experts. The labels are not diagnoses. The results do not show clinical or real-world accuracy, and the output must never be used for trauma severity, emergency decisions or any judgement about a real person.
 
 ## Commands
 

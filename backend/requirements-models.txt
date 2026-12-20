@@ -1,0 +1,6 @@
+# Optional: the experimental TF-IDF model inside the app. The version must match the
+# one that trained it. MuRIL uses a separate environment, see ml/requirements.txt.
+#   pip install -r backend/requirements-models.txt
+scikit-learn==1.10.0
+joblib==1.6.0
+PyYAML==6.0.5

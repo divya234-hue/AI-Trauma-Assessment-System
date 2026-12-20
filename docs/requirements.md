@@ -1,6 +1,6 @@
 # Project Requirements
 
-> These are the original goals, not a description of the finished app. Login and roles (FR-15) are not built, and the risk categories in FR-09 are deliberately left out. See [architecture.md](architecture.md) for what exists.
+> These are the original goals, not a description of the finished app. The risk categories in FR-09 are deliberately left out. See [architecture.md](architecture.md) for what exists.
 
 ## 1. Purpose
 
@@ -12,7 +12,7 @@ Build a zero-cost, local-first academic prototype that helps trained helpline pr
 - **Operator:** enters fictional case text or audio and reviews transcription output.
 - **Reviewer:** examines evidence, uncertainty, experimental review priority, and suggested support options; records a human review.
 
-Role-based access is a planned application feature. These role names do not imply authority to make automated clinical, legal, or safety decisions.
+The app has these three roles. Their names do not imply authority to make automated clinical, legal, or safety decisions.
 
 ## 3. Scope and constraints
 

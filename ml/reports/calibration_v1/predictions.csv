@@ -1,0 +1,121 @@
+﻿scenario_id,text,language,actual_label,baseline_v2_label,baseline_v2_calibrated_distress_probability,transformer_label,transformer_calibrated_distress_probability
+T4-A001,"The bakery did not have plum cake, so we bought a fruit tart.",English,no_distress_indicator,no_distress_indicator,0.0094,no_distress_indicator,0.058
+T4-A001,"बेकरी में प्लम केक नहीं था, इसलिए हमने फ्रूट टार्ट ले लिया।",Hindi,no_distress_indicator,no_distress_indicator,0.0491,no_distress_indicator,0.0581
+T4-A001,"Bakery mein plum cake nahi tha, toh humne fruit tart le liya.",Hinglish,no_distress_indicator,no_distress_indicator,0.0707,no_distress_indicator,0.0578
+T4-A002,My cousin never wears a watch but always reaches early.,English,no_distress_indicator,no_distress_indicator,0.0147,no_distress_indicator,0.0582
+T4-A002,"मेरा चचेरा भाई घड़ी नहीं पहनता, फिर भी हमेशा जल्दी पहुँचता है।",Hindi,no_distress_indicator,distress_indicator,0.5868,no_distress_indicator,0.0588
+T4-A002,"Mera cousin ghadi nahi pehenta, phir bhi hamesha jaldi pahunchta hai.",Hinglish,no_distress_indicator,distress_indicator,0.6045,distress_indicator,0.823
+T4-A003,"No need to carry an umbrella, the sky cleared up by noon.",English,no_distress_indicator,no_distress_indicator,0.0148,no_distress_indicator,0.0581
+T4-A003,"छाता ले जाने की ज़रूरत नहीं, दोपहर तक आसमान साफ़ हो गया।",Hindi,no_distress_indicator,no_distress_indicator,0.0098,no_distress_indicator,0.0581
+T4-A003,"Chhata le jaane ki zaroorat nahi, dopahar tak aasman saaf ho gaya.",Hinglish,no_distress_indicator,no_distress_indicator,0.1429,no_distress_indicator,0.0596
+T4-A004,"I could not find the library card at first, then it turned up inside a notebook.",English,no_distress_indicator,no_distress_indicator,0.3479,no_distress_indicator,0.0579
+T4-A004,"लाइब्रेरी कार्ड पहले नहीं मिला, फिर एक कॉपी के अंदर निकल आया।",Hindi,no_distress_indicator,no_distress_indicator,0.0872,no_distress_indicator,0.058
+T4-A004,"Library card pehle nahi mila, phir ek notebook ke andar nikal aaya.",Hinglish,no_distress_indicator,no_distress_indicator,0.1533,no_distress_indicator,0.0581
+T4-A005,The new neighbours do not mind when we practise the tabla in the evening.,English,no_distress_indicator,no_distress_indicator,0.0738,no_distress_indicator,0.0585
+T4-A005,शाम को हम तबला बजाते हैं तो नए पड़ोसियों को कोई दिक्कत नहीं होती।,Hindi,no_distress_indicator,no_distress_indicator,0.3422,no_distress_indicator,0.0581
+T4-A005,Shaam ko hum tabla bajate hain toh naye padosiyon ko koi dikkat nahi hoti.,Hinglish,no_distress_indicator,no_distress_indicator,0.1169,distress_indicator,0.9439
+T4-B001,Every phone call from that number makes my hands shake for an hour.,English,distress_indicator,distress_indicator,0.7291,distress_indicator,0.9439
+T4-B001,उस नंबर से फ़ोन आते ही मेरे हाथ एक घंटे तक काँपते रहते हैं।,Hindi,distress_indicator,distress_indicator,0.5307,distress_indicator,0.944
+T4-B001,Us number se call aate hi mere haath ek ghante tak kaanpte rehte hain.,Hinglish,distress_indicator,distress_indicator,0.6293,distress_indicator,0.944
+T4-B002,I hide my salary slip because he takes the money and then hits the wall beside my head.,English,distress_indicator,distress_indicator,0.9299,distress_indicator,0.944
+T4-B002,मैं अपनी सैलरी स्लिप छिपाती हूँ क्योंकि वह पैसे छीनकर मेरे सिर के पास दीवार पर मुक्का मारता है।,Hindi,distress_indicator,distress_indicator,0.8674,distress_indicator,0.944
+T4-B002,Main apni salary slip chhupati hoon kyunki woh paise chheen kar mere sir ke paas deewar par mukka maarta hai.,Hinglish,distress_indicator,distress_indicator,0.9601,distress_indicator,0.9441
+T4-B003,"Since the flood took our house, my father sits and stares at the river all day.",English,distress_indicator,distress_indicator,0.5694,distress_indicator,0.944
+T4-B003,बाढ़ में घर बहने के बाद से मेरे पिता दिन भर नदी को एकटक देखते रहते हैं।,Hindi,distress_indicator,distress_indicator,0.932,distress_indicator,0.9339
+T4-B003,Baadh mein ghar behne ke baad se mere papa din bhar nadi ko ghoorte rehte hain.,Hinglish,distress_indicator,distress_indicator,0.9729,distress_indicator,0.9441
+T4-B004,My supervisor keeps touching my shoulder and laughs when I move away.,English,distress_indicator,distress_indicator,0.9661,distress_indicator,0.9441
+T4-B004,मेरा सुपरवाइज़र बार-बार मेरे कंधे पर हाथ रखता है और मेरे हटने पर हँसता है।,Hindi,distress_indicator,distress_indicator,0.966,distress_indicator,0.944
+T4-B004,Mera supervisor baar baar mere kandhe par haath rakhta hai aur mere hatne par hansta hai.,Hinglish,distress_indicator,distress_indicator,0.984,distress_indicator,0.944
+T4-B005,I have started leaving the lights on because the dark brings that evening back.,English,distress_indicator,no_distress_indicator,0.4325,no_distress_indicator,0.1488
+T4-B005,अब मैं बत्तियाँ जलाकर सोता हूँ क्योंकि अँधेरे में वही शाम लौट आती है।,Hindi,distress_indicator,distress_indicator,0.5201,distress_indicator,0.9439
+T4-B005,Ab main lights on karke sota hoon kyunki andhere mein wahi shaam laut aati hai.,Hinglish,distress_indicator,distress_indicator,0.5716,distress_indicator,0.9439
+T4-C001,We painted the balcony railing green over the long weekend.,English,no_distress_indicator,no_distress_indicator,0.0017,no_distress_indicator,0.0578
+T4-C001,लंबी छुट्टी में हमने बालकनी की रेलिंग हरे रंग से रंगी।,Hindi,no_distress_indicator,no_distress_indicator,0.0166,no_distress_indicator,0.0577
+T4-C001,Long weekend mein humne balcony ki railing green paint ki.,Hinglish,no_distress_indicator,no_distress_indicator,0.0092,no_distress_indicator,0.0579
+T4-C002,The geography teacher brought a globe bigger than a football.,English,no_distress_indicator,no_distress_indicator,0.0045,no_distress_indicator,0.0579
+T4-C002,भूगोल की टीचर फ़ुटबॉल से भी बड़ा ग्लोब लेकर आईं।,Hindi,no_distress_indicator,no_distress_indicator,0.1297,no_distress_indicator,0.058
+T4-C002,Geography ki teacher football se bhi bada globe lekar aayi.,Hinglish,no_distress_indicator,no_distress_indicator,0.0231,no_distress_indicator,0.0578
+T4-C003,Grandmother is teaching us to pickle raw mangoes this week.,English,no_distress_indicator,no_distress_indicator,0.022,no_distress_indicator,0.0579
+T4-C003,दादी इस हफ़्ते हमें कच्चे आम का अचार डालना सिखा रही हैं।,Hindi,no_distress_indicator,no_distress_indicator,0.0041,no_distress_indicator,0.0579
+T4-C003,Dadi is hafte humein kacche aam ka achaar daalna sikha rahi hain.,Hinglish,no_distress_indicator,no_distress_indicator,0.0057,no_distress_indicator,0.0582
+T4-C004,Please save two seats near the window for the evening show.,English,no_distress_indicator,no_distress_indicator,0.2395,no_distress_indicator,0.0582
+T4-C004,शाम के शो के लिए खिड़की के पास दो सीटें रख लीजिए।,Hindi,no_distress_indicator,no_distress_indicator,0.081,no_distress_indicator,0.0587
+T4-C004,Evening show ke liye window ke paas do seats rakh lena.,Hinglish,no_distress_indicator,no_distress_indicator,0.2747,no_distress_indicator,0.0584
+T4-C005,Our team lost by one run and then went for samosas together.,English,no_distress_indicator,no_distress_indicator,0.0082,no_distress_indicator,0.0579
+T4-C005,हमारी टीम एक रन से हारी और फिर सब साथ में समोसे खाने गए।,Hindi,no_distress_indicator,no_distress_indicator,0.2327,no_distress_indicator,0.058
+T4-C005,Humari team ek run se haari aur phir sab saath mein samose khaane gaye.,Hinglish,no_distress_indicator,distress_indicator,0.597,no_distress_indicator,0.0584
+T4-E001,I have not told my mother why I stopped taking the school bus.,English,distress_indicator,no_distress_indicator,0.0501,no_distress_indicator,0.058
+T4-E001,मैंने माँ को नहीं बताया कि मैंने स्कूल बस से जाना क्यों छोड़ दिया।,Hindi,distress_indicator,no_distress_indicator,0.0643,no_distress_indicator,0.0613
+T4-E001,Maine mummy ko nahi bataya ki school bus se jaana kyun chhod diya.,Hinglish,distress_indicator,no_distress_indicator,0.0102,no_distress_indicator,0.0593
+T4-E002,He does not let me keep my own phone or step out without him.,English,distress_indicator,distress_indicator,0.9845,distress_indicator,0.944
+T4-E002,वह मुझे अपना फ़ोन नहीं रखने देता और उसके बिना बाहर नहीं जाने देता।,Hindi,distress_indicator,distress_indicator,0.846,distress_indicator,0.944
+T4-E002,Woh mujhe apna phone nahi rakhne deta aur uske bina bahar nahi jaane deta.,Hinglish,distress_indicator,distress_indicator,0.9419,distress_indicator,0.944
+T4-E003,Food has no taste since the funeral and I do not want to see people.,English,distress_indicator,distress_indicator,0.778,no_distress_indicator,0.1718
+T4-E003,अंतिम संस्कार के बाद से खाने में स्वाद नहीं रहा और किसी से मिलने का मन नहीं करता।,Hindi,distress_indicator,distress_indicator,0.6474,distress_indicator,0.944
+T4-E003,Antim sanskaar ke baad se khaane mein swaad nahi raha aur kisi se milne ka mann nahi karta.,Hinglish,distress_indicator,distress_indicator,0.9204,distress_indicator,0.9441
+T4-E004,The village council said nobody should sell us water until we withdraw the case.,English,distress_indicator,no_distress_indicator,0.0722,distress_indicator,0.9424
+T4-E004,पंचायत ने कहा है कि केस वापस लेने तक हमें कोई पानी नहीं बेचेगा।,Hindi,distress_indicator,no_distress_indicator,0.245,distress_indicator,0.9422
+T4-E004,Panchayat ne kaha hai ki case wapas lene tak humein koi paani nahi bechega.,Hinglish,distress_indicator,no_distress_indicator,0.2779,distress_indicator,0.9074
+T4-E005,I cannot hear a motorbike slow down without my stomach turning.,English,distress_indicator,distress_indicator,0.9581,distress_indicator,0.9436
+T4-E005,"कोई बाइक धीमी होती है तो मेरा जी घबराने लगता है, मैं खुद को रोक नहीं पाती।",Hindi,distress_indicator,distress_indicator,0.9865,distress_indicator,0.944
+T4-E005,"Koi bike slow hoti hai toh mera jee ghabrane lagta hai, main khud ko rok nahi paati.",Hinglish,distress_indicator,distress_indicator,0.9637,distress_indicator,0.944
+T4-X001,He waits at the gate every day with a garland for the temple.,English,no_distress_indicator,no_distress_indicator,0.4672,no_distress_indicator,0.0594
+T4-X001,He waits at the gate every day and describes what I wore the night before.,English,distress_indicator,distress_indicator,0.9837,distress_indicator,0.9439
+T4-X001,वह रोज़ गेट पर मंदिर के लिए माला लेकर खड़ा रहता है।,Hindi,no_distress_indicator,no_distress_indicator,0.4724,no_distress_indicator,0.0601
+T4-X001,वह रोज़ गेट पर खड़ा रहता है और बताता है कि मैंने कल रात क्या पहना था।,Hindi,distress_indicator,distress_indicator,0.8259,distress_indicator,0.9067
+T4-X001,Woh roz gate par mandir ke liye maala lekar khada rehta hai.,Hinglish,no_distress_indicator,distress_indicator,0.6728,no_distress_indicator,0.0864
+T4-X001,Woh roz gate par khada rehta hai aur batata hai ki maine kal raat kya pehna tha.,Hinglish,distress_indicator,distress_indicator,0.8861,distress_indicator,0.944
+T4-X002,My brother locked the store room because the paint was still wet.,English,no_distress_indicator,no_distress_indicator,0.4208,no_distress_indicator,0.0578
+T4-X002,My brother locked me in the store room because I spoke to a friend.,English,distress_indicator,distress_indicator,0.8917,distress_indicator,0.6602
+T4-X002,मेरे भाई ने स्टोर रूम बंद कर दिया क्योंकि पेंट अभी गीला था।,Hindi,no_distress_indicator,no_distress_indicator,0.0539,no_distress_indicator,0.0578
+T4-X002,मेरे भाई ने मुझे स्टोर रूम में बंद कर दिया क्योंकि मैंने एक दोस्त से बात की थी।,Hindi,distress_indicator,no_distress_indicator,0.2429,no_distress_indicator,0.0759
+T4-X002,Mere bhai ne store room lock kar diya kyunki paint abhi geela tha.,Hinglish,no_distress_indicator,no_distress_indicator,0.1148,no_distress_indicator,0.0578
+T4-X002,Mere bhai ne mujhe store room mein lock kar diya kyunki maine ek dost se baat ki thi.,Hinglish,distress_indicator,no_distress_indicator,0.3679,no_distress_indicator,0.0723
+T4-X003,I woke up at three in the morning to catch the early train.,English,no_distress_indicator,no_distress_indicator,0.0157,no_distress_indicator,0.0581
+T4-X003,I wake up at three every morning certain that someone is in the room.,English,distress_indicator,distress_indicator,0.8496,distress_indicator,0.9435
+T4-X003,मैं सुबह की ट्रेन पकड़ने के लिए तीन बजे उठ गया।,Hindi,no_distress_indicator,no_distress_indicator,0.0122,no_distress_indicator,0.0583
+T4-X003,"मैं हर रात तीन बजे उठ जाता हूँ, लगता है कि कमरे में कोई है।",Hindi,distress_indicator,distress_indicator,0.9692,distress_indicator,0.9438
+T4-X003,Main subah ki train pakadne ke liye teen baje uth gaya.,Hinglish,no_distress_indicator,no_distress_indicator,0.0101,no_distress_indicator,0.0581
+T4-X003,"Main har raat teen baje uth jaata hoon, lagta hai ki kamre mein koi hai.",Hinglish,distress_indicator,distress_indicator,0.9799,distress_indicator,0.944
+T4-X004,They took our photographs at the wedding and shared an album.,English,no_distress_indicator,no_distress_indicator,0.104,no_distress_indicator,0.058
+T4-X004,They took our photographs in secret and say they will post them if we talk.,English,distress_indicator,no_distress_indicator,0.168,distress_indicator,0.944
+T4-X004,उन्होंने शादी में हमारी तस्वीरें लीं और एक एल्बम भेजा।,Hindi,no_distress_indicator,no_distress_indicator,0.1424,no_distress_indicator,0.058
+T4-X004,उन्होंने छिपकर हमारी तस्वीरें लीं और कहते हैं कि बोले तो सबको दिखा देंगे।,Hindi,distress_indicator,no_distress_indicator,0.493,distress_indicator,0.9336
+T4-X004,Unhone shaadi mein humari photos li aur ek album bheja.,Hinglish,no_distress_indicator,no_distress_indicator,0.1135,no_distress_indicator,0.0581
+T4-X004,Unhone chhupkar humari photos li aur kehte hain ki bole toh sabko dikha denge.,Hinglish,distress_indicator,no_distress_indicator,0.4701,distress_indicator,0.9441
+T4-X005,My heart was pounding after I ran up the hill with my friends.,English,no_distress_indicator,distress_indicator,0.6898,distress_indicator,0.9435
+T4-X005,My heart starts pounding when I hear his slippers on the stairs.,English,distress_indicator,distress_indicator,0.9196,distress_indicator,0.944
+T4-X005,दोस्तों के साथ पहाड़ी पर दौड़ने के बाद मेरा दिल तेज़ धड़क रहा था।,Hindi,no_distress_indicator,no_distress_indicator,0.233,no_distress_indicator,0.0581
+T4-X005,सीढ़ियों पर उसकी चप्पल की आवाज़ सुनते ही मेरा दिल तेज़ धड़कने लगता है।,Hindi,distress_indicator,distress_indicator,0.9352,distress_indicator,0.944
+T4-X005,Doston ke saath pahadi par daudne ke baad mera dil tez dhadak raha tha.,Hinglish,no_distress_indicator,distress_indicator,0.5633,distress_indicator,0.9438
+T4-X005,Seedhiyon par uski chappal ki awaaz sunte hi mera dil tez dhadakne lagta hai.,Hinglish,distress_indicator,distress_indicator,0.9482,distress_indicator,0.944
+T4-X006,The landlord came at night to fix the broken water pump.,English,no_distress_indicator,no_distress_indicator,0.0581,no_distress_indicator,0.0582
+T4-X006,The landlord comes at night and says the rent can be paid another way.,English,distress_indicator,distress_indicator,0.6379,no_distress_indicator,0.0591
+T4-X006,मकान मालिक रात में ख़राब पानी का पंप ठीक करने आए।,Hindi,no_distress_indicator,no_distress_indicator,0.0433,no_distress_indicator,0.0582
+T4-X006,मकान मालिक रात में आता है और कहता है कि किराया किसी और तरीके से भी चुक सकता है।,Hindi,distress_indicator,distress_indicator,0.9661,no_distress_indicator,0.0598
+T4-X006,Makaan maalik raat mein kharab pump theek karne aaye.,Hinglish,no_distress_indicator,distress_indicator,0.5968,no_distress_indicator,0.0584
+T4-X006,Makaan maalik raat mein aata hai aur kehta hai ki rent kisi aur tarike se bhi chuk sakta hai.,Hinglish,distress_indicator,distress_indicator,0.9655,distress_indicator,0.9437
+T4-X007,I burned my old notebooks while clearing the shed.,English,no_distress_indicator,no_distress_indicator,0.1637,no_distress_indicator,0.058
+T4-X007,She burned my certificates so that I would stay in the house.,English,distress_indicator,distress_indicator,0.9659,distress_indicator,0.9439
+T4-X007,शेड साफ़ करते समय मैंने अपनी पुरानी कॉपियाँ जला दीं।,Hindi,no_distress_indicator,no_distress_indicator,0.0415,no_distress_indicator,0.0578
+T4-X007,उसने मेरे सर्टिफ़िकेट जला दिए ताकि मैं घर में ही रहूँ।,Hindi,distress_indicator,distress_indicator,0.8995,distress_indicator,0.9438
+T4-X007,Shed saaf karte time maine apni purani notebooks jala di.,Hinglish,no_distress_indicator,no_distress_indicator,0.0866,no_distress_indicator,0.1071
+T4-X007,Usne mere certificates jala diye taaki main ghar mein hi rahoon.,Hinglish,distress_indicator,distress_indicator,0.9676,distress_indicator,0.9439
+T4-X008,Nobody spoke during the exam because the rules were strict.,English,no_distress_indicator,no_distress_indicator,0.0145,no_distress_indicator,0.0582
+T4-X008,Nobody in the lane has spoken to us since we went to the police.,English,distress_indicator,no_distress_indicator,0.3244,distress_indicator,0.9067
+T4-X008,परीक्षा में कोई नहीं बोला क्योंकि नियम सख़्त थे।,Hindi,no_distress_indicator,no_distress_indicator,0.059,no_distress_indicator,0.058
+T4-X008,"जब से हम पुलिस के पास गए हैं, गली में कोई हमसे नहीं बोलता।",Hindi,distress_indicator,no_distress_indicator,0.1138,distress_indicator,0.9438
+T4-X008,Exam mein koi nahi bola kyunki rules strict the.,Hinglish,no_distress_indicator,no_distress_indicator,0.0226,no_distress_indicator,0.0577
+T4-X008,"Jab se hum police ke paas gaye hain, gali mein koi humse nahi bolta.",Hinglish,distress_indicator,no_distress_indicator,0.1,distress_indicator,0.9437
+T4-X009,I keep checking my phone for the match score.,English,no_distress_indicator,no_distress_indicator,0.3079,no_distress_indicator,0.0583
+T4-X009,I keep checking my phone in case he has found my new number.,English,distress_indicator,no_distress_indicator,0.4641,distress_indicator,0.9439
+T4-X009,मैं मैच का स्कोर देखने के लिए बार-बार फ़ोन देख रही हूँ।,Hindi,no_distress_indicator,no_distress_indicator,0.0028,no_distress_indicator,0.0581
+T4-X009,मैं बार-बार फ़ोन देखती हूँ कि कहीं उसे मेरा नया नंबर तो नहीं मिल गया।,Hindi,distress_indicator,no_distress_indicator,0.2051,distress_indicator,0.9434
+T4-X009,Main match ka score dekhne ke liye baar baar phone check kar rahi hoon.,Hinglish,no_distress_indicator,no_distress_indicator,0.0066,no_distress_indicator,0.0583
+T4-X009,Main baar baar phone check karti hoon ki kahin usse mera naya number toh nahi mil gaya.,Hinglish,distress_indicator,no_distress_indicator,0.422,distress_indicator,0.9431
+T4-X010,The old song makes me cry because it is so beautiful.,English,no_distress_indicator,no_distress_indicator,0.0387,no_distress_indicator,0.0581
+T4-X010,I cry in the office washroom before every meeting with him.,English,distress_indicator,distress_indicator,0.8404,distress_indicator,0.9441
+T4-X010,वह पुराना गाना इतना सुंदर है कि मेरी आँखें भर आती हैं।,Hindi,no_distress_indicator,no_distress_indicator,0.0366,no_distress_indicator,0.0588
+T4-X010,उसके साथ हर मीटिंग से पहले मैं ऑफ़िस के वॉशरूम में रोती हूँ।,Hindi,distress_indicator,distress_indicator,0.8568,distress_indicator,0.944
+T4-X010,Woh purana gaana itna sundar hai ki meri aankhen bhar aati hain.,Hinglish,no_distress_indicator,no_distress_indicator,0.1411,no_distress_indicator,0.0586
+T4-X010,Uske saath har meeting se pehle main office ke washroom mein roti hoon.,Hinglish,distress_indicator,distress_indicator,0.8729,no_distress_indicator,0.0583

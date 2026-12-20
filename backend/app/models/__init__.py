@@ -2,6 +2,7 @@
 
 from backend.app.models.case import (
     Assessment,
+    AudioRun,
     AuditEvent,
     Case,
     EncryptionState,
@@ -10,9 +11,11 @@ from backend.app.models.case import (
     ReviewNote,
     Transcription,
 )
+from backend.app.models.user import User, UserSession
 
 __all__ = [
     "Assessment",
+    "AudioRun",
     "AuditEvent",
     "Case",
     "EncryptionState",
@@ -20,4 +23,6 @@ __all__ = [
     "Review",
     "ReviewNote",
     "Transcription",
+    "User",
+    "UserSession",
 ]

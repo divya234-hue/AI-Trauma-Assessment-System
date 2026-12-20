@@ -1,0 +1,152 @@
+{
+  "dataset_version": "synthetic-test-v4",
+  "synthetic": true,
+  "note": "Synthetic demonstration data: fictional sentences written by an AI assistant, not reviewed by experts. Labels are not diagnoses.",
+  "purpose": "Final evaluation only. Not for training or model selection.",
+  "dataset_fingerprint": "2d0470fb416559d3",
+  "labels": [
+    "no_distress_indicator",
+    "distress_indicator"
+  ],
+  "compared_with_rows": 1500,
+  "near_duplicate_threshold": 0.85,
+  "statistics": {
+    "rows": 120,
+    "scenarios": 30,
+    "labels": {
+      "no_distress_indicator": 60,
+      "distress_indicator": 60
+    },
+    "languages": {
+      "English": 40,
+      "Hindi": 40,
+      "Hinglish": 40
+    },
+    "words_per_text": {
+      "min": 9,
+      "mean": 13.2,
+      "max": 20
+    },
+    "mean_words_by_label": {
+      "distress_indicator": 14.8,
+      "no_distress_indicator": 11.6
+    },
+    "language_rule_disagreements": 1
+  },
+  "cues": {
+    "negation": {
+      "English": {
+        "distress_indicator": {
+          "with": 4,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 5,
+          "rows": 20
+        }
+      },
+      "Hindi": {
+        "distress_indicator": {
+          "with": 7,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 6,
+          "rows": 20
+        }
+      },
+      "Hinglish": {
+        "distress_indicator": {
+          "with": 7,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 6,
+          "rows": 20
+        }
+      }
+    },
+    "first person": {
+      "English": {
+        "distress_indicator": {
+          "with": 16,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 8,
+          "rows": 20
+        }
+      },
+      "Hindi": {
+        "distress_indicator": {
+          "with": 15,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 7,
+          "rows": 20
+        }
+      },
+      "Hinglish": {
+        "distress_indicator": {
+          "with": 15,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 7,
+          "rows": 20
+        }
+      }
+    },
+    "the": {
+      "English": {
+        "distress_indicator": {
+          "with": 14,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 17,
+          "rows": 20
+        }
+      }
+    },
+    "is / am": {
+      "English": {
+        "distress_indicator": {
+          "with": 1,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 2,
+          "rows": 20
+        }
+      },
+      "Hindi": {
+        "distress_indicator": {
+          "with": 11,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 4,
+          "rows": 20
+        }
+      },
+      "Hinglish": {
+        "distress_indicator": {
+          "with": 11,
+          "rows": 20
+        },
+        "no_distress_indicator": {
+          "with": 5,
+          "rows": 20
+        }
+      }
+    }
+  },
+  "rows": {
+    "test": 120
+  },
+  "fingerprints": {
+    "test": "2d0470fb416559d3"
+  }
+}

@@ -8,12 +8,13 @@ import { fillDays } from "../components/Charts.jsx";
 import { LANGUAGE_KEYS } from "../i18n.js";
 import { checkFile } from "../pages/Audio.jsx";
 import { SUPPORT_RESOURCES } from "../supportResources.js";
+import REGISTRY from "../../../ml/reports/registry.json";
 
 const SYSTEM = {
   app_version: "0.2.0",
   database: "ok",
   engine_name: "sahaara-rules",
-  engine_version: "1.0.0",
+  engine_version: "2.0.0",
   indicator_names: ["fear", "isolation"],
   speech_model: "faster-whisper small",
   speech_model_downloaded: true,
@@ -25,6 +26,14 @@ const SYSTEM = {
   max_audio_seconds: 120,
   languages: ["English", "Hindi", "Hinglish"],
 };
+
+const USERS = {
+  administrator: { id: 1, username: "admin", display_name: "Asha", role: "administrator", is_active: true },
+  operator: { id: 2, username: "op", display_name: "Om", role: "operator", is_active: true },
+  reviewer: { id: 3, username: "rev", display_name: "Riya", role: "reviewer", is_active: true },
+};
+const signInAs = (role) =>
+  api.authStatus.mockResolvedValue({ setup_required: false, user: USERS[role] });
 
 const CASE = {
   case_id: "SYN-EN-001",
@@ -38,16 +47,32 @@ const CASE = {
 
 const ANALYSIS = {
   engine_name: "sahaara-rules",
-  engine_version: "1.0.0",
+  engine_version: "2.0.0",
   sentence_count: 1,
   token_count: 4,
   language: { language: "English" },
-  indicators: { fear: ["afraid"] },
+  indicators: { fear: ["scared"] },
   evidence: [
     {
       indicator: "fear",
+      phrase: "scared",
+      listed_phrase: "scared",
+      sentence: "I am scared.",
+      start: 5,
+      end: 11,
+      status: "evidence",
+      source: "phrase_rule",
+      possibly_negated: false,
+    },
+    {
+      indicator: "fear",
       phrase: "afraid",
+      listed_phrase: "afraid",
       sentence: "I am not afraid.",
+      start: 22,
+      end: 28,
+      status: "negated",
+      source: "phrase_rule",
       possibly_negated: true,
     },
   ],
@@ -59,10 +84,37 @@ const ANALYSIS = {
   limitations: ["Keyword rules only."],
 };
 
-const detail = (status, allowed) => ({
+const TEXT = "I am scared. I am not afraid.";
+const PREDICTIONS = {
+  models: [
+    {
+      id: "baseline_v2",
+      title: "TF-IDF + logistic regression",
+      reason: null,
+      sentences: [
+        {
+          sentence: "I am scared.",
+          label: "distress_wording",
+          probability: 0.94,
+          words: [{ word: "scared.", effect: 0.4 }],
+          explained: true,
+        },
+      ],
+    },
+    { id: "transformer", title: "MuRIL", reason: "Not trained here.", sentences: null },
+  ],
+  agreement: [null],
+  sentences_not_checked: 0,
+  source: "trained_model",
+  experimental: true,
+};
+
+const detail = (status, allowed, permissions) => ({
   ...CASE,
   review_status: status,
-  text: "I am not afraid.",
+  text: TEXT,
+  submitted_by: "Om",
+  permissions: { analyze: true, review: true, delete: true, ...permissions },
   latest_assessment: {
     id: 1,
     created_at: CASE.created_at,
@@ -75,6 +127,7 @@ const detail = (status, allowed) => ({
     support_pathways: [],
     updated_at: CASE.created_at,
     completed_at: null,
+    reviewer: null,
     notes: [],
     corrections: [],
   },
@@ -90,12 +143,14 @@ const question = (id, values) => ({
 
 const httpError = (status, body) => ({ response: { status, data: body } });
 
-function open(path) {
+async function open(path) {
   render(
     <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>
   );
+  // Wait for the answer to "who is signed in?".
+  await act(async () => {});
   return userEvent.setup();
 }
 
@@ -105,6 +160,7 @@ beforeEach(() => {
     vi.spyOn(api, name).mockRejectedValue(new Error(`unexpected ${name}`));
   }
   api.system.mockResolvedValue(SYSTEM);
+  signInAs("administrator");
 });
 
 afterEach(() => vi.restoreAllMocks());
@@ -114,21 +170,23 @@ describe("overview", () => {
     api.dashboard.mockResolvedValue({
       total_cases: 37,
       awaiting_review: 21,
+      pending: 18,
       reviewed: 16,
       analyzed: 5,
+      indicators: [{ label: "fear", count: 4 }],
       cases_by_language: [{ label: "English", count: 37 }],
       recent_cases: [CASE],
       recent_activity: [],
     });
-    open("/");
-    const card = await screen.findByRole("link", { name: /Awaiting human/ });
-    expect(card).toHaveTextContent("21");
-    expect(card).toHaveAttribute("href", "/reviews");
+    await open("/");
+    const card = await screen.findByRole("link", { name: /Pending review/ });
+    expect(card).toHaveTextContent("18");
+    expect(card).toHaveAttribute("href", "/cases?status=pending");
     expect(screen.getByText("No activity yet")).toBeInTheDocument();
   });
 
   it("shows an error and no numbers when the backend is down, then retries", async () => {
-    const user = open("/");
+    const user = await open("/");
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Cannot reach the backend"
     );
@@ -140,7 +198,7 @@ describe("overview", () => {
   it("still shows system health when only the dashboard fails", async () => {
     api.dashboard.mockRejectedValue(httpError(500, { detail: "Broken" }));
     api.system.mockResolvedValue({ ...SYSTEM, database: "unavailable" });
-    open("/");
+    await open("/");
     expect(await screen.findByText("System health")).toBeInTheDocument();
     expect(await screen.findByText("Unavailable")).toBeInTheDocument();
   });
@@ -148,7 +206,7 @@ describe("overview", () => {
 
 describe("navigation and preferences", () => {
   it("switches language and theme and remembers them", async () => {
-    const user = open("/support");
+    const user = await open("/support");
     await user.click(screen.getByRole("button", { name: "हिन्दी" }));
     expect(
       screen.getByRole("heading", { name: "सहायता संसाधन" })
@@ -161,16 +219,16 @@ describe("navigation and preferences", () => {
     });
   });
 
-  it("ignores damaged saved preferences", () => {
+  it("ignores damaged saved preferences", async () => {
     localStorage.setItem("sahaara_preferences", '{"language":"xx"}');
-    open("/support");
+    await open("/support");
     expect(
       screen.getByRole("heading", { name: "Support Resources" })
     ).toBeInTheDocument();
   });
 
-  it("shows a page for unknown addresses", () => {
-    open("/nope");
+  it("shows a page for unknown addresses", async () => {
+    await open("/nope");
     expect(screen.getByText("Page not found")).toBeInTheDocument();
   });
 
@@ -182,7 +240,7 @@ describe("navigation and preferences", () => {
       page: 1,
       page_size: 8,
     });
-    const user = open("/cases");
+    const user = await open("/cases");
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "This page could not be shown"
     );
@@ -196,7 +254,7 @@ describe("navigation and preferences", () => {
 describe("case explorer", () => {
   it("sends filters to the API and offers to clear them", async () => {
     api.cases.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 8 });
-    const user = open("/cases?page=2");
+    const user = await open("/cases?page=2");
     await user.selectOptions(await screen.findByLabelText("Language"), "Hindi");
     await waitFor(() =>
       expect(api.cases).toHaveBeenLastCalledWith(
@@ -219,7 +277,7 @@ describe("case explorer", () => {
 
   it("keeps a filter chosen right after typing, and clears the box from the menu", async () => {
     api.cases.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 8 });
-    const user = open("/cases");
+    const user = await open("/cases");
     const box = screen.getByLabelText("Search by case ID");
     await user.type(box, "HI");
     await user.selectOptions(screen.getByLabelText("Language"), "Hindi");
@@ -240,7 +298,7 @@ describe("case explorer", () => {
       page,
       page_size: 8,
     }));
-    open("/cases?page=9");
+    await open("/cases?page=9");
     expect(await screen.findByText(/page 2 of 2/)).toBeInTheDocument();
     expect(screen.getByText("SYN-EN-001")).toBeInTheDocument();
   });
@@ -249,19 +307,19 @@ describe("case explorer", () => {
 describe("AI analysis", () => {
   it("requires confirmation, then shows evidence and uncertainty", async () => {
     api.analyzeText.mockResolvedValue(ANALYSIS);
-    const user = open("/analysis");
+    const user = await open("/analysis");
     const analyze = screen.getByRole("button", { name: "Analyze" });
-    await user.type(screen.getByLabelText(/Fictional text/), "I am not afraid.");
+    await user.type(screen.getByLabelText(/Fictional text/), TEXT);
     expect(analyze).toBeDisabled();
     await user.click(screen.getByRole("checkbox"));
     await user.click(analyze);
-    expect(await screen.findByText("Possibly negated")).toBeInTheDocument();
+    expect(await screen.findByText("Probably negated")).toBeInTheDocument();
     expect(
       screen.getByText("No confidence percentage is shown.")
     ).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/Fictional text/), " More.");
-    expect(screen.queryByText("Possibly negated")).not.toBeInTheDocument();
+    expect(screen.queryByText("Probably negated")).not.toBeInTheDocument();
   });
 
   it("drops an answer for text that was edited while waiting", async () => {
@@ -271,21 +329,21 @@ describe("AI analysis", () => {
         answer = resolve;
       })
     );
-    const user = open("/analysis");
-    await user.type(screen.getByLabelText(/Fictional text/), "I am not afraid.");
+    const user = await open("/analysis");
+    await user.type(screen.getByLabelText(/Fictional text/), TEXT);
     await user.click(screen.getByRole("checkbox"));
     await user.click(screen.getByRole("button", { name: "Analyze" }));
     await user.type(screen.getByLabelText(/Fictional text/), " More.");
     await act(async () => answer(ANALYSIS));
     expect(screen.getByText("No result yet")).toBeInTheDocument();
-    expect(screen.queryByText("Possibly negated")).not.toBeInTheDocument();
+    expect(screen.queryByText("Probably negated")).not.toBeInTheDocument();
   });
 
   it("never shows a result when the request fails", async () => {
     api.analyzeText.mockRejectedValue(
       httpError(422, { detail: [{ msg: "Value error, Enter at least one word" }] })
     );
-    const user = open("/analysis");
+    const user = await open("/analysis");
     await user.type(screen.getByLabelText(/Fictional text/), "??");
     await user.click(screen.getByRole("checkbox"));
     await user.click(screen.getByRole("button", { name: "Analyze" }));
@@ -304,14 +362,14 @@ describe("human review", () => {
     const inReview = detail("in_review", ["reviewed", "further_review"]);
     api.updateReview.mockResolvedValue(inReview);
     api.correctIndicator.mockResolvedValue(inReview);
-    const user = open("/cases/SYN-EN-001");
+    const user = await open("/cases/SYN-EN-001");
 
     await user.click(await screen.findByRole("button", { name: "Start review" }));
     expect(api.updateReview).toHaveBeenCalledWith("SYN-EN-001", {
       status: "in_review",
     });
 
-    await user.click(await screen.findByRole("button", { name: "Reject fear" }));
+    await user.click(await screen.findByRole("button", { name: "Disagree with fear" }));
     expect(api.correctIndicator).toHaveBeenCalledWith("SYN-EN-001", "fear", {
       decision: "rejected",
       reason: "",
@@ -333,7 +391,7 @@ describe("human review", () => {
   it("keeps the draft and shows the reason when saving fails", async () => {
     api.case.mockResolvedValue(detail("in_review", ["reviewed"]));
     api.updateReview.mockRejectedValue(httpError(409, { detail: "Conflict!" }));
-    const user = open("/cases/SYN-EN-001");
+    const user = await open("/cases/SYN-EN-001");
     const box = await screen.findByLabelText(/Conclusion in your own/);
     await user.type(box, "Keep me");
     await user.click(screen.getByRole("button", { name: "Save draft" }));
@@ -359,7 +417,7 @@ describe("check-in", () => {
       emotional_language: { cues: [] },
       limitations: ["Not a diagnosis."],
     });
-    const user = open("/check-in");
+    const user = await open("/check-in");
     const click = async (name) =>
       user.click(await screen.findByRole("button", { name }));
 
@@ -398,7 +456,7 @@ describe("audio", () => {
   it("reports a transcription failure without a transcript", async () => {
     api.transcriptions.mockResolvedValue([]);
     api.transcribe.mockRejectedValue(httpError(503, { detail: "Model missing" }));
-    const user = open("/audio");
+    const user = await open("/audio");
     await user.selectOptions(
       screen.getByLabelText("Source"),
       "Bundled English sample"
@@ -428,7 +486,7 @@ describe("deletion", () => {
 
   it("explains what goes and stays, and needs the typed case ID", async () => {
     api.deleteCase.mockResolvedValue({ case_id: CASE.case_id, removed: {} });
-    const user = open("/cases/SYN-EN-001");
+    const user = await open("/cases/SYN-EN-001");
     await user.click(await screen.findByRole("button", { name: "Delete case" }));
     const dialog = screen.getByRole("dialog", { name: "Delete SYN-EN-001?" });
     expect(dialog).toHaveTextContent("all AI analyses (1)");
@@ -452,7 +510,7 @@ describe("deletion", () => {
   });
 
   it("deletes nothing when cancelled", async () => {
-    const user = open("/cases/SYN-EN-001");
+    const user = await open("/cases/SYN-EN-001");
     await user.click(await screen.findByRole("button", { name: "Delete case" }));
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -461,7 +519,7 @@ describe("deletion", () => {
 
   it("keeps the dialog open and gives the reason when deletion fails", async () => {
     api.deleteCase.mockRejectedValue(httpError(500, { detail: "Disk problem" }));
-    const user = open("/cases/SYN-EN-001");
+    const user = await open("/cases/SYN-EN-001");
     await user.click(await screen.findByRole("button", { name: "Delete case" }));
     await user.type(screen.getByLabelText(/Type SYN-EN-001/), "SYN-EN-001");
     await user.click(screen.getByRole("button", { name: "Delete permanently" }));
@@ -469,7 +527,7 @@ describe("deletion", () => {
       "Nothing was deleted. Disk problem"
     );
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByText("I am not afraid.", { selector: ".prose" })).toBeInTheDocument();
+    expect(screen.getByText(TEXT, { selector: ".prose" })).toBeInTheDocument();
   });
 });
 
@@ -488,8 +546,8 @@ describe("saved transcripts", () => {
   it("keeps the machine text, saves a correction and can undo edits", async () => {
     api.transcriptions.mockResolvedValue([SAVED]);
     api.correctTranscription.mockResolvedValue(SAVED);
-    const user = open("/audio");
-    await user.click(await screen.findByText(/Transcript 7 · Hinglish/));
+    const user = await open("/audio");
+    await user.click(await screen.findByText(/Transcript 7, Hinglish/));
     const box = screen.getByLabelText(/edit to correct/);
     await user.type(box, " fixed");
     expect(
@@ -505,7 +563,7 @@ describe("saved transcripts", () => {
   it("is deleted after confirmation", async () => {
     api.transcriptions.mockResolvedValueOnce([SAVED]).mockResolvedValue([]);
     api.deleteTranscription.mockResolvedValue({ id: 7 });
-    const user = open("/audio");
+    const user = await open("/audio");
     await user.click(await screen.findByText(/Transcript 7/));
     await user.click(
       screen.getByRole("button", { name: "Delete transcript 7" })
@@ -524,9 +582,17 @@ describe("saved transcripts", () => {
       notice: "Check it.",
       saved_id: null,
       save_message: null,
+      segments: [
+        { start: 0, end: 2, text: "machine words", uncertain: true },
+      ],
+      quality: {
+        level: "check_carefully",
+        warnings: [{ code: "noisy", message: "Speech is hardly louder." }],
+        explanation: "Not a measure of accuracy.",
+      },
       audio_features: { pitch_median_hz: null },
     });
-    const user = open("/audio");
+    const user = await open("/audio");
     await user.selectOptions(screen.getByLabelText("Source"), "Bundled Hindi sample");
     await user.selectOptions(screen.getByLabelText("Spoken language"), "hinglish");
     await user.click(screen.getByRole("checkbox", { name: /is fictional/ }));
@@ -534,16 +600,20 @@ describe("saved transcripts", () => {
     expect(await screen.findByText(/large-v3-turbo/)).toHaveTextContent("Hinglish");
     expect(api.transcribe.mock.calls[0][0].get("language")).toBe("hinglish");
     expect(screen.getByText(/changes are lost/)).toBeInTheDocument();
+    const quality = screen.getByText("Check carefully").closest(".callout");
+    expect(quality).toHaveTextContent("Speech is hardly louder.");
+    expect(quality).toHaveTextContent("0.0 to 2.0 s: “machine words”");
+    expect(screen.getByText(/do not show what the speaker/)).toBeInTheDocument();
   });
 });
 
 describe("privacy", () => {
   it("states storage, limits and the real retention setting", async () => {
     api.system.mockResolvedValue({ ...SYSTEM, retention_days: 30 });
-    const user = open("/support");
+    const user = await open("/support");
     await user.click(screen.getByRole("link", { name: "Privacy notice" }));
     expect(await screen.findByText(/after 30 days/)).toBeInTheDocument();
-    expect(screen.getByText(/There is no login/)).toBeInTheDocument();
+    expect(screen.getByText(/Administrators and reviewers can read/)).toBeInTheDocument();
     expect(screen.getByText(/Backups made earlier/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "हिन्दी" }));
     expect(screen.getByText(/30 दिन/)).toBeInTheDocument();
@@ -551,7 +621,7 @@ describe("privacy", () => {
 
   it("shows check-in errors in Hindi", async () => {
     localStorage.setItem("sahaara_preferences", '{"language":"hi"}');
-    const user = open("/check-in");
+    const user = await open("/check-in");
     await user.click(screen.getByRole("checkbox"));
     await user.click(screen.getByRole("button", { name: "चेक-इन शुरू करें" }));
     const alert = await screen.findByRole("alert");
@@ -597,5 +667,215 @@ describe("shared data", () => {
 
   it("explains unknown server errors", () => {
     expect(errorMessage(httpError(500, null))).toContain("HTTP 500");
+  });
+});
+
+describe("accounts", () => {
+  it("asks for a sign-in, says when it is wrong, then opens the same page", async () => {
+    api.authStatus.mockResolvedValue({ setup_required: false, user: null });
+    api.cases.mockResolvedValue({ items: [CASE], total: 1, page: 1, page_size: 8 });
+    api.signIn
+      .mockRejectedValueOnce(httpError(401, { detail: "x" }))
+      .mockResolvedValue(USERS.reviewer);
+    const user = await open("/cases");
+    expect(screen.queryByText("SYN-EN-001")).not.toBeInTheDocument();
+    await user.type(screen.getByLabelText("Username"), "rev");
+    await user.type(screen.getByLabelText("Password"), "secret-pass");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("not correct");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByText("SYN-EN-001")).toBeInTheDocument();
+    expect(api.signIn).toHaveBeenLastCalledWith({
+      username: "rev",
+      password: "secret-pass",
+    });
+  });
+
+  it("creates the first administrator on a new installation", async () => {
+    api.authStatus.mockResolvedValue({ setup_required: true, user: null });
+    api.setUp.mockResolvedValue(USERS.administrator);
+    const user = await open("/settings");
+    await user.type(screen.getByLabelText(/Username/), "admin");
+    await user.type(screen.getByLabelText(/Name shown/), "Asha");
+    await user.type(screen.getByLabelText(/Password/), "long-password");
+    await user.click(screen.getByRole("button", { name: "Create account" }));
+    expect(await screen.findByText("Your account")).toBeInTheDocument();
+    expect(api.setUp).toHaveBeenCalledWith({
+      username: "admin",
+      display_name: "Asha",
+      password: "long-password",
+    });
+  });
+
+  it("shows help and privacy without an account", async () => {
+    api.authStatus.mockResolvedValue({ setup_required: false, user: null });
+    const user = await open("/support");
+    const menu = screen.getByRole("navigation");
+    expect(within(menu).getAllByRole("link")).toHaveLength(1);
+    await user.click(screen.getByRole("link", { name: "Privacy notice" }));
+    expect(screen.getByText("What not to enter")).toBeInTheDocument();
+    expect(api.system).not.toHaveBeenCalled();
+  });
+
+  it("offers a retry when the server cannot be reached", async () => {
+    api.authStatus.mockRejectedValue(new Error("offline"));
+    await open("/");
+    expect(screen.getByRole("alert")).toHaveTextContent("Cannot reach the backend");
+    expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
+  });
+
+  it("limits the menu and the controls to the role", async () => {
+    signInAs("operator");
+    api.case.mockResolvedValue(
+      detail("in_review", ["reviewed"], { review: false, delete: false })
+    );
+    await open("/cases/SYN-EN-001");
+    expect(await screen.findByText(/Only a reviewer can change/)).toBeInTheDocument();
+    for (const name of ["Disagree with fear", "Add note", "Delete case", "Save draft"]) {
+      expect(screen.queryByRole("button", { name })).not.toBeInTheDocument();
+    }
+    expect(screen.queryByRole("link", { name: "Team" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Human Review" })).not.toBeInTheDocument();
+  });
+
+  it("signs out", async () => {
+    api.signOut.mockResolvedValue("");
+    const user = await open("/settings");
+    await user.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByLabelText("Password")).toBeInTheDocument();
+  });
+
+  it("lets an administrator add and deactivate accounts", async () => {
+    api.users.mockResolvedValue(Object.values(USERS));
+    api.activity.mockResolvedValue({
+      items: [{ id: 1, case_id: null, action: "signed_in", detail: "", actor: "Riya", created_at: CASE.created_at }],
+      total: 1,
+      page: 1,
+      page_size: 15,
+    });
+    api.createUser.mockResolvedValue({ ...USERS.reviewer, username: "new" });
+    api.updateUser.mockResolvedValue(USERS.reviewer);
+    const user = await open("/team");
+    expect(await screen.findByText("Signed in")).toBeInTheDocument();
+    await user.type(screen.getByLabelText(/^Username/), "new");
+    await user.type(screen.getByLabelText(/Name shown/), "Nia");
+    await user.selectOptions(screen.getByLabelText(/^Role(?! of)/), "reviewer");
+    await user.type(screen.getByLabelText(/First password/), "long-password");
+    await user.click(screen.getByRole("button", { name: /Create account/ }));
+    expect(api.createUser).toHaveBeenCalledWith({
+      username: "new",
+      display_name: "Nia",
+      password: "long-password",
+      role: "reviewer",
+    });
+    // The administrator's own account has no such button.
+    const buttons = screen.getAllByRole("button", { name: "Deactivate and sign out" });
+    expect(buttons).toHaveLength(2);
+    await user.click(buttons[1]);
+    expect(api.updateUser).toHaveBeenCalledWith(3, { is_active: false });
+  });
+});
+
+describe("evidence and models", () => {
+  it("marks matches in the text and keeps set-aside matches apart", async () => {
+    api.case.mockResolvedValue(detail("pending", ["in_review"]));
+    await open("/cases/SYN-EN-001");
+    await screen.findByText("Set aside by a rule");
+    const marks = [...document.querySelectorAll(".marked mark")];
+    expect(marks.map((mark) => [mark.textContent, mark.className])).toEqual([
+      ["scared", "evidence"],
+      ["afraid", "negated"],
+    ]);
+    expect(document.querySelector(".marked")).toHaveTextContent(TEXT);
+  });
+
+  it("still shows results stored by engine version 1", async () => {
+    const old = detail("pending", ["in_review"]);
+    old.latest_assessment.result = {
+      ...ANALYSIS,
+      engine_version: "1.0.0",
+      evidence: [
+        { indicator: "fear", phrase: "afraid", sentence: "I am not afraid.", possibly_negated: true },
+      ],
+    };
+    api.case.mockResolvedValue(old);
+    await open("/cases/SYN-EN-001");
+    expect(await screen.findByText("Possibly negated")).toBeInTheDocument();
+    expect(document.querySelector(".marked")).toBeNull();
+  });
+
+  it("shows the reviewer's decision next to the AI output, with the name", async () => {
+    const reviewed = detail("in_review", ["reviewed"]);
+    reviewed.review.corrections = [
+      { indicator: "fear", decision: "rejected", reason: "Film", author: "Riya", updated_at: CASE.created_at },
+    ];
+    api.case.mockResolvedValue(reviewed);
+    await open("/cases/SYN-EN-001");
+    expect(await screen.findByText("Reviewer disagrees")).toBeInTheDocument();
+    expect(screen.getByText(/^Riya, /)).toBeInTheDocument();
+  });
+
+  it("asks the trained models only on request and reports a missing one", async () => {
+    api.case.mockResolvedValue(detail("pending", ["in_review"]));
+    api.predictModels.mockResolvedValue(PREDICTIONS);
+    const user = await open("/cases/SYN-EN-001");
+    const ask = await screen.findByRole("button", { name: "Ask the models" });
+    expect(api.predictModels).not.toHaveBeenCalled();
+    await user.click(ask);
+    expect(await screen.findByText("Distress wording")).toBeInTheDocument();
+    const panel = ask.closest("section") ?? document.querySelector(".predictions");
+    expect(panel).toHaveTextContent("estimated 94% distress wording");
+    expect(panel).toHaveTextContent("“scared.” raises it by 40 points");
+    expect(panel).toHaveTextContent("MuRIL is not available. Not trained here.");
+    expect(panel).toHaveTextContent("not proof of trauma or abuse");
+  });
+
+  it("explains an empty model registry", async () => {
+    api.models.mockResolvedValue({
+      registry: null,
+      available: [{ id: "transformer", title: "MuRIL", reason: "Switched off." }],
+    });
+    await open("/models");
+    expect(await screen.findByText("No evaluation results yet")).toBeInTheDocument();
+    expect(screen.getByText("Switched off.")).toBeInTheDocument();
+  });
+
+  it("shows the saved evaluation figures", async () => {
+    api.models.mockResolvedValue({ registry: REGISTRY, available: [] });
+    const user = await open("/models");
+    expect(await screen.findByText("Scores on the same sentences")).toBeInTheDocument();
+    const newest = REGISTRY.evaluations.at(-1);
+    const { accuracy } = newest.models.transformer;
+    expect(
+      screen.getAllByRole("cell", { name: accuracy.toFixed(3) })
+    ).not.toHaveLength(0);
+    expect(screen.getByText(/uncertain”$/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: REGISTRY.evaluations[0].title }));
+    expect(screen.queryByText(/uncertain”$/)).not.toBeInTheDocument();
+  });
+});
+
+describe("analytics", () => {
+  it("shows review activity and audio figures", async () => {
+    const none = { attempts: 0, audio_minutes: 0, median_processing_seconds: null, by_outcome: [], by_language: [], by_quality: [] };
+    const data = {
+      total_cases: 2, analyzed_cases: 1, reviewed_cases: 1, completion_percent: 50,
+      cases_by_language: [], cases_by_status: [], cases_by_source: [], indicators: [],
+      analyses_per_day: [], reviews_completed_per_day: [], review_actions_per_day: [],
+      review_actions_by_person: [{ label: "Riya", count: 3 }],
+      corrections_by_decision: [{ label: "rejected", count: 1 }],
+      audio: none,
+    };
+    api.analytics.mockResolvedValue(data);
+    const user = await open("/analytics");
+    expect(await screen.findByText("No audio processed in this period")).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "Riya" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "Disagreed" })).toBeInTheDocument();
+    api.analytics.mockResolvedValue({
+      ...data,
+      audio: { ...none, attempts: 4, by_outcome: [{ label: "rejected", count: 4 }] },
+    });
+    await user.click(screen.getByRole("button", { name: "Last 7 days" }));
+    expect(await screen.findByRole("cell", { name: "File refused" })).toBeInTheDocument();
   });
 });

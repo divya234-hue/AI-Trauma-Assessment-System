@@ -52,6 +52,10 @@ class TranscriptSegment(TypedDict):
     start: float
     end: float
     text: str
+    # The model's own figures. They are not accuracy; see transcript_quality.py.
+    average_log_probability: float
+    no_speech_probability: float
+    compression_ratio: float
 
 
 class TranscriptionResult(TypedDict):
@@ -187,6 +191,9 @@ def _transcribe(
                 "start": segment.start,
                 "end": segment.end,
                 "text": segment.text.strip(),
+                "average_log_probability": round(segment.avg_logprob, 3),
+                "no_speech_probability": round(segment.no_speech_prob, 3),
+                "compression_ratio": round(segment.compression_ratio, 3),
             }
             for segment in segments
         ]

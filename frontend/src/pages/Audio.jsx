@@ -24,7 +24,7 @@ const SAMPLES = {
 };
 
 const LANGUAGE_NAMES = { en: "English", hi: "Hindi", hinglish: "Hinglish" };
-const languageName = (code) => LANGUAGE_NAMES[code] ?? code;
+export const languageName = (code) => LANGUAGE_NAMES[code] ?? code;
 
 /** Return a reason to refuse the file, or "". The server checks again. */
 export function checkFile(file, maxMb) {
@@ -39,11 +39,51 @@ export function checkFile(file, maxMb) {
   return "";
 }
 
+export const QUALITY = {
+  no_warnings: "No quality warnings",
+  check_carefully: "Check carefully",
+  unreliable: "Probably unreliable",
+};
+
+function Quality({ quality, segments }) {
+  const uncertain = segments.filter((segment) => segment.uncertain);
+  return (
+    <div className={`callout column ${quality.level}`} role="status">
+      <strong>{QUALITY[quality.level]}</strong>
+      {quality.warnings.length > 0 && (
+        <ul>
+          {quality.warnings.map((warning) => (
+            <li key={warning.code}>{warning.message}</li>
+          ))}
+        </ul>
+      )}
+      {uncertain.length > 0 && (
+        <>
+          <span>Listen again to these passages:</span>
+          <ul>
+            {uncertain.map((segment) => (
+              <li key={segment.start}>
+                {segment.start.toFixed(1)} to {segment.end.toFixed(1)} s: “
+                {segment.text.trim()}”
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <small>{quality.explanation}</small>
+    </div>
+  );
+}
+
 function Features({ features }) {
   const hertz = (value) => (value === null ? "Not measured" : `${value} Hz`);
   return (
     <details>
-      <summary>Experimental sound measurements</summary>
+      <summary>Sound measurements, separate from the text evidence</summary>
+      <p className="hint">
+        These describe the recording only. They do not show what the speaker
+        feels, and no rule, model or review uses them.
+      </p>
       <dl className="facts">
         <dt>Duration</dt>
         <dd>{features.duration_seconds} s</dd>
@@ -141,8 +181,8 @@ function SavedTranscript({ item, onChanged, onDeleted }) {
   return (
     <details>
       <summary>
-        Transcript {item.id} · {languageName(item.language)} ·{" "}
-        {formatDateTime(item.created_at)} ·{" "}
+        Transcript {item.id}, {languageName(item.language)},{" "}
+        {formatDateTime(item.created_at)},{" "}
         {item.corrected_text ? "corrected" : "not corrected"}
       </summary>
       <p className="hint">Made by the Whisper {item.model_size} model</p>
@@ -322,9 +362,9 @@ export default function Audio() {
               ) : (
                 <>
                   <p className="hint">
-                    Language: {languageName(job.result.language)} · Model:
-                    Whisper {job.result.model_size}
-                    {job.result.saved_id ? " · saved" : " · not saved"}
+                    Language: {languageName(job.result.language)}. Model:
+                    Whisper {job.result.model_size}.
+                    {job.result.saved_id ? " Saved." : " Not saved."}
                   </p>
                   <TranscriptEditor
                     machineText={job.result.text}
@@ -333,6 +373,10 @@ export default function Audio() {
                   />
                 </>
               )}
+              <Quality
+                quality={job.result.quality}
+                segments={job.result.segments}
+              />
               <Features features={job.result.audio_features} />
               <p className="hint">{job.result.notice}</p>
             </div>

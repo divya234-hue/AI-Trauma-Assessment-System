@@ -2,6 +2,18 @@
 
 Base URL: `http://127.0.0.1:8000`. Interactive documentation with full schemas is at `/docs` while the backend runs.
 
+## Signing in
+
+Log in with `POST /api/v1/auth/login`. The answer sets an `HttpOnly` cookie named `sahaara_session`, which the browser sends with every later request. Everything needs it except `/health`, `/auth/status`, `/auth/setup`, `/auth/login` and `/auth/logout`.
+
+```powershell
+$login = @{ username = "asha"; password = "fictional-pass-1" } | ConvertTo-Json
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/auth/login -Method Post -ContentType application/json -Body $login -SessionVariable session
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/cases -WebSession $session
+```
+
+The [role table](architecture.md#roles) shows who may do what.
+
 ## Endpoints
 
 Paths below start with `/api/v1`, except `/health`.
@@ -9,11 +21,21 @@ Paths below start with `/api/v1`, except `/health`.
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/health` | Process check |
+| GET | `/auth/status` | Whether setup is needed, and who is signed in |
+| POST | `/auth/setup` | Create the first administrator; only while there are no accounts |
+| POST | `/auth/login`, `/auth/logout` | Start or end a session |
+| GET | `/auth/me` | The signed-in account |
+| POST | `/auth/password` | Change your own password; ends your other sessions |
+| GET, POST | `/users` | List or create accounts (administrator) |
+| PATCH | `/users/{user_id}` | Change name, role, password or active state (administrator) |
+| GET | `/activity` | All recorded actions; `page`, `page_size` (administrator) |
+| GET | `/models` | Saved evaluation results, and which experimental models can run |
+| POST | `/models/predict` | Experimental prediction for each sentence; stores nothing |
 | GET | `/system` | Database state, engine and model information, upload limits |
-| GET | `/dashboard` | Counts, recent cases and recent activity |
-| GET | `/analytics` | Counts and daily trends; optional `date_from`, `date_to` |
+| GET | `/dashboard` | Counts, languages, indicators, recent cases and activity |
+| GET | `/analytics` | Counts, daily trends, review activity and audio statistics; optional `date_from`, `date_to` |
 | GET | `/cases` | List cases (parameters below) |
-| POST | `/cases` | Save a fictional case |
+| POST | `/cases` | Save a fictional case; `run_analysis: true` also analyzes it |
 | GET | `/cases/{case_id}` | Case, latest analysis, review and history |
 | DELETE | `/cases/{case_id}` | Permanently delete a case and everything linked to it |
 | POST | `/cases/{case_id}/assessments` | Run and store an analysis |
@@ -22,7 +44,7 @@ Paths below start with `/api/v1`, except `/health`.
 | PUT | `/cases/{case_id}/review/corrections/{indicator}` | Confirm, reject or add an indicator |
 | POST | `/analysis/text` | Analyze text without storing it |
 | POST | `/transcriptions` | Transcribe an upload or bundled sample |
-| GET | `/transcriptions` | Latest 50 saved transcripts |
+| GET | `/transcriptions` | Latest 50 saved transcripts that you may see |
 | PATCH | `/transcriptions/{id}` | Save a corrected transcript |
 | DELETE | `/transcriptions/{id}` | Permanently delete a saved transcript |
 | GET | `/assessments/questionnaire` | Check-in questions; `language=en` or `hi` |
@@ -60,13 +82,35 @@ Part of the response:
 ```json
 {
   "evidence": [
-    {"indicator": "fear", "phrase": "afraid", "sentence": "I am not afraid.", "possibly_negated": true},
-    {"indicator": "urgent_request", "phrase": "please help", "sentence": "Please help me.", "possibly_negated": false}
+    {"indicator": "fear", "phrase": "afraid", "start": 9, "end": 15, "status": "negated",
+     "note": "A nearby negation probably reverses the meaning.", "sentence": "I am not afraid."},
+    {"indicator": "urgent_request", "phrase": "please help", "start": 17, "end": 28, "status": "evidence",
+     "note": "", "sentence": "Please help me."}
   ],
   "numeric_confidence": null,
   "human_review_required": true
 }
 ```
+
+`text[start:end]` is the matched text. Analyses saved before version 2.0.0 have no `start`, `end`, `status` or `note`.
+
+`POST /models/predict` takes the same body. For every model it returns either `sentences` or a `reason` why the model cannot run:
+
+```json
+{
+  "models": [
+    {"id": "transformer", "title": "MuRIL", "reason": null, "sentences": [
+      {"sentence": "…", "label": "uncertain", "probability": 0.71, "words": [{"word": "…", "effect": 0.32}], "explained": true}
+    ]}
+  ],
+  "agreement": ["uncertain"],
+  "sentences_not_checked": 0,
+  "source": "trained_model",
+  "experimental": true
+}
+```
+
+Labels are `distress_wording`, `no_distress_wording`, `uncertain` and `not_recognized`. They describe the wording of one sentence, not a person. The values above only show the format.
 
 Complete a review:
 
@@ -75,7 +119,7 @@ PATCH /api/v1/cases/SYN-EN-001/review
 {"status": "reviewed", "conclusion": "Discuss legal options.", "support_pathways": ["legal"]}
 ```
 
-`POST /transcriptions` takes form data: `confirm_synthetic=true`, then either `file` or `sample_id`, and optionally `language` (`en`, `hi`, `hinglish`) and `save`. Files can be WAV, MP3, M4A, FLAC, OGG or WebM, up to 10 MB and 120 seconds.
+`POST /transcriptions` takes form data: `confirm_synthetic=true`, then either `file` or `sample_id`, and optionally `language` (`en`, `hi`, `hinglish`) and `save`. Files can be WAV, MP3, M4A, FLAC, OGG or WebM, up to 10 MB and 120 seconds. The result includes `quality` with a level and warnings, and marks doubtful passages with `uncertain`.
 
 Deleting a case returns status 200 and what was removed:
 
@@ -91,11 +135,13 @@ Errors are JSON with a `detail` field: a sentence, or a list of `{type, loc, msg
 | Code | Meaning |
 |---|---|
 | 400 | Request not addressed to `localhost` or `127.0.0.1` |
-| 403 | Change requested by a website that is not allowed |
-| 404 | Case or transcript not found |
-| 409 | Not allowed in the review's current status |
+| 401 | Not signed in, session ended, or wrong username or password |
+| 403 | Your role does not allow this, or the change was requested by a website that is not allowed |
+| 404 | Not found, or not visible to you |
+| 409 | Not allowed in the review's current status, username taken, or setup already done |
 | 411 | Request without a declared size |
 | 413 | Request or file too large |
 | 422 | Invalid input or audio |
+| 429 | Too many wrong passwords; `Retry-After` gives the seconds to wait |
 | 500 | Unexpected error, or a stored record that cannot be decrypted |
 | 503 | Speech model unavailable |

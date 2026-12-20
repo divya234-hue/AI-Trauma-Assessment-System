@@ -17,14 +17,19 @@ from backend.app.models import (
     Review,
     ReviewNote,
     Transcription,
+    User,
 )
 from backend.app.models.case import utc_now
 from backend.app.schemas.workspace import (
     CaseDeletionResult,
     TranscriptionDeletionResult,
 )
-from backend.app.services.case_service import get_case, record_event
-from backend.app.services.transcription_service import TranscriptionNotFoundError
+from backend.app.services.audit_service import record_event
+from backend.app.services.case_service import get_case, may_delete
+from backend.app.services.transcription_service import (
+    TranscriptionNotFoundError,
+    require_own_transcription,
+)
 
 
 CASE_DELETED = "case_deleted"
@@ -65,8 +70,14 @@ def _remove_case(session: Session, case: Case) -> CaseDeletionResult:
     return CaseDeletionResult(case_id=case.case_id, removed=removed)
 
 
-def delete_case(session: Session, case_id: str) -> CaseDeletionResult:
+class DeletionNotAllowedError(PermissionError):
+    """The signed-in person may see this case but not delete it."""
+
+
+def delete_case(session: Session, case_id: str, user: User) -> CaseDeletionResult:
     case = get_case(session, case_id)
+    if not may_delete(case, user):
+        raise DeletionNotAllowedError
     result = _remove_case(session, case)
     session.commit()
     return result
@@ -87,8 +98,9 @@ def _remove_transcription(session: Session, transcription_id: int) -> None:
 
 
 def delete_transcription(
-    session: Session, transcription_id: int
+    session: Session, transcription_id: int, user: User
 ) -> TranscriptionDeletionResult:
+    require_own_transcription(session, transcription_id, user)
     _remove_transcription(session, transcription_id)
     session.commit()
     return TranscriptionDeletionResult(id=transcription_id)

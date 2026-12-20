@@ -2,13 +2,20 @@ import isolated_env  # noqa: F401  (must come first)
 import unittest
 from unittest.mock import patch
 
+from accounts import sign_in_administrator
 from fastapi.testclient import TestClient
 
+from backend.app.database.init_db import init_db
 from backend.app.main import app
 from ai_engine.speech.speech_to_text import SYNTHETIC_AUDIO_DIR
 
 
 client = TestClient(app, base_url="http://localhost")
+
+
+def setUpModule() -> None:
+    init_db()
+    sign_in_administrator(client)
 
 
 class AssessmentAPITests(unittest.TestCase):

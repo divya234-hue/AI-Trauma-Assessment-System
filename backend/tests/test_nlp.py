@@ -3,10 +3,15 @@ import unittest
 from pathlib import Path
 
 from ai_engine.assessment.explanation import analyze_text, split_sentences
-from ai_engine.nlp.indicator_detection import detect_indicators
+from ai_engine.nlp.indicator_detection import detect_indicators, find_indicator_matches
 from ai_engine.nlp.emotion_analysis import analyze_emotion_cues
 from ai_engine.nlp.language_detection import detect_language
-from ai_engine.nlp.text_preprocessing import normalize_text, tokenize_text
+from ai_engine.nlp.spelling import canonical_token
+from ai_engine.nlp.text_preprocessing import (
+    normalize_text,
+    tokenize_text,
+    tokenize_with_spans,
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -42,7 +47,50 @@ class TextPreprocessingTests(unittest.TestCase):
             normalize_text(None)  # type: ignore[arg-type]
 
 
+    def test_spans_point_at_the_original_text_and_count_clauses(self) -> None:
+        text = "I DON\u2019T know \u2014 मुझे डर है।\nक्\u200dया?"
+        spans = tokenize_with_spans(text)
+        self.assertEqual(
+            [span.token for span in spans],
+            ["i", "don't", "know", "मुझे", "डर", "है", "क्या"],
+        )
+        self.assertEqual(text[spans[1].start : spans[1].end], "DON\u2019T")
+        self.assertEqual(len({span.clause for span in spans}), 3)
+        with self.assertRaises(TypeError):
+            tokenize_with_spans(None)  # type: ignore[arg-type]
+
+    def test_spelling_variants_share_one_form_and_words_are_not_guessed(self) -> None:
+        for spelling, expected in (
+            ("nhi", "nahi"), ("bohot", "bahut"), ("scaaaared", "scared"),
+            ("dhamkiyan", "dhamki"), ("ज़रूरत", "जरूरत"), ("चाहिये", "चाहिए"),
+            ("shared", "shared"), ("sacred", "sacred"), ("naya", "naya"),
+        ):
+            with self.subTest(spelling=spelling):
+                self.assertEqual(
+                    canonical_token(normalize_text(spelling)), expected
+                )
+
+
 class IndicatorDetectionTests(unittest.TestCase):
+    def test_challenge_cases_for_spelling_negation_and_context(self) -> None:
+        path = PROJECT_ROOT / "data" / "synthetic" / "indicator_challenge_cases.json"
+        for case in json.loads(path.read_text(encoding="utf-8"))["cases"]:
+            found = {"evidence": set(), "negated": set(), "everyday_meaning": set()}
+            for match in find_indicator_matches(case["text"]):
+                found[match["status"]].add(match["indicator"])
+            with self.subTest(case=case["case_id"], text=case["text"]):
+                self.assertEqual(found, {key: set(case[key]) for key in found})
+
+    def test_every_match_quotes_the_exact_original_text(self) -> None:
+        text = "Main  bahut DARR bhi lagta hai\u2026 Mujhe dar nahi, kehte hain."
+        matches = find_indicator_matches(text)
+        self.assertEqual(
+            [(text[m["start"] : m["end"]], m["status"]) for m in matches],
+            [("DARR bhi lagta", "evidence"), ("dar", "negated")],
+        )
+        self.assertEqual(matches[0]["listed_phrase"], "darr lagta")
+        self.assertTrue(matches[1]["note"])
+
     def test_returns_matched_evidence_and_prefers_longest_phrase(self) -> None:
         self.assertEqual(
             detect_indicators("Please help me. Someone keeps following me."),
@@ -123,6 +171,28 @@ class ExplanationTests(unittest.TestCase):
         for text, expected in examples:
             with self.subTest(text=text):
                 self.assertEqual(detect_language(text)["language"], expected)
+
+    def test_negated_and_everyday_matches_are_shown_but_not_counted(self) -> None:
+        result = analyze_text("I am not afraid. The following day I was alone.")
+        self.assertEqual(result["indicators"], {"isolation": ["alone"]})
+        self.assertEqual(result["score"], 1)
+        self.assertEqual(
+            [(item["status"], item["sentence"]) for item in result["evidence"]],
+            [
+                ("negated", "I am not afraid."),
+                ("everyday_meaning", "The following day I was alone."),
+                ("evidence", "The following day I was alone."),
+            ],
+        )
+        self.assertIn("2 more matches were set aside", result["summary"])
+
+    def test_only_set_aside_matches_never_read_as_wellbeing(self) -> None:
+        result = analyze_text("Mujhe darr nhi lagta.")
+        self.assertEqual(result["indicators"], {})
+        self.assertIn("not evidence that the person is well", result["summary"])
+        self.assertTrue(
+            any("other words" in reason for reason in result["uncertainty"])
+        )
 
     def test_no_match_is_not_described_as_safe(self) -> None:
         result = analyze_text("The weather is clear today.")

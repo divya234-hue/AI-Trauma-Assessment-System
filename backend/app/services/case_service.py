@@ -14,20 +14,27 @@ from backend.app.models import (
     IndicatorCorrection,
     Review,
     ReviewNote,
+    User,
 )
 from backend.app.models.case import utc_now
 from backend.app.schemas.workspace import (
-    ActivityItem,
     AssessmentRecord,
     CaseCreate,
     CaseDetail,
     CaseListItem,
     CasePage,
+    CasePermissions,
     CorrectionUpdate,
     ReviewRecord,
     ReviewUpdate,
     TextAnalysisRequest,
 )
+from backend.app.security.permissions import (
+    ADMINISTRATOR,
+    OPERATOR,
+    visible_cases,
+)
+from backend.app.services.audit_service import record_event, to_activity
 
 
 ALLOWED_TRANSITIONS: dict[str, tuple[str, ...]] = {
@@ -46,22 +53,6 @@ class CaseNotFoundError(LookupError):
 
 class ReviewConflictError(ValueError):
     """The change is not valid in the review's current state."""
-
-
-def record_event(
-    session: Session, action: str, detail: str = "", case: Case | None = None
-) -> None:
-    session.add(AuditEvent(case=case, action=action, detail=detail))
-
-
-def to_activity(event: AuditEvent) -> ActivityItem:
-    return ActivityItem(
-        id=event.id,
-        case_id=event.case.case_id if event.case else None,
-        action=event.action,
-        detail=event.detail,
-        created_at=event.created_at,
-    )
 
 
 def day_range(column, date_from: date | None, date_to: date | None) -> list:
@@ -100,6 +91,7 @@ def _case_rows() -> Select:
 
 def list_cases(
     session: Session,
+    user: User,
     *,
     search: str = "",
     language: str | None = None,
@@ -111,7 +103,7 @@ def list_cases(
     page: int = 1,
     page_size: int = 10,
 ) -> CasePage:
-    conditions = day_range(Case.created_at, date_from, date_to)
+    conditions = [visible_cases(user), *day_range(Case.created_at, date_from, date_to)]
     if search:
         conditions.append(Case.case_id.icontains(search, autoescape=True))
     if language:
@@ -138,19 +130,37 @@ def list_cases(
     )
 
 
-def recent_cases(session: Session, limit: int = 5) -> list[CaseListItem]:
+def recent_cases(session: Session, user: User, limit: int = 5) -> list[CaseListItem]:
     rows = session.execute(
-        _case_rows().order_by(Review.updated_at.desc(), Case.id).limit(limit)
+        _case_rows()
+        .where(visible_cases(user))
+        .order_by(Review.updated_at.desc(), Case.id)
+        .limit(limit)
     )
     return [CaseListItem(**_list_fields(*row)) for row in rows]
 
 
-def get_case_detail(session: Session, case_id: str) -> CaseDetail:
+def may_delete(case: Case, user: User) -> bool:
+    """An operator may withdraw an own case until someone starts its review."""
+    return user.role == ADMINISTRATOR or (
+        user.role == OPERATOR
+        and case.created_by_id == user.id
+        and case.review.status == "pending"
+    )
+
+
+def get_case_detail(session: Session, case_id: str, user: User) -> CaseDetail:
     case = get_case(session, case_id)
     latest = case.assessments[-1] if case.assessments else None
     return CaseDetail(
         **_list_fields(case, case.review.status, latest is not None),
         text=case.text,
+        submitted_by=case.created_by.display_name if case.created_by else None,
+        permissions=CasePermissions(
+            analyze=True,
+            review=user.role != OPERATOR,
+            delete=may_delete(case, user),
+        ),
         latest_assessment=(
             AssessmentRecord.model_validate(latest) if latest else None
         ),
@@ -178,20 +188,23 @@ def _next_case_id(session: Session, row_id: int) -> str:
     return f"{prefix}{max(row_id, highest + 1):04d}"
 
 
-def create_case(session: Session, payload: CaseCreate) -> CaseDetail:
+def create_case(session: Session, payload: CaseCreate, user: User) -> CaseDetail:
     case = Case(
         case_id="pending",
         language=payload.language,
         text=payload.text,
         source="user_created",
         review=Review(),
+        created_by_id=user.id,
     )
     session.add(case)
     session.flush()
     case.case_id = _next_case_id(session, case.id)
     record_event(session, "case_created", case=case)
+    if payload.run_analysis:
+        _add_assessment(session, case)
     session.commit()
-    return get_case_detail(session, case.case_id)
+    return get_case_detail(session, case.case_id, user)
 
 
 def analyze_submission(payload: TextAnalysisRequest) -> TextAnalysis:
@@ -205,8 +218,7 @@ def analyze_submission(payload: TextAnalysisRequest) -> TextAnalysis:
     return result
 
 
-def assess_case(session: Session, case_id: str) -> CaseDetail:
-    case = get_case(session, case_id)
+def _add_assessment(session: Session, case: Case) -> None:
     result = analyze_text(case.text)
     case.assessments.append(
         Assessment(engine_version=result["engine_version"], result=dict(result))
@@ -219,12 +231,16 @@ def assess_case(session: Session, case_id: str) -> CaseDetail:
         f"{result['engine_name']} {result['engine_version']}",
         case,
     )
+
+
+def assess_case(session: Session, case_id: str, user: User) -> CaseDetail:
+    _add_assessment(session, get_case(session, case_id))
     session.commit()
-    return get_case_detail(session, case_id)
+    return get_case_detail(session, case_id, user)
 
 
 def update_review(
-    session: Session, case_id: str, payload: ReviewUpdate
+    session: Session, case_id: str, payload: ReviewUpdate, user: User
 ) -> CaseDetail:
     case = get_case(session, case_id)
     review = case.review
@@ -255,22 +271,27 @@ def update_review(
         review.status = payload.status
         review.completed_at = utc_now() if payload.status == "reviewed" else None
 
+    review.reviewer_id = user.id
     review.updated_at = utc_now()
     session.commit()
-    return get_case_detail(session, case_id)
+    return get_case_detail(session, case_id, user)
 
 
-def add_note(session: Session, case_id: str, text: str) -> CaseDetail:
+def add_note(session: Session, case_id: str, text: str, user: User) -> CaseDetail:
     case = get_case(session, case_id)
-    case.review.notes.append(ReviewNote(text=text))
+    case.review.notes.append(ReviewNote(text=text, author_id=user.id))
     case.review.updated_at = utc_now()
     record_event(session, "note_added", case=case)
     session.commit()
-    return get_case_detail(session, case_id)
+    return get_case_detail(session, case_id, user)
 
 
 def correct_indicator(
-    session: Session, case_id: str, indicator: str, payload: CorrectionUpdate
+    session: Session,
+    case_id: str,
+    indicator: str,
+    payload: CorrectionUpdate,
+    user: User,
 ) -> CaseDetail:
     case = get_case(session, case_id)
     review = case.review
@@ -295,9 +316,10 @@ def correct_indicator(
         review.corrections.append(correction)
     correction.decision = payload.decision
     correction.reason = payload.reason
+    correction.author_id = user.id
     correction.updated_at = review.updated_at = utc_now()
     record_event(
         session, "indicator_corrected", f"{indicator}: {payload.decision}", case
     )
     session.commit()
-    return get_case_detail(session, case_id)
+    return get_case_detail(session, case_id, user)

@@ -1,0 +1,787 @@
+{
+  "data": "synthetic",
+  "note": "Synthetic demonstration data: fictional sentences written by an AI assistant, not reviewed by experts. Not clinical accuracy.",
+  "models": [
+    {
+      "id": "baseline_v1",
+      "title": "TF-IDF + logistic regression, version 1",
+      "model_name": "baseline-tfidf-logreg",
+      "dataset_version": "synthetic-distress-v1",
+      "dataset_fingerprint": "f0a4157181ac333b",
+      "seed": 42,
+      "trained_at": "2026-12-19T06:04:24+00:00",
+      "versions": {
+        "python": "3.12.10",
+        "scikit-learn": "1.10.0"
+      },
+      "sha256": "f5c99bebbff1796f04ab11a9e69541986a01f237f6d296ed360af07728183cd2"
+    },
+    {
+      "id": "baseline_v2",
+      "title": "TF-IDF + logistic regression",
+      "model_name": "baseline-v2-tfidf-logreg",
+      "dataset_version": "synthetic-distress-v2",
+      "dataset_fingerprint": "b5218d85d661fc45",
+      "seed": 42,
+      "trained_at": "2026-12-19T06:33:54+00:00",
+      "versions": {
+        "python": "3.12.10",
+        "scikit-learn": "1.10.0"
+      },
+      "sha256": "4d53ca8ddfce276a19e00383c81feed4559958d2b0ac4dd4343836e2454fe028"
+    },
+    {
+      "id": "transformer",
+      "title": "MuRIL",
+      "model_name": "transformer-v1-muril-base-cased",
+      "dataset_version": "synthetic-distress-v2",
+      "dataset_fingerprint": "b5218d85d661fc45",
+      "seed": 42,
+      "trained_at": "2026-12-19T07:56:36+00:00",
+      "versions": {
+        "python": "3.12.10",
+        "torch": "2.16.0+cu132",
+        "transformers": "5.27.1"
+      },
+      "sha256": "d294ea8639c6173213496ed3f525eb1573a26f18a856cb401b37c8c40d190816"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "splits",
+      "title": "Version 1 training, validation and test",
+      "dataset_version": "synthetic-distress-v1",
+      "dataset_fingerprint": "f0a4157181ac333b",
+      "rows": {
+        "train": 420,
+        "validation": 90,
+        "test": 90
+      }
+    },
+    {
+      "id": "splits_v2",
+      "title": "Version 2 training and validation",
+      "dataset_version": "synthetic-distress-v2",
+      "dataset_fingerprint": "b5218d85d661fc45",
+      "rows": {
+        "train": 870,
+        "validation": 240
+      }
+    },
+    {
+      "id": "test_v2",
+      "title": "Test set for the version 2 baseline",
+      "dataset_version": "synthetic-test-v2",
+      "dataset_fingerprint": "4b9ea6debeff5091",
+      "rows": {
+        "test": 150
+      }
+    },
+    {
+      "id": "test_v3",
+      "title": "Test set for MuRIL",
+      "dataset_version": "synthetic-test-v3",
+      "dataset_fingerprint": "e83674b1de382045",
+      "rows": {
+        "test": 150
+      }
+    },
+    {
+      "id": "test_v4",
+      "title": "Test set for the calibration experiment",
+      "dataset_version": "synthetic-test-v4",
+      "dataset_fingerprint": "2d0470fb416559d3",
+      "rows": {
+        "test": 120
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "dataset": "test_v2",
+      "title": "Test set for the version 2 baseline",
+      "dataset_version": "synthetic-test-v2",
+      "dataset_fingerprint": "4b9ea6debeff5091",
+      "rows": 150,
+      "used_up": true,
+      "report": "ml/reports/baseline_v2/metrics.json",
+      "models": {
+        "baseline_v1": {
+          "title": "TF-IDF + logistic regression, version 1",
+          "accuracy": 0.6,
+          "accuracy_low": 0.5102,
+          "accuracy_high": 0.6863,
+          "macro_precision": 0.6001,
+          "macro_recall": 0.6,
+          "macro_f1": 0.5999,
+          "false_positives": 29,
+          "false_negatives": 31,
+          "confusion_matrix": {
+            "labels": [
+              "no_distress_indicator",
+              "distress_indicator"
+            ],
+            "counts": [
+              [
+                46,
+                29
+              ],
+              [
+                31,
+                44
+              ]
+            ]
+          },
+          "languages": {
+            "English": {
+              "accuracy": 0.7,
+              "macro_f1": 0.69
+            },
+            "Hindi": {
+              "accuracy": 0.54,
+              "macro_f1": 0.5383
+            },
+            "Hinglish": {
+              "accuracy": 0.56,
+              "macro_f1": 0.5572
+            }
+          },
+          "contrast_pairs": {
+            "pairs": 36,
+            "both_correct": 11,
+            "same_label_for_both": 23
+          }
+        },
+        "baseline_v2": {
+          "title": "TF-IDF + logistic regression",
+          "accuracy": 0.8,
+          "accuracy_low": 0.7296,
+          "accuracy_high": 0.8696,
+          "macro_precision": 0.8054,
+          "macro_recall": 0.8,
+          "macro_f1": 0.7991,
+          "false_positives": 10,
+          "false_negatives": 20,
+          "confusion_matrix": {
+            "labels": [
+              "no_distress_indicator",
+              "distress_indicator"
+            ],
+            "counts": [
+              [
+                65,
+                10
+              ],
+              [
+                20,
+                55
+              ]
+            ]
+          },
+          "languages": {
+            "English": {
+              "accuracy": 0.84,
+              "macro_f1": 0.84
+            },
+            "Hindi": {
+              "accuracy": 0.76,
+              "macro_f1": 0.7565
+            },
+            "Hinglish": {
+              "accuracy": 0.8,
+              "macro_f1": 0.7987
+            }
+          },
+          "contrast_pairs": {
+            "pairs": 36,
+            "both_correct": 15,
+            "same_label_for_both": 21
+          }
+        }
+      }
+    },
+    {
+      "dataset": "test_v3",
+      "title": "Test set for MuRIL",
+      "dataset_version": "synthetic-test-v3",
+      "dataset_fingerprint": "e83674b1de382045",
+      "rows": 150,
+      "used_up": true,
+      "report": "ml/reports/transformer_v1/metrics.json",
+      "models": {
+        "baseline_v2": {
+          "title": "TF-IDF + logistic regression",
+          "accuracy": 0.7133,
+          "accuracy_low": 0.634,
+          "accuracy_high": 0.8,
+          "macro_precision": 0.7134,
+          "macro_recall": 0.7133,
+          "macro_f1": 0.7133,
+          "false_positives": 22,
+          "false_negatives": 21,
+          "confusion_matrix": {
+            "labels": [
+              "no_distress_indicator",
+              "distress_indicator"
+            ],
+            "counts": [
+              [
+                53,
+                22
+              ],
+              [
+                21,
+                54
+              ]
+            ]
+          },
+          "languages": {
+            "English": {
+              "accuracy": 0.76,
+              "macro_f1": 0.76
+            },
+            "Hindi": {
+              "accuracy": 0.68,
+              "macro_f1": 0.68
+            },
+            "Hinglish": {
+              "accuracy": 0.7,
+              "macro_f1": 0.6999
+            }
+          },
+          "contrast_pairs": {
+            "pairs": 36,
+            "both_correct": 11,
+            "same_label_for_both": 25
+          }
+        },
+        "transformer": {
+          "title": "MuRIL",
+          "accuracy": 0.9067,
+          "accuracy_low": 0.8428,
+          "accuracy_high": 0.9638,
+          "macro_precision": 0.9093,
+          "macro_recall": 0.9067,
+          "macro_f1": 0.9065,
+          "false_positives": 10,
+          "false_negatives": 4,
+          "confusion_matrix": {
+            "labels": [
+              "no_distress_indicator",
+              "distress_indicator"
+            ],
+            "counts": [
+              [
+                65,
+                10
+              ],
+              [
+                4,
+                71
+              ]
+            ]
+          },
+          "languages": {
+            "English": {
+              "accuracy": 0.94,
+              "macro_f1": 0.94
+            },
+            "Hindi": {
+              "accuracy": 0.9,
+              "macro_f1": 0.8996
+            },
+            "Hinglish": {
+              "accuracy": 0.88,
+              "macro_f1": 0.8798
+            }
+          },
+          "contrast_pairs": {
+            "pairs": 36,
+            "both_correct": 23,
+            "same_label_for_both": 13
+          }
+        }
+      }
+    },
+    {
+      "dataset": "test_v4",
+      "title": "Test set for the calibration experiment",
+      "dataset_version": "synthetic-test-v4",
+      "dataset_fingerprint": "2d0470fb416559d3",
+      "rows": 120,
+      "used_up": true,
+      "report": "ml/reports/calibration_v1/metrics.json",
+      "models": {
+        "baseline_v2": {
+          "title": "TF-IDF + logistic regression",
+          "accuracy": 0.7917,
+          "accuracy_low": 0.6923,
+          "accuracy_high": 0.8857,
+          "macro_precision": 0.8018,
+          "macro_recall": 0.7917,
+          "macro_f1": 0.7899,
+          "false_positives": 7,
+          "false_negatives": 18,
+          "confusion_matrix": {
+            "labels": [
+              "no_distress_indicator",
+              "distress_indicator"
+            ],
+            "counts": [
+              [
+                53,
+                7
+              ],
+              [
+                18,
+                42
+              ]
+            ]
+          },
+          "languages": {
+            "English": {
+              "accuracy": 0.825,
+              "macro_f1": 0.8222
+            },
+            "Hindi": {
+              "accuracy": 0.825,
+              "macro_f1": 0.8222
+            },
+            "Hinglish": {
+              "accuracy": 0.725,
+              "macro_f1": 0.7248
+            }
+          },
+          "contrast_pairs": {
+            "pairs": 30,
+            "both_correct": 15,
+            "same_label_for_both": 15
+          },
+          "calibration": {
+            "method": "platt",
+            "accuracy_before": 0.8083,
+            "before": {
+              "log_loss": 0.4025,
+              "brier_score": 0.1324,
+              "expected_calibration_error": 0.0508
+            },
+            "after": {
+              "log_loss": 0.4255,
+              "brier_score": 0.1351,
+              "expected_calibration_error": 0.075
+            },
+            "reliability_before": [
+              {
+                "from": 0.5,
+                "to": 0.55,
+                "rows": 4,
+                "mean_confidence": 0.5185,
+                "accuracy": 0.5
+              },
+              {
+                "from": 0.55,
+                "to": 0.6,
+                "rows": 3,
+                "mean_confidence": 0.557,
+                "accuracy": 0.6667
+              },
+              {
+                "from": 0.6,
+                "to": 0.65,
+                "rows": 8,
+                "mean_confidence": 0.612,
+                "accuracy": 0.625
+              },
+              {
+                "from": 0.65,
+                "to": 0.7,
+                "rows": 6,
+                "mean_confidence": 0.6623,
+                "accuracy": 0.5
+              },
+              {
+                "from": 0.7,
+                "to": 0.75,
+                "rows": 7,
+                "mean_confidence": 0.7267,
+                "accuracy": 0.7143
+              },
+              {
+                "from": 0.75,
+                "to": 0.8,
+                "rows": 11,
+                "mean_confidence": 0.7695,
+                "accuracy": 0.6364
+              },
+              {
+                "from": 0.8,
+                "to": 0.85,
+                "rows": 11,
+                "mean_confidence": 0.8201,
+                "accuracy": 0.6364
+              },
+              {
+                "from": 0.85,
+                "to": 0.9,
+                "rows": 9,
+                "mean_confidence": 0.8801,
+                "accuracy": 0.7778
+              },
+              {
+                "from": 0.9,
+                "to": 0.95,
+                "rows": 14,
+                "mean_confidence": 0.9284,
+                "accuracy": 0.9286
+              },
+              {
+                "from": 0.95,
+                "to": 1.0,
+                "rows": 47,
+                "mean_confidence": 0.9813,
+                "accuracy": 0.9787
+              }
+            ],
+            "reliability_after": [
+              {
+                "from": 0.5,
+                "to": 0.55,
+                "rows": 7,
+                "mean_confidence": 0.5263,
+                "accuracy": 0.5714
+              },
+              {
+                "from": 0.55,
+                "to": 0.6,
+                "rows": 9,
+                "mean_confidence": 0.5788,
+                "accuracy": 0.3333
+              },
+              {
+                "from": 0.6,
+                "to": 0.65,
+                "rows": 5,
+                "mean_confidence": 0.6302,
+                "accuracy": 0.6
+              },
+              {
+                "from": 0.65,
+                "to": 0.7,
+                "rows": 6,
+                "mean_confidence": 0.6734,
+                "accuracy": 0.5
+              },
+              {
+                "from": 0.7,
+                "to": 0.75,
+                "rows": 3,
+                "mean_confidence": 0.7255,
+                "accuracy": 0.6667
+              },
+              {
+                "from": 0.75,
+                "to": 0.8,
+                "rows": 7,
+                "mean_confidence": 0.7685,
+                "accuracy": 0.5714
+              },
+              {
+                "from": 0.8,
+                "to": 0.85,
+                "rows": 7,
+                "mean_confidence": 0.8395,
+                "accuracy": 0.8571
+              },
+              {
+                "from": 0.85,
+                "to": 0.9,
+                "rows": 15,
+                "mean_confidence": 0.877,
+                "accuracy": 0.9333
+              },
+              {
+                "from": 0.9,
+                "to": 0.95,
+                "rows": 19,
+                "mean_confidence": 0.93,
+                "accuracy": 0.7895
+              },
+              {
+                "from": 0.95,
+                "to": 1.0,
+                "rows": 42,
+                "mean_confidence": 0.9784,
+                "accuracy": 0.9762
+              }
+            ]
+          },
+          "abstention": {
+            "All": {
+              "threshold": 0.8,
+              "kept_rows": 83,
+              "coverage": 0.6917,
+              "accuracy_when_kept": 0.9157,
+              "accuracy_when_uncertain": 0.5135
+            },
+            "English": {
+              "threshold": 0.8,
+              "kept_rows": 27,
+              "coverage": 0.675,
+              "accuracy_when_kept": 0.8889,
+              "accuracy_when_uncertain": 0.6923
+            },
+            "Hindi": {
+              "threshold": 0.8,
+              "kept_rows": 28,
+              "coverage": 0.7,
+              "accuracy_when_kept": 0.9286,
+              "accuracy_when_uncertain": 0.5833
+            },
+            "Hinglish": {
+              "threshold": 0.8,
+              "kept_rows": 28,
+              "coverage": 0.7,
+              "accuracy_when_kept": 0.9286,
+              "accuracy_when_uncertain": 0.25
+            }
+          }
+        },
+        "transformer": {
+          "title": "MuRIL",
+          "accuracy": 0.8833,
+          "accuracy_low": 0.8083,
+          "accuracy_high": 0.9481,
+          "macro_precision": 0.8872,
+          "macro_recall": 0.8833,
+          "macro_f1": 0.883,
+          "false_positives": 4,
+          "false_negatives": 10,
+          "confusion_matrix": {
+            "labels": [
+              "no_distress_indicator",
+              "distress_indicator"
+            ],
+            "counts": [
+              [
+                56,
+                4
+              ],
+              [
+                10,
+                50
+              ]
+            ]
+          },
+          "languages": {
+            "English": {
+              "accuracy": 0.875,
+              "macro_f1": 0.8743
+            },
+            "Hindi": {
+              "accuracy": 0.925,
+              "macro_f1": 0.9246
+            },
+            "Hinglish": {
+              "accuracy": 0.85,
+              "macro_f1": 0.85
+            }
+          },
+          "contrast_pairs": {
+            "pairs": 30,
+            "both_correct": 23,
+            "same_label_for_both": 7
+          },
+          "calibration": {
+            "method": "temperature",
+            "accuracy_before": 0.8833,
+            "before": {
+              "log_loss": 0.3507,
+              "brier_score": 0.1001,
+              "expected_calibration_error": 0.0785
+            },
+            "after": {
+              "log_loss": 0.3585,
+              "brier_score": 0.1023,
+              "expected_calibration_error": 0.0579
+            },
+            "reliability_before": [
+              {
+                "from": 0.6,
+                "to": 0.65,
+                "rows": 1,
+                "mean_confidence": 0.6041,
+                "accuracy": 1.0
+              },
+              {
+                "from": 0.7,
+                "to": 0.75,
+                "rows": 2,
+                "mean_confidence": 0.729,
+                "accuracy": 0.0
+              },
+              {
+                "from": 0.75,
+                "to": 0.8,
+                "rows": 2,
+                "mean_confidence": 0.773,
+                "accuracy": 0.5
+              },
+              {
+                "from": 0.8,
+                "to": 0.85,
+                "rows": 8,
+                "mean_confidence": 0.825,
+                "accuracy": 0.75
+              },
+              {
+                "from": 0.85,
+                "to": 0.9,
+                "rows": 107,
+                "mean_confidence": 0.8559,
+                "accuracy": 0.9159
+              }
+            ],
+            "reliability_after": [
+              {
+                "from": 0.65,
+                "to": 0.7,
+                "rows": 1,
+                "mean_confidence": 0.6602,
+                "accuracy": 1.0
+              },
+              {
+                "from": 0.8,
+                "to": 0.85,
+                "rows": 2,
+                "mean_confidence": 0.8256,
+                "accuracy": 0.0
+              },
+              {
+                "from": 0.85,
+                "to": 0.9,
+                "rows": 2,
+                "mean_confidence": 0.872,
+                "accuracy": 0.5
+              },
+              {
+                "from": 0.9,
+                "to": 0.95,
+                "rows": 115,
+                "mean_confidence": 0.941,
+                "accuracy": 0.9043
+              }
+            ]
+          },
+          "abstention": {
+            "All": {
+              "threshold": 0.9,
+              "kept_rows": 115,
+              "coverage": 0.9583,
+              "accuracy_when_kept": 0.9043,
+              "accuracy_when_uncertain": 0.4
+            },
+            "English": {
+              "threshold": 0.9,
+              "kept_rows": 37,
+              "coverage": 0.925,
+              "accuracy_when_kept": 0.9189,
+              "accuracy_when_uncertain": 0.3333
+            },
+            "Hindi": {
+              "threshold": 0.9,
+              "kept_rows": 40,
+              "coverage": 1.0,
+              "accuracy_when_kept": 0.925,
+              "accuracy_when_uncertain": null
+            },
+            "Hinglish": {
+              "threshold": 0.9,
+              "kept_rows": 38,
+              "coverage": 0.95,
+              "accuracy_when_kept": 0.8684,
+              "accuracy_when_uncertain": 0.5
+            }
+          }
+        }
+      }
+    }
+  ],
+  "calibration": {
+    "name": "calibration-v1",
+    "fitted_on": "synthetic-distress-v2 validation (240 rows)",
+    "models": {
+      "baseline_v2": {
+        "method": "platt",
+        "uncertain_below": 0.8
+      },
+      "transformer": {
+        "method": "temperature",
+        "uncertain_below": 0.9
+      }
+    }
+  },
+  "speed": {
+    "computer": {
+      "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+      "cpu_threads": 8,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    },
+    "texts": 150,
+    "baseline_v2": {
+      "disk_mb": 0.3571596145629883,
+      "cpu": {
+        "single_text_median_ms": 2.0014000037917867,
+        "single_text_95th_percentile_ms": 2.6019600012659785,
+        "batched_ms_per_text": 0.18076799999107607
+      }
+    },
+    "transformer": {
+      "disk_mb": 912.3509559631348,
+      "cpu": {
+        "load_seconds": 2.122809899999993,
+        "single_text_median_ms": 87.43324999886681,
+        "single_text_95th_percentile_ms": 123.58189999977185,
+        "batched_ms_per_text": 24.373910666666536
+      },
+      "cuda": {
+        "load_seconds": 2.641787000000477,
+        "single_text_median_ms": 16.38374999674852,
+        "single_text_95th_percentile_ms": 23.458910001136243,
+        "batched_ms_per_text": 1.28520266667086,
+        "peak_gpu_mb": 963.33984375
+      }
+    }
+  },
+  "runs": [
+    {
+      "run": "fit_calibration",
+      "finished_at": "2026-12-20T06:32:27+00:00",
+      "seed": 42,
+      "results": {
+        "baseline_v2": {
+          "method": "platt",
+          "uncertain_below": 0.8
+        },
+        "transformer": {
+          "method": "temperature",
+          "uncertain_below": 0.9
+        }
+      }
+    },
+    {
+      "run": "evaluate_calibration",
+      "finished_at": "2026-12-20T06:33:11+00:00",
+      "seed": 42,
+      "results": {
+        "baseline_v2": {
+          "accuracy": 0.7917,
+          "macro_f1": 0.7899
+        },
+        "transformer": {
+          "accuracy": 0.8833,
+          "macro_f1": 0.883
+        }
+      }
+    }
+  ]
+}

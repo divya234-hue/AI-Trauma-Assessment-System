@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "jsx-a11y", "unicorn", "oxc", "vitest"],
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "vitest": true },
+  "rules": {
+    // Advice for the React Compiler, which this project does not use.
+    "react/set-state-in-effect": "off",
+    "react/refs": "off",
+    "react/exhaustive-effect-dependencies": "off",
+    // role="group" and role="status" are used on purpose where the native tag
+    // would change the layout or the meaning.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // Support entries are checked in loops with optional fields.
+    "vitest/no-conditional-expect": "off"
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "calibration_name": "calibration-v1",
+  "fitted_on": "synthetic-distress-v2 validation (240 rows)",
+  "dataset_fingerprint": "b5218d85d661fc45",
+  "fitted_at": "2026-12-20T06:32:27+00:00",
+  "config": {
+    "calibration_name": "calibration-v1",
+    "seed": 42,
+    "folds": 5,
+    "methods": [
+      "none",
+      "temperature",
+      "platt"
+    ],
+    "calibration_bins": 10,
+    "target_accuracy": 0.95,
+    "minimum_coverage": 0.5,
+    "thresholds": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "final_test": {
+      "dataset_path": "ml/data/raw/synthetic_test_v4.csv",
+      "dataset_version": "synthetic-test-v4"
+    }
+  },
+  "models": {
+    "baseline_v2": {
+      "model_name": "baseline-v2-tfidf-logreg",
+      "model_sha256": "4d53ca8ddfce276a19e00383c81feed4559958d2b0ac4dd4343836e2454fe028",
+      "method": "platt",
+      "slope": 0.9364966780092292,
+      "intercept": -0.7410647363573253,
+      "uncertain_below": 0.8,
+      "validation": {
+        "candidates": [
+          {
+            "method": "none",
+            "log_loss": 0.4730663443112151,
+            "brier_score": 0.15371446961038515,
+            "expected_calibration_error": 0.0742078028152135
+          },
+          {
+            "method": "temperature",
+            "log_loss": 0.4676298218524869,
+            "brier_score": 0.1529006407606099,
+            "expected_calibration_error": 0.06350945714835705
+          },
+          {
+            "method": "platt",
+            "log_loss": 0.4418966659436985,
+            "brier_score": 0.14492579736274325,
+            "expected_calibration_error": 0.06831311887005703
+          }
+        ],
+        "thresholds": [
+          {
+            "threshold": 0.5,
+            "kept_rows": 240,
+            "coverage": 1.0,
+            "accuracy_when_kept": 0.7958333333333333,
+            "accuracy_when_uncertain": null
+          },
+          {
+            "threshold": 0.55,
+            "kept_rows": 222,
+            "coverage": 0.925,
+            "accuracy_when_kept": 0.8198198198198198,
+            "accuracy_when_uncertain": 0.5
+          },
+          {
+            "threshold": 0.6,
+            "kept_rows": 207,
+            "coverage": 0.8625,
+            "accuracy_when_kept": 0.821256038647343,
+            "accuracy_when_uncertain": 0.6363636363636364
+          },
+          {
+            "threshold": 0.65,
+            "kept_rows": 196,
+            "coverage": 0.8166666666666667,
+            "accuracy_when_kept": 0.8418367346938775,
+            "accuracy_when_uncertain": 0.5909090909090909
+          },
+          {
+            "threshold": 0.7,
+            "kept_rows": 173,
+            "coverage": 0.7208333333333333,
+            "accuracy_when_kept": 0.8554913294797688,
+            "accuracy_when_uncertain": 0.6417910447761194
+          },
+          {
+            "threshold": 0.75,
+            "kept_rows": 156,
+            "coverage": 0.65,
+            "accuracy_when_kept": 0.8653846153846154,
+            "accuracy_when_uncertain": 0.6666666666666666
+          },
+          {
+            "threshold": 0.8,
+            "kept_rows": 133,
+            "coverage": 0.5541666666666667,
+            "accuracy_when_kept": 0.9097744360902256,
+            "accuracy_when_uncertain": 0.6542056074766355
+          },
+          {
+            "threshold": 0.85,
+            "kept_rows": 108,
+            "coverage": 0.45,
+            "accuracy_when_kept": 0.9444444444444444,
+            "accuracy_when_uncertain": 0.6742424242424242
+          },
+          {
+            "threshold": 0.9,
+            "kept_rows": 86,
+            "coverage": 0.35833333333333334,
+            "accuracy_when_kept": 0.9418604651162791,
+            "accuracy_when_uncertain": 0.7142857142857143
+          },
+          {
+            "threshold": 0.95,
+            "kept_rows": 46,
+            "coverage": 0.19166666666666668,
+            "accuracy_when_kept": 0.9782608695652174,
+            "accuracy_when_uncertain": 0.7525773195876289
+          }
+        ]
+      }
+    },
+    "transformer": {
+      "model_name": "transformer-v1-muril-base-cased",
+      "model_sha256": "d294ea8639c6173213496ed3f525eb1573a26f18a856cb401b37c8c40d190816",
+      "method": "temperature",
+      "slope": 1.5715026235856635,
+      "intercept": 0.0,
+      "uncertain_below": 0.9,
+      "validation": {
+        "candidates": [
+          {
+            "method": "none",
+            "log_loss": 0.26881139430126433,
+            "brier_score": 0.06673429368589898,
+            "expected_calibration_error": 0.1050320850240313
+          },
+          {
+            "method": "temperature",
+            "log_loss": 0.2337236401596367,
+            "brier_score": 0.06038076305452068,
+            "expected_calibration_error": 0.0327534194118807
+          },
+          {
+            "method": "platt",
+            "log_loss": 0.23889232831609156,
+            "brier_score": 0.06169938860773488,
+            "expected_calibration_error": 0.013419962918523924
+          }
+        ],
+        "thresholds": [
+          {
+            "threshold": 0.5,
+            "kept_rows": 240,
+            "coverage": 1.0,
+            "accuracy_when_kept": 0.9333333333333333,
+            "accuracy_when_uncertain": null
+          },
+          {
+            "threshold": 0.55,
+            "kept_rows": 240,
+            "coverage": 1.0,
+            "accuracy_when_kept": 0.9333333333333333,
+            "accuracy_when_uncertain": null
+          },
+          {
+            "threshold": 0.6,
+            "kept_rows": 240,
+            "coverage": 1.0,
+            "accuracy_when_kept": 0.9333333333333333,
+            "accuracy_when_uncertain": null
+          },
+          {
+            "threshold": 0.65,
+            "kept_rows": 240,
+            "coverage": 1.0,
+            "accuracy_when_kept": 0.9333333333333333,
+            "accuracy_when_uncertain": null
+          },
+          {
+            "threshold": 0.7,
+            "kept_rows": 239,
+            "coverage": 0.9958333333333333,
+            "accuracy_when_kept": 0.9330543933054394,
+            "accuracy_when_uncertain": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "kept_rows": 236,
+            "coverage": 0.9833333333333333,
+            "accuracy_when_kept": 0.9364406779661016,
+            "accuracy_when_uncertain": 0.75
+          },
+          {
+            "threshold": 0.8,
+            "kept_rows": 236,
+            "coverage": 0.9833333333333333,
+            "accuracy_when_kept": 0.9364406779661016,
+            "accuracy_when_uncertain": 0.75
+          },
+          {
+            "threshold": 0.85,
+            "kept_rows": 234,
+            "coverage": 0.975,
+            "accuracy_when_kept": 0.9358974358974359,
+            "accuracy_when_uncertain": 0.8333333333333334
+          },
+          {
+            "threshold": 0.9,
+            "kept_rows": 230,
+            "coverage": 0.9583333333333334,
+            "accuracy_when_kept": 0.9478260869565217,
+            "accuracy_when_uncertain": 0.6
+          },
+          {
+            "threshold": 0.95,
+            "kept_rows": 49,
+            "coverage": 0.20416666666666666,
+            "accuracy_when_kept": 0.9183673469387755,
+            "accuracy_when_uncertain": 0.93717277486911
+          }
+        ]
+      }
+    }
+  }
+}

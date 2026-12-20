@@ -3,8 +3,8 @@
     from ml.inference.predictor import predict_text
     predict_text("I don't feel safe at home.")
 
-An experiment on synthetic data. The app does not use it, and its output must
-never decide severity, emergency status or anything about a person.
+An experiment on synthetic data. The app shows it only on request, and its output
+must never decide severity, emergency status or anything about a person.
 """
 
 import hashlib

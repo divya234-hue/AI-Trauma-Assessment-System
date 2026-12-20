@@ -2,7 +2,9 @@
 
 from typing import Literal, TypedDict
 
-from ai_engine.nlp.text_preprocessing import NEGATIONS, tokenize_text
+from ai_engine.nlp.negation import PhraseLanguage, is_negated
+from ai_engine.nlp.spelling import canonical_token
+from ai_engine.nlp.text_preprocessing import tokenize_text, tokenize_with_spans
 
 
 class EmotionCue(TypedDict):
@@ -40,45 +42,44 @@ _CUE_PHRASES: dict[str, dict[str, tuple[str, ...]]] = {
     },
 }
 
+
 def analyze_emotion_cues(text: str) -> EmotionAnalysis:
-    """Extract literal emotion-related words, skipping nearby simple negations."""
-    tokens = tokenize_text(text)
+    """Extract literal emotion-related words, skipping negated ones.
+
+    This is vocabulary only. It is reported apart from indicator evidence.
+    """
+    spans = tokenize_with_spans(text)
+    words = [canonical_token(span.token) for span in spans]
     cues: list[EmotionCue] = []
 
     for category, language_phrases in _CUE_PHRASES.items():
         evidence: list[str] = []
-        seen: set[str] = set()
-        phrases = [
-            tokenize_text(phrase)
-            for language in ("en", "hi")
-            for phrase in language_phrases[language]
+        phrases: list[tuple[list[str], PhraseLanguage]] = [
+            ([canonical_token(token) for token in tokenize_text(phrase)], language)
+            for key, language in (("en", "english"), ("hi", "hindi"))
+            for phrase in language_phrases[key]
         ]
-        phrases.sort(key=len, reverse=True)
+        phrases.sort(key=lambda item: len(item[0]), reverse=True)
 
         index = 0
-        while index < len(tokens):
-            phrase = next(
+        while index < len(words):
+            found = next(
                 (
-                    candidate
-                    for candidate in phrases
-                    if tokens[index : index + len(candidate)] == candidate
+                    item
+                    for item in phrases
+                    if words[index : index + len(item[0])] == item[0]
                 ),
                 None,
             )
-            if phrase is None:
+            if found is None:
                 index += 1
                 continue
-
-            end = index + len(phrase)
-            context_before = tokens[max(0, index - 3) : index]
-            context_after = tokens[end : end + 2]
-            matched_text = " ".join(tokens[index:end])
-            if (
-                not NEGATIONS.intersection(context_before + context_after)
-                and matched_text not in seen
+            end = index + len(found[0])
+            matched_text = " ".join(span.token for span in spans[index:end])
+            if matched_text not in evidence and not is_negated(
+                spans, index, end, found[1]
             ):
                 evidence.append(matched_text)
-                seen.add(matched_text)
             index = end
 
         if evidence:
