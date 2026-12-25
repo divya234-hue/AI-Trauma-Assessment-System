@@ -19,7 +19,8 @@ export default function Reviews() {
   const queue = useApi(
     async () => {
       const [cases, analytics] = await Promise.all([
-        api.cases({ status, page_size: QUEUE_LIMIT }),
+        // Cases with self-harm wording come first, across every page.
+        api.cases({ status, page_size: QUEUE_LIMIT, read_now_first: true }),
         api.analytics(),
       ]);
       return { cases, counts: analytics.cases_by_status };

@@ -13,7 +13,7 @@ from ai_engine.nlp.text_preprocessing import tokenize_text
 # Bump whenever keywords, rules or scoring change, so that stored results can
 # be traced to the logic that produced them.
 ENGINE_NAME = "sahaara-rules"
-ENGINE_VERSION = "3.0.0"
+ENGINE_VERSION = "3.1.0"
 SHORT_TEXT_TOKENS = 5
 _SENTENCE_BREAK = re.compile(r"(?<=[.!?।॥])\s+|\n+")
 
@@ -113,7 +113,7 @@ def _summarize_matches(evidence: list[EvidenceItem]) -> str:
     set_aside = len(evidence) - len(counted)
     ending = (
         f" {set_aside} more {'match was' if set_aside == 1 else 'matches were'} set "
-        "aside as probably negated or everyday language; check that too."
+        "aside as probably negated, everyday language or unclear; check that too."
         if set_aside
         else ""
     )
@@ -159,6 +159,11 @@ def _explain_uncertainty(
         reasons.append(
             "At least one match looks like everyday language. The rule that "
             "decided this can be wrong."
+        )
+    if "unclear" in statuses:
+        reasons.append(
+            "At least one violence word has no person named as the one it "
+            "happens to. It is not counted, but it may still describe harm."
         )
     if "evidence" not in statuses:
         reasons.append(

@@ -201,7 +201,7 @@ class ExplanationTests(unittest.TestCase):
 
 
 class NewIndicatorTests(unittest.TestCase):
-    """Engine 3.0.0: violence, confinement, threats and self-harm wording."""
+    """Engine 3.x: violence, confinement, threats and self-harm wording."""
 
     def assert_found(self, text: str, expected: set[str]) -> None:
         self.assertEqual(set(detect_indicators(text)), expected, text)
@@ -290,8 +290,52 @@ class NewIndicatorTests(unittest.TestCase):
         )
         self.assertIn("A person must read this text now", result["summary"])
 
-    def test_engine_version_is_three(self) -> None:
-        self.assertEqual(analyze_text("I am scared.")["engine_version"], "3.0.0")
+    def test_engine_version(self) -> None:
+        self.assertEqual(analyze_text("I am scared.")["engine_version"], "3.1.0")
+
+    def test_violence_without_a_person_is_unclear_not_everyday(self) -> None:
+        for text in ("Papa ne belt se peeta.", "He hit.", "Usne laat maari."):
+            with self.subTest(text=text):
+                self.assertEqual(detect_indicators(text), {})
+                matches = find_indicator_matches(text)
+                self.assertTrue(matches)
+                for match in matches:
+                    self.assertEqual(
+                        (match["indicator"], match["status"]),
+                        ("physical_violence", "unclear"),
+                    )
+                    self.assertIn("meaning is unclear", match["note"])
+                    self.assertNotIn("everyday", match["note"].lower())
+
+    def test_clear_everyday_objects_stay_everyday_language(self) -> None:
+        for text in (
+            "I hit the gym every morning.",
+            "We left early to beat the traffic.",
+            "Usne ball ko maara.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(
+                    {s for _, s in self.statuses(text)}, {"everyday_meaning"}
+                )
+
+    def test_self_harm_wording_is_not_also_a_violence_or_threat_match(self) -> None:
+        for text in ("I keep thinking about killing myself.", "I would never hurt myself."):
+            with self.subTest(text=text):
+                self.assertEqual(
+                    {indicator for indicator, _ in self.statuses(text)},
+                    {"self_harm_wording"},
+                )
+
+    def test_a_body_part_after_a_possessive_counts_as_a_person(self) -> None:
+        for text in ("He burned my hand.", "She slapped my face."):
+            with self.subTest(text=text):
+                self.assert_found(text, {"physical_violence"})
+
+    def test_unclear_match_is_explained_but_not_counted(self) -> None:
+        result = analyze_text("Papa ne belt se peeta.")
+        self.assertEqual(result["score"], 0)
+        self.assertIn("unclear", result["summary"])
+        self.assertTrue(any("no person named" in r for r in result["uncertainty"]))
 
 
 if __name__ == "__main__":

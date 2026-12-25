@@ -130,6 +130,9 @@ class CaseListItem(BaseModel):
     created_at: UtcDatetime
     review_status: ReviewStatus
     analyzed: bool
+    # Worked out from the encrypted result on every request; never stored.
+    read_now: bool = False
+    self_harm_checked: bool = False
 
 
 class CasePage(BaseModel):

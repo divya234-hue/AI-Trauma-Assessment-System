@@ -4,7 +4,7 @@ from datetime import date, datetime, time
 from typing import Literal
 
 from sqlalchemy import Select, func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from ai_engine.assessment.explanation import TextAnalysis, analyze_text
 from backend.app.models import (
@@ -73,7 +73,34 @@ def get_case(session: Session, case_id: str) -> Case:
     return case
 
 
+SELF_HARM = "self_harm_wording"
+# The first engine version with rules for self-harm wording.
+SELF_HARM_RULES_SINCE = 3
+
+
+def self_harm_flags(case: Case, status: str) -> tuple[bool, bool]:
+    """(read_now, checked) for a case, worked out from its decrypted result.
+
+    Nothing is stored: the flag must not sit unencrypted next to the case.
+    read_now holds for any match, even a negated one, until the review is
+    complete. checked is False when no analysis can have looked for the words.
+    """
+    latest = case.assessments[-1] if case.assessments else None
+    if latest is None:
+        return False, False
+    try:
+        checked = int(latest.engine_version.split(".")[0]) >= SELF_HARM_RULES_SINCE
+    except ValueError:
+        checked = False
+    found = any(
+        item.get("indicator") == SELF_HARM
+        for item in latest.result.get("evidence", [])
+    )
+    return found and status != "reviewed", checked
+
+
 def _list_fields(case: Case, status: str, analyzed: bool) -> dict:
+    read_now, checked = self_harm_flags(case, status)
     return {
         "case_id": case.case_id,
         "language": case.language,
@@ -82,11 +109,17 @@ def _list_fields(case: Case, status: str, analyzed: bool) -> dict:
         "created_at": case.created_at,
         "review_status": status,
         "analyzed": analyzed,
+        "read_now": read_now,
+        "self_harm_checked": checked,
     }
 
 
 def _case_rows() -> Select:
-    return select(Case, Review.status, Case.assessments.any()).join(Case.review)
+    return (
+        select(Case, Review.status, Case.assessments.any())
+        .join(Case.review)
+        .options(selectinload(Case.assessments))
+    )
 
 
 def list_cases(
@@ -102,6 +135,7 @@ def list_cases(
     descending: bool = False,
     page: int = 1,
     page_size: int = 10,
+    read_now_first: bool = False,
 ) -> CasePage:
     conditions = [visible_cases(user), *day_range(Case.created_at, date_from, date_to)]
     if search:
@@ -115,15 +149,23 @@ def list_cases(
         select(func.count(Case.id)).join(Case.review).where(*conditions)
     )
     column = Review.status if sort == "status" else getattr(Case, sort)
-    rows = session.execute(
+    query = (
         _case_rows()
         .where(*conditions)
         .order_by(column.desc() if descending else column, Case.id)
-        .limit(page_size)
-        .offset((page - 1) * page_size)
     )
+    start = (page - 1) * page_size
+    if read_now_first:
+        # The flag lives only in encrypted results, so the database cannot
+        # sort by it: every matching case is read, then the page is cut.
+        items = [CaseListItem(**_list_fields(*row)) for row in session.execute(query)]
+        items.sort(key=lambda item: not item.read_now)
+        items = items[start : start + page_size]
+    else:
+        rows = session.execute(query.limit(page_size).offset(start))
+        items = [CaseListItem(**_list_fields(*row)) for row in rows]
     return CasePage(
-        items=[CaseListItem(**_list_fields(*row)) for row in rows],
+        items=items,
         total=total or 0,
         page=page,
         page_size=page_size,

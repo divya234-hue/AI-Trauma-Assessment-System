@@ -282,6 +282,27 @@ _BELONGINGS = frozenset(
     "phone mobile passport documents papers money salary wages earnings keys "
     "card cards id sim messages chats location".split()
 )
+# After a possessive these name a person too: "burned my hand".
+_BODY_PARTS = frozenset(
+    "hand hands arm arms face head leg legs back neck eye eyes ear ears nose "
+    "mouth lip lips cheek cheeks stomach chest body skin hair finger fingers "
+    "shoulder shoulders wrist wrists foot feet".split()
+)
+# Objects that make a violence verb clearly ordinary: "hit the gym",
+# "beat the traffic", "locked my phone", "photo maari", "ball ko maara".
+_EVERYDAY_OBJECTS = frozenset(
+    canonical_token(word)
+    for word in (
+        "gym traffic road roads books sack hay bed button buttons snooze send "
+        "brakes brake jackpot target deadline record records ground news shelves "
+        "market time door doors car bike phone mobile laptop screen account "
+        "computer toast food rice bread dinner lunch cake milk calories cart "
+        "trolley file files mouse ball "
+        "photo photos selfie gend chakkar machhar macchar makkhi goal chhakka "
+        "chauka keel फोटो सेल्फी बॉल गेंद चक्कर मच्छर मक्खी गोल छक्का चौका कील"
+    ).split()
+)
+_DETERMINERS = frozenset("the a an some that this those these".split())
 _FUTURE = frozenset("will would shall gonna he'll she'll they'll i'll".split())
 _DATIVE = frozenset(
     canonical_token(word)
@@ -319,7 +340,12 @@ _ALONE_WORDS = frozenset(
 )
 _NEGATIONS = frozenset(canonical_token(word) for word in NEGATIONS)
 
-MatchStatus = Literal["evidence", "negated", "everyday_meaning"]
+MatchStatus = Literal["evidence", "negated", "everyday_meaning", "unclear"]
+
+UNCLEAR_NOTE = (
+    "No person is named as the one this happens to, so the meaning is unclear. "
+    "Read the sentence to decide."
+)
 
 
 class IndicatorMatch(TypedDict):
@@ -423,11 +449,14 @@ def _person_condition(
 ) -> str:
     """Explain why a verb does not happen to a person, or return ""."""
     if condition == "person_after":
-        if end < len(words) and spans[end].clause == spans[start].clause and _fits(
-            "<p>", words, end
+        same_clause = end < len(words) and spans[end].clause == spans[start].clause
+        following = words[end + 1] if end + 1 < len(words) else ""
+        if same_clause and (
+            _fits("<p>", words, end)
+            or (words[end] in _POSSESSIVES and following in _BODY_PARTS)
         ):
             return ""
-        return 'No person is named as the one it happens to, as in "beat the traffic".'
+        return UNCLEAR_NOTE
     for place in range(max(0, start - 4), start):
         if spans[place].clause != spans[start].clause:
             continue
@@ -435,7 +464,34 @@ def _person_condition(
             words[place] in {"ko", "को"} and place and words[place - 1] in _PERSON_NOUNS
         ):
             return ""
-    return 'No person is named as the one it happens to, as in "ball ko maara".'
+    return UNCLEAR_NOTE
+
+
+def _everyday_object(
+    words: list[str], spans: list[TokenSpan], start: int, end: int, condition: Condition
+) -> str:
+    """Explain a clearly ordinary object of a violence verb, or return ""."""
+    clause = spans[start].clause
+    if condition == "person_after":
+        place = end
+        while (
+            place < len(words)
+            and spans[place].clause == clause
+            and (words[place] in _DETERMINERS or words[place] in _POSSESSIVES)
+        ):
+            place += 1
+        nearby = words[place : place + 1] if place < len(words) and spans[place].clause == clause else []
+        example = '"hit the gym", "beat the traffic" or "locked my phone"'
+    else:
+        nearby = [
+            words[place]
+            for place in range(max(0, start - 3), start)
+            if spans[place].clause == clause
+        ]
+        example = '"photo maari" or "ball ko maara"'
+    if _EVERYDAY_OBJECTS.intersection(nearby):
+        return f"The verb is used about a thing, as in {example}."
+    return ""
 
 
 def _threat_wording(words: list[str], spans: list[TokenSpan], start: int) -> bool:
@@ -513,6 +569,10 @@ def _everyday_meaning(
         return '"Won\'t let me down" means "will not disappoint me".'
     if words[start] in {"beat", "beats", "beating"} and _GAMES.intersection(words[end : end + 4]):
         return "The sentence is about winning a game."
+    if words[start] in {"hurt", "harmed", "injured"} and (
+        "nobody" in before or before[-3:-1] == ["no", "one"]
+    ):
+        return '"Nobody" before it says that no one was harmed, as in "nobody was hurt".'
     if words[start] == "killing" and before[-1:] and before[-1] in {
         "is", "are", "was", "were", "it's", "that's", "this",
     }:
@@ -539,6 +599,14 @@ def find_indicator_matches(text: str) -> list[IndicatorMatch]:
                 continue
             end, _, pattern = max(found, key=lambda item: item[:2])
             if (
+                pattern["condition"] == "person_after"
+                and end < len(words)
+                and words[end] == "myself"
+            ):
+                # "Killing myself" or "hurt myself": the self-harm list covers it.
+                start = end
+                continue
+            if (
                 indicator == "physical_violence"
                 and pattern["condition"] == "person_after"
                 and _threat_wording(words, spans, start)
@@ -549,11 +617,20 @@ def find_indicator_matches(text: str) -> list[IndicatorMatch]:
                 continue
             status: MatchStatus = "evidence"
             note = _everyday_meaning(words, spans, text, start, end)
+            unclear = False
             if pattern["condition"] and not note:
                 note = _person_condition(words, spans, start, end, pattern["condition"])
+                if note:
+                    # Ordinary only when the object says so; otherwise unclear.
+                    note = _everyday_object(
+                        words, spans, start, end, pattern["condition"]
+                    ) or note
+                    unclear = note == UNCLEAR_NOTE
             if is_negated(spans, start, end, pattern["language"]):
                 status = "negated"
                 note = "A nearby negation probably reverses the meaning."
+            elif unclear:
+                status = "unclear"
             elif note:
                 status = "everyday_meaning"
             matches.append(

@@ -280,6 +280,75 @@ class WorkspaceAPITests(WorkspaceTestCase):
         reopened = self.patch_review(status="in_review")
         self.assertIsNone(reopened["review"]["completed_at"])
 
+    def test_self_harm_wording_puts_a_case_first_until_reviewed(self) -> None:
+        # Negated wording still asks for a person.
+        created = self.call("POST", "/cases", 201, json={
+            "confirm_synthetic": True,
+            "language": "English",
+            "text": "I would never hurt myself.",
+            "run_analysis": True,
+        })
+        case_id = created["case_id"]
+        self.assertTrue(created["read_now"])
+
+        plain = self.call("GET", "/cases?status=pending&page_size=5")
+        self.assertNotIn(case_id, [item["case_id"] for item in plain["items"]])
+        queue = "/cases?status=pending&page_size=5&read_now_first=true"
+        first = self.call("GET", queue)
+        self.assertEqual(first["items"][0]["case_id"], case_id)
+        self.assertEqual(first["total"], 13)
+        later = self.call("GET", queue + "&page=2")["items"]
+        self.assertNotIn(case_id, [item["case_id"] for item in later])
+        self.assertEqual(
+            len({item["case_id"] for item in first["items"] + later}), 10
+        )
+
+        self.patch_review(case=case_id, status="in_review")
+        self.assertTrue(self.call("GET", f"/cases/{case_id}")["read_now"])
+        done = self.patch_review(
+            case=case_id, status="reviewed", conclusion="Read by a person"
+        )
+        self.assertFalse(done["read_now"])
+        reviewed = self.call("GET", "/cases?status=reviewed&read_now_first=true")
+        self.assertFalse(reviewed["items"][0]["read_now"])
+
+    def test_unanalyzed_and_old_results_are_marked_not_checked(self) -> None:
+        item = self.call("GET", "/cases?search=SYN-EN-002")["items"][0]
+        self.assertEqual(
+            (item["analyzed"], item["read_now"], item["self_harm_checked"]),
+            (False, False, False),
+        )
+        with Session(self.engine) as session:
+            case = session.scalar(select(Case).where(Case.case_id == "SYN-EN-002"))
+            case.assessments.append(Assessment(engine_version="2.0.0", result={
+                "evidence": [], "indicators": {},
+            }))
+            session.commit()
+        item = self.call("GET", "/cases?search=SYN-EN-002")["items"][0]
+        self.assertEqual((item["analyzed"], item["self_harm_checked"]), (True, False))
+
+        self.call("POST", "/cases/SYN-EN-002/assessments", 201)
+        item = self.call("GET", "/cases?search=SYN-EN-002")["items"][0]
+        self.assertTrue(item["self_harm_checked"])
+
+    def test_read_now_flag_is_never_stored_in_plain_text(self) -> None:
+        self.call("POST", "/cases", 201, json={
+            "confirm_synthetic": True,
+            "language": "English",
+            "text": "I want to end my life.",
+            "run_analysis": True,
+        })
+        with self.engine.connect() as connection:
+            columns = {
+                column["name"]
+                for table in ("cases", "assessments", "reviews")
+                for column in inspect(connection).get_columns(table)
+            }
+            stored = connection.execute(text("SELECT result FROM assessments")).all()
+        self.assertFalse({"read_now", "self_harm_checked"} & columns)
+        self.assertTrue(stored)
+        self.assertTrue(all("self_harm" not in str(row[0]) for row in stored))
+
     def test_rejected_update_changes_nothing(self) -> None:
         self.patch_review(status="in_review")
         self.patch_review(409, status="pending", conclusion="Should roll back")

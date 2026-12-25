@@ -44,6 +44,7 @@ const CUE_LABELS = {
 const SET_ASIDE = {
   negated: "Probably negated",
   everyday_meaning: "Probably everyday language",
+  unclear: "Unclear: check this",
 };
 
 /** The text with every matched phrase marked where it occurs. */
@@ -193,8 +194,9 @@ export default function AnalysisView({ result, text, actions }) {
           </dd>
           <dt>Indicator types matched</dt>
           <dd>
-            {result.score} of {result.maximum_possible_score} (a count, not a
-            risk score)
+            {selfHarm
+              ? "No count is shown when self-harm wording matched. Self-harm wording is never counted."
+              : `${result.score} of ${result.maximum_possible_score} (a count, not a risk score)`}
           </dd>
         </dl>
       </details>

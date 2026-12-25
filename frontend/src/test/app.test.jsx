@@ -360,6 +360,40 @@ describe("AI analysis", () => {
       within(notice).getByRole("link", { name: "All support resources" })
     ).toHaveAttribute("href", "/support");
     expect(screen.getByText("Probably negated")).toBeInTheDocument();
+    expect(screen.queryByText(/0 of 8/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Self-harm wording is never counted/)).toBeInTheDocument();
+  });
+
+  it("labels a violence word without a person as unclear", async () => {
+    const text = "Papa ne belt se peeta.";
+    api.analyzeText.mockResolvedValue({
+      ...ANALYSIS,
+      engine_version: "3.1.0",
+      indicators: {},
+      score: 0,
+      maximum_possible_score: 8,
+      evidence: [
+        {
+          indicator: "physical_violence",
+          phrase: "peeta",
+          listed_phrase: "peeta",
+          sentence: text,
+          start: 16,
+          end: 21,
+          status: "unclear",
+          note: "No person is named as the one this happens to, so the meaning is unclear. Read the sentence to decide.",
+          source: "phrase_rule",
+          possibly_negated: false,
+        },
+      ],
+    });
+    const user = await open("/analysis");
+    await user.type(screen.getByLabelText(/Fictional text/), text);
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Analyze" }));
+    expect(await screen.findByText("Unclear: check this")).toBeInTheDocument();
+    expect(screen.queryByText("Probably everyday language")).not.toBeInTheDocument();
+    expect(screen.getByText("0 of 8 (a count, not a risk score)")).toBeInTheDocument();
   });
 
   it("shows no self-harm notice for other results", async () => {
@@ -407,6 +441,31 @@ describe("AI analysis", () => {
 });
 
 describe("human review", () => {
+  it("lists read-now cases first and never shows unchecked cases as safe", async () => {
+    api.analytics.mockResolvedValue({ cases_by_status: [] });
+    api.cases.mockResolvedValue({
+      items: [
+        { ...CASE, case_id: "SYN-USR-0013", read_now: true, self_harm_checked: true },
+        { ...CASE, case_id: "SYN-EN-001", read_now: false, self_harm_checked: true },
+        { ...CASE, case_id: "SYN-EN-002", analyzed: false, read_now: false, self_harm_checked: false },
+        { ...CASE, case_id: "SYN-HI-001", read_now: false, self_harm_checked: false },
+      ],
+      total: 4,
+      page: 1,
+      page_size: 100,
+    });
+    await open("/reviews");
+    const rows = await screen.findAllByRole("listitem");
+    expect(api.cases.mock.lastCall[0]).toMatchObject({ read_now_first: true });
+    expect(rows[0]).toHaveTextContent("SYN-USR-0013");
+    expect(within(rows[0]).getByText("Read now")).toBeInTheDocument();
+    expect(screen.getAllByText("Read now")).toHaveLength(1);
+    expect(within(rows[2]).getByText("Not analyzed: nothing checked")).toBeInTheDocument();
+    expect(
+      within(rows[3]).getByText("Older analysis: self-harm wording not checked")
+    ).toBeInTheDocument();
+  });
+
   it("starts a review, records a correction and completes it", async () => {
     api.case.mockResolvedValue(detail("pending", ["in_review"]));
     const inReview = detail("in_review", ["reviewed", "further_review"]);

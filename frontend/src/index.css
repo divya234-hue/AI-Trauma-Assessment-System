@@ -689,6 +689,12 @@ legend {
   color: var(--good);
 }
 
+.badge.read_now {
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-weight: 700;
+}
+
 .dot {
   display: inline-block;
   width: 9px;

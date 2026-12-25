@@ -136,6 +136,7 @@ def list_cases(
     order: Literal["asc", "desc"] = "asc",
     page: Annotated[int, Query(ge=1, le=100_000)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 10,
+    read_now_first: bool = False,
 ) -> CasePage:
     _check_dates(date_from, date_to)
     return case_service.list_cases(
@@ -150,6 +151,7 @@ def list_cases(
         descending=order == "desc",
         page=page,
         page_size=page_size,
+        read_now_first=read_now_first,
     )
 
 

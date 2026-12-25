@@ -20,8 +20,20 @@ export function CaseTable({ cases }) {
                 {formatDateTime(item.created_at)}
               </small>
             </span>
-            <span className="badge">
-              {item.analyzed ? "Analyzed" : "Not analyzed"}
+            {item.read_now && (
+              <span
+                className="badge read_now"
+                title="Self-harm wording matched. A person must read this case now."
+              >
+                Read now
+              </span>
+            )}
+            <span className={item.self_harm_checked ? "badge" : "badge further_review"}>
+              {!item.analyzed
+                ? "Not analyzed: nothing checked"
+                : item.self_harm_checked
+                  ? "Analyzed"
+                  : "Older analysis: self-harm wording not checked"}
             </span>
             <StatusBadge status={item.review_status} />
           </Link>
