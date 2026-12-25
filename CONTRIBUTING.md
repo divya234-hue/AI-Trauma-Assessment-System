@@ -29,6 +29,10 @@ Follow [Getting started](README.md#getting-started), then read the [ethical guid
 
 Run every command under [Testing](README.md#testing). Add a test for each bug you fix.
 
+[Continuous integration](.github/workflows/ci.yml) runs on every push and pull request to `main`: the backend tests on Python 3.12, and the frontend tests, lint and build on Node 22. It needs no secrets and downloads no speech or ML models.
+
+CI does **not** run `ml/tests`. They need the extra ML packages and, for the transformer, a separate environment and trained model files that are not in the repository. Run them yourself whenever you change anything under `ml/`.
+
 ## Updating the screenshots
 
 Screenshots in `docs/screenshots/` must come from the running app and show fictional data only.

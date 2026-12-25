@@ -2,6 +2,8 @@
 
 **AI-Assisted Trauma Support and Case Review Platform**
 
+[![CI](https://github.com/divya234-hue/AI-Trauma-Assessment-System/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/divya234-hue/AI-Trauma-Assessment-System/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
@@ -16,7 +18,7 @@ Sahaara helps a human reviewer organize difficult case accounts written or spoke
 
 ![Overview page with case counts, recent cases and recent activity](docs/screenshots/overview.png)
 
-**Contents:** [Why it exists](#why-it-exists) · [Features](#features) · [Screenshots](#screenshots) · [Technology](#technology) · [Architecture](#architecture) · [AI approach](#ai-approach) · [Privacy and security](#privacy-and-security) · [Getting started](#getting-started) · [Testing](#testing) · [Project structure](#project-structure) · [Limitations](#limitations) · [Documentation](#documentation)
+**Contents:** [Why it exists](#why-it-exists) · [Features](#features) · [Screenshots](#screenshots) · [Technology](#technology) · [Architecture](#architecture) · [AI approach](#ai-approach) · [Privacy and security](#privacy-and-security) · [Getting started](#getting-started) · [Testing](#testing) · [Project structure](#project-structure) · [Limitations](#limitations) · [Documentation](#documentation) · [License](#license)
 
 ## Why it exists
 
@@ -280,6 +282,8 @@ npm run lint
 npm run build
 ```
 
+[GitHub Actions](.github/workflows/ci.yml) runs the backend tests and the frontend tests, lint and build on every push and pull request to `main`. It does not run `ml/tests` or download any model.
+
 Backend tests cover accounts, roles, the API, text rules, audio handling, models, encryption, migrations, backups and deletion. They use temporary databases and a test key, never your own. Frontend tests cover the main pages, error messages and confirmation steps.
 
 The `ml/tests` command needs the extra packages listed in [ML baseline](docs/ml-baseline.md#set-up). It skips the transformer tests, which run in their own environment:
@@ -363,6 +367,10 @@ The app never diagnoses, scores risk, decides whether someone is safe, or contac
 | [Hindi translation review](docs/translation-review.md) | Text awaiting a fluent reviewer |
 | [Original requirements](docs/requirements.md) | Initial goals, including parts not built |
 | [Contributing](CONTRIBUTING.md) | Setup checks, project rules and screenshots |
+
+## License
+
+Released under the [MIT License](LICENSE), © 2026 Divya Bharti. The license covers the code. It does not make the prototype fit for real cases; see the disclaimer below.
 
 ## Author and disclaimer
 
