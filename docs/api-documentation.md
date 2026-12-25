@@ -94,6 +94,8 @@ Part of the response:
 
 `text[start:end]` is the matched text. Analyses saved before version 2.0.0 have no `start`, `end`, `status` or `note`.
 
+Version 3.0.0 adds the indicators `physical_violence`, `confinement_control` and `self_harm_wording`. `self_harm_wording` is never part of `score`, so `maximum_possible_score` is 8; when it matches with any status, `summary` begins with "Self-harm wording was found." Analyses saved by earlier versions keep their own indicators and maximum.
+
 `POST /models/predict` takes the same body. For every model it returns either `sentences` or a `reason` why the model cannot run:
 
 ```json

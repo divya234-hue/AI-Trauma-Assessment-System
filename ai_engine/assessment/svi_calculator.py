@@ -5,6 +5,11 @@ from typing import Literal, TypedDict
 from ai_engine.nlp.indicator_detection import INDICATOR_PATTERNS
 
 
+# Self-harm wording asks a person to read the text now. It must never become
+# part of a number, so it is left out of the count.
+NOT_COUNTED = frozenset({"self_harm_wording"})
+
+
 class SVIResult(TypedDict):
     score: int
     maximum_possible_score: int
@@ -40,12 +45,12 @@ def calculate_svi(
             raise ValueError(
                 f"evidence for {indicator!r} must be a list of non-empty strings"
             )
-        if evidence:
+        if evidence and indicator not in NOT_COUNTED:
             counted.append(indicator)
 
     counted.sort()
     score = len(counted)
-    maximum_score = len(INDICATOR_PATTERNS)
+    maximum_score = len(INDICATOR_PATTERNS) - len(NOT_COUNTED)
     return {
         "score": score,
         "maximum_possible_score": maximum_score,
@@ -58,7 +63,8 @@ def calculate_svi(
         "human_review_required": True,
         "explanation": (
             f"Experimental count only: {score} of {maximum_score} indicator "
-            "types matched. No risk category is assigned. This is not a "
+            "types matched. Self-harm wording is never counted. No risk "
+            "category is assigned. This is not a "
             "diagnosis or safety decision; trained human review is required."
         ),
     }

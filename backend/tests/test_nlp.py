@@ -200,5 +200,99 @@ class ExplanationTests(unittest.TestCase):
         self.assertIn("not evidence that the person is well", result["summary"])
 
 
+class NewIndicatorTests(unittest.TestCase):
+    """Engine 3.0.0: violence, confinement, threats and self-harm wording."""
+
+    def assert_found(self, text: str, expected: set[str]) -> None:
+        self.assertEqual(set(detect_indicators(text)), expected, text)
+
+    def statuses(self, text: str) -> list[tuple[str, str]]:
+        return [
+            (item["indicator"], item["status"])
+            for item in find_indicator_matches(text)
+        ]
+
+    def test_reported_missed_sentences_are_found(self) -> None:
+        cases = [
+            ("He beats me every night and I hide in the bathroom.", {"physical_violence"}),
+            ("My husband locks me in the room and took my phone.", {"confinement_control"}),
+            ("He said he will kill me if I tell anyone.", {"threat"}),
+            ("I want to end my life.", {"self_harm_wording"}),
+            (
+                "Mujhe roz maarta hai, main ghar se nahi nikal sakti.",
+                {"physical_violence", "confinement_control"},
+            ),
+            ("वह मुझे रोज़ मारता है।", {"physical_violence"}),
+        ]
+        for text, expected in cases:
+            with self.subTest(text=text):
+                self.assert_found(text, expected)
+
+    def test_reported_false_isolation_is_set_aside_and_visible(self) -> None:
+        for text in (
+            "Nobody was hurt, everyone is fine.",
+            "I was alone in the office finishing work, it was nice.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(detect_indicators(text), {})
+                statuses = self.statuses(text)
+                self.assertTrue(statuses, "the set-aside match must stay visible")
+                self.assertTrue(all(s == "everyday_meaning" for _, s in statuses))
+
+    def test_everyday_uses_are_set_aside_not_dropped(self) -> None:
+        for text in (
+            "We left early to beat the traffic.",
+            "I was killing time before the bus came.",
+            "I locked my phone and went to sleep.",
+            "Usne photo maari aur sabko bheji.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(detect_indicators(text), {})
+                self.assertIn("everyday_meaning", {s for _, s in self.statuses(text)})
+
+    def test_control_wording_with_not_is_evidence(self) -> None:
+        for text in (
+            "He won't let me leave the house.",
+            "Main ghar se nahi nikal sakti.",
+        ):
+            with self.subTest(text=text):
+                self.assert_found(text, {"confinement_control"})
+
+    def test_negated_violence_is_set_aside(self) -> None:
+        for text in ("He never hits me.", "Woh kabhi nahi maarta."):
+            with self.subTest(text=text):
+                self.assertEqual(detect_indicators(text), {})
+                self.assertIn(("physical_violence", "negated"), self.statuses(text))
+
+    def test_threats_against_family_and_in_hindi(self) -> None:
+        for text in (
+            "He said he will take my children away.",
+            "Usne kaha jaan se maar dega.",
+            "वह कहता है कि जान से मार देगा।",
+        ):
+            with self.subTest(text=text):
+                self.assertIn("threat", detect_indicators(text))
+
+    def test_self_harm_wording_is_never_counted(self) -> None:
+        result = analyze_text("I want to end my life.")
+        self.assertIn("self_harm_wording", result["indicators"])
+        self.assertEqual(result["score"], 0)
+        self.assertEqual(result["maximum_possible_score"], 8)
+        self.assertFalse(any("risk" in key for key in result))
+        self.assertTrue(result["summary"].startswith("Self-harm wording was found."))
+
+    def test_negated_self_harm_wording_still_asks_for_a_person(self) -> None:
+        result = analyze_text("I would never hurt myself.")
+        self.assertEqual(result["indicators"], {})
+        self.assertIn(
+            ("self_harm_wording", "negated"),
+            [(item["indicator"], item["status"]) for item in result["evidence"]],
+        )
+        self.assertIn("A person must read this text now", result["summary"])
+
+    def test_engine_version_is_three(self) -> None:
+        self.assertEqual(analyze_text("I am scared.")["engine_version"], "3.0.0")
+
+
 if __name__ == "__main__":
     unittest.main()

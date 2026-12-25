@@ -58,6 +58,22 @@ isn't isnt
 चाहिए चाहिये चाहीए
 नहीं नही नहि नहिं
 धमकी धमकियां धमकीयां
+maarta marta maartha
+maarti marti
+maarte marte
+maara mara maaraa
+maari mari
+thappad thapad thappar thapar
+humein hamein hume hame
+jaane jane
+khatam khatm khtm
+chahti chahati chahtee
+chahta chahata
+jeena jina jeenaa
+khudkushi khudkhushi
+nuksaan nuksan nukshan
+pahunchayega pahuchayega
+daalega dalega
 कृपया कृप्या
 """
 

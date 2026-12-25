@@ -13,7 +13,7 @@ from ai_engine.nlp.text_preprocessing import tokenize_text
 # Bump whenever keywords, rules or scoring change, so that stored results can
 # be traced to the logic that produced them.
 ENGINE_NAME = "sahaara-rules"
-ENGINE_VERSION = "2.0.0"
+ENGINE_VERSION = "3.0.0"
 SHORT_TEXT_TOKENS = 5
 _SENTENCE_BREAK = re.compile(r"(?<=[.!?।॥])\s+|\n+")
 
@@ -57,9 +57,16 @@ _LIMITATIONS = [
     "clinical condition, what happened, or whether anyone is safe.",
     "Context, sarcasm, dialect, spelling and translation can be missed. No "
     "match does not mean there is no distress.",
-    "The phrase list covers six topics only. It has no rules for self-harm or "
-    "for judging how urgent something is.",
+    "The phrase list covers nine topics only and has no rule for judging how "
+    "urgent something is.",
+    "Self-harm wording is matched only so that a person reads the text at once. "
+    "It is not a diagnosis, a score or a risk level, and it is never counted.",
 ]
+SELF_HARM = "self_harm_wording"
+SELF_HARM_NOTICE = (
+    "Self-harm wording was found. A person must read this text now and follow "
+    "the helpline's own procedures; do not wait for the review queue."
+)
 
 
 def split_sentences(text: str) -> list[str]:
@@ -95,6 +102,13 @@ def _collect_evidence(text: str) -> list[EvidenceItem]:
 
 
 def _summarize(evidence: list[EvidenceItem]) -> str:
+    # Shown even when the wording looks negated: the rule can be wrong.
+    if any(item["indicator"] == SELF_HARM for item in evidence):
+        return f"{SELF_HARM_NOTICE} {_summarize_matches(evidence)}"
+    return _summarize_matches(evidence)
+
+
+def _summarize_matches(evidence: list[EvidenceItem]) -> str:
     counted = [item for item in evidence if item["status"] == "evidence"]
     set_aside = len(evidence) - len(counted)
     ending = (

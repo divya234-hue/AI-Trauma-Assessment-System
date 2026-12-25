@@ -322,6 +322,56 @@ describe("AI analysis", () => {
     expect(screen.queryByText("Probably negated")).not.toBeInTheDocument();
   });
 
+  it("asks a person to read self-harm wording now, even when set aside", async () => {
+    const text = "I would never hurt myself.";
+    api.analyzeText.mockResolvedValue({
+      ...ANALYSIS,
+      engine_version: "3.0.0",
+      indicators: {},
+      score: 0,
+      maximum_possible_score: 8,
+      evidence: [
+        {
+          indicator: "self_harm_wording",
+          phrase: "hurt myself",
+          listed_phrase: "hurt myself",
+          sentence: text,
+          start: 14,
+          end: 25,
+          status: "negated",
+          source: "phrase_rule",
+          possibly_negated: true,
+        },
+      ],
+    });
+    const user = await open("/analysis");
+    await user.type(screen.getByLabelText(/Fictional text/), text);
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Analyze" }));
+    const notice = await screen.findByRole("alert");
+    expect(notice).toHaveTextContent("A person must read this text now");
+    expect(notice).toHaveTextContent("not a diagnosis or a risk level");
+    expect(within(notice).getByRole("link", { name: "14416" })).toHaveAttribute(
+      "href",
+      "tel:14416"
+    );
+    expect(within(notice).getByRole("link", { name: "112" })).toBeInTheDocument();
+    expect(
+      within(notice).getByRole("link", { name: "All support resources" })
+    ).toHaveAttribute("href", "/support");
+    expect(screen.getByText("Probably negated")).toBeInTheDocument();
+  });
+
+  it("shows no self-harm notice for other results", async () => {
+    api.analyzeText.mockResolvedValue(ANALYSIS);
+    const user = await open("/analysis");
+    await user.type(screen.getByLabelText(/Fictional text/), TEXT);
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Analyze" }));
+    await screen.findByText("Probably negated");
+    expect(screen.queryByText(/Self-harm wording was found/)).not.toBeInTheDocument();
+  });
+
   it("drops an answer for text that was edited while waiting", async () => {
     let answer;
     api.analyzeText.mockReturnValue(

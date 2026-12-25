@@ -3,6 +3,17 @@
 A match is a place where a listed phrase occurs. It becomes indicator evidence
 only when the words around it neither negate it nor show an everyday meaning.
 Other matches are kept and shown as set aside, so a reviewer can disagree.
+
+Three kinds of rule exist:
+
+- plain phrases, such as "end my life" or "जान से मार";
+- phrases with a slot, such as "<f> kill <p>": "will kill me", "would kill my kids";
+- verbs that count only when a person is on the receiving end. "Hits me" counts,
+  "beat the traffic" is set aside. In Hindi the person comes first:
+  "मुझे मारता", "maa ko maara", but not "ball ko maara".
+
+Self-harm wording is matched only so that a person reads the text at once. The
+lists contain no method words, and the match never becomes a score or a level.
 """
 
 from functools import lru_cache
@@ -11,13 +22,31 @@ from typing import Literal, TypedDict
 from ai_engine.nlp.negation import PhraseLanguage, is_negated
 from ai_engine.nlp.spelling import canonical_token
 from ai_engine.nlp.text_preprocessing import (
+    NEGATIONS,
     TokenSpan,
     tokenize_text,
     tokenize_with_spans,
 )
 
 
+def _forms(stems: str, suffixes: str) -> tuple[str, ...]:
+    """Spell out verb forms: _forms("मार", "ता ती") -> ("मारता", "मारती")."""
+    return tuple(stem + suffix for stem in stems.split() for suffix in suffixes.split())
+
+
+def _phrases(start: str, endings: str) -> tuple[str, ...]:
+    """Complete one phrase in several ways: _phrases("मार", "रहा रही")."""
+    return tuple(f"{start} {ending}" for ending in endings.split())
+
+
+_HI_PAST_AND_HABIT = "ता ती ते ा ी े कर"
+_ROMAN_PAST_AND_HABIT = "ta ti te a i e kar"
+_HI_FUTURE = "ेगा ेगी ेंगे ूंगा ूंगी"
+_ROMAN_FUTURE = "ega egi enge unga ungi oonga"
+
+
 # "hindi" holds Devanagari and romanized phrases: both follow Hindi word order.
+# Slots: <p> a person (me, her, my kids), <f> will or would, <t> my phone, my money.
 INDICATOR_PATTERNS: dict[str, dict[PhraseLanguage, tuple[str, ...]]] = {
     "fear": {
         "english": (
@@ -52,11 +81,33 @@ INDICATOR_PATTERNS: dict[str, dict[PhraseLanguage, tuple[str, ...]]] = {
             "stalking me", "blackmailing me", "blackmailed",
             "going to hurt me", "will hurt me", "said he would hurt",
             "said they would hurt",
+            # Threats to kill or harm the person or their family.
+            "death threat", "death threats", "threatened to kill",
+            "threatens to kill", "threatened to hurt", "threatens to hurt",
+            "threatened to take", "threatens to take",
+            "<f> kill <p>", "<f> hurt <p>", "<f> harm <p>", "<f> hit <p>", "<f> beat <p>",
+            "<f> burn <p>", "<f> kidnap <p>", "<f> take <p> away",
+            "<f> take away <p>", "going to kill <p>", "going to hurt <p>",
+            "going to harm <p>", "gonna kill <p>", "gonna hurt <p>",
         ),
         "hindi": (
             "धमकी", "धमका", "धमकाया", "पीछा", "ब्लैकमेल",
             "मारने की धमकी", "dhamki", "dhamka", "peecha", "peecha karta",
             "blackmail kar", "maarne ki dhamki",
+            "जान से मार", "जान से मारने", "जान से मारेगा", "जान ले लेगा",
+            "जान ले लेंगे", "मार देगा", "मार देगी", "मार देंगे", "मार डालेगा",
+            "मार डालेगी", "मार डालेंगे", "मार दूंगा", "मार डालूंगा",
+            "नुकसान पहुंचाएगा", "नुकसान पहुंचाएगी", "नुकसान पहुंचाएंगे",
+            "नुकसान पहुंचा देगा", "नुकसान पहुंचा देंगे", "बदनाम कर देगा",
+            "बदनाम कर देंगे",
+            "jaan se maar", "jaan se maarne", "jaan se maarega", "jaan le lega",
+            "jaan le lenge", "maar dega", "maar degi", "maar denge",
+            "maar dalega", "maar daalega", "maar dalegi", "maar daalegi",
+            "maar dalenge", "maar daalenge", "maar dunga", "maar doonga",
+            "maar dalunga", "maar daalunga", "nuksaan pahunchayega",
+            "nuksaan pahunchayegi", "nuksaan pahunchayenge",
+            "nuksaan pahuncha dega", "nuksaan pahuncha denge",
+            "badnaam kar dega", "badnaam kar denge",
         ),
     },
     "isolation": {
@@ -100,6 +151,105 @@ INDICATOR_PATTERNS: dict[str, dict[PhraseLanguage, tuple[str, ...]]] = {
             "help karo",
         ),
     },
+    "physical_violence": {
+        # Words that need no person: they rarely mean anything else.
+        "english": ("beaten up", "assaulted", "raped", "molested"),
+        "hindi": (
+            "थप्पड", "मारपीट", "पिटाई", "घूंसा", "हाथ उठाता", "हाथ उठाया",
+            "हाथ उठाती", "thappad", "maarpeet", "pitai", "ghoonsa",
+            "haath uthata", "haath uthaya", "haath uthati",
+        ),
+    },
+    "confinement_control": {
+        "english": (
+            "locked in", "locked up", "keeps me locked", "keep me locked",
+            "keeps me inside", "keep me inside", "keeps me at home",
+            "won't let me", "wouldn't let me", "doesn't let me", "does not let me",
+            "didn't let me", "did not let me", "never lets me", "will not let me",
+            "doesn't allow me", "does not allow me", "won't allow me",
+            "will not allow me", "not allowed to go", "not allowed to leave",
+            "not allowed to meet", "not allowed to talk", "not allowed to work",
+            "not allowed to call", "not allowed out", "not allowed outside",
+            "can't leave the house", "cannot leave the house", "can't leave home",
+            "can't go out", "cannot go out",
+            "took <t>", "takes <t>", "taken <t>", "took away <t>",
+            "takes away <t>", "snatched <t>", "keeps <t>", "hides <t>", "hid <t>",
+            "checks <t>", "reads <t>", "tracks <t>", "controls <t>",
+        ),
+        "hindi": (
+            *_phrases("बाहर नहीं जाने", "देता देती देते"),
+            *_phrases("जाने नहीं", "देता देती देते"),
+            *_phrases("निकलने नहीं", "देता देती देते"),
+            *_phrases("मिलने नहीं", "देता देती देते"),
+            "घर से नहीं निकल सकती", "घर से नहीं निकल सकता",
+            "बाहर नहीं जा सकती", "बाहर नहीं जा सकता", "कमरे में बंद",
+            "घर में बंद", "फोन छीन", "फोन ले लिया", "मोबाइल छीन",
+            "पासपोर्ट ले लिया", "पैसे छीन",
+            *_phrases("jaane nahi", "deta deti dete"),
+            *_phrases("nikalne nahi", "deta deti dete"),
+            *_phrases("milne nahi", "deta deti dete"),
+            "ghar se nahi nikal sakti", "ghar se nahi nikal sakta",
+            "ghar se bahar nahi nikal sakti", "bahar nahi ja sakti",
+            "bahar nahi ja sakta", "kamre mein band", "ghar mein band",
+            "phone chheen", "phone le liya", "mobile chheen", "mobile le liya",
+            "phone rakh liya", "paise chheen",
+        ),
+    },
+    "self_harm_wording": {
+        "english": (
+            "kill myself", "killing myself", "end my life", "ending my life",
+            "end my own life", "take my own life", "taking my own life",
+            "end it all", "want to die", "wanna die", "wish i was dead",
+            "wish i were dead", "better off dead", "rather be dead",
+            "don't want to live", "do not want to live", "don't want to be alive",
+            "no reason to live", "not worth living", "hurt myself",
+            "hurting myself", "harm myself", "harming myself", "self harm",
+            "suicide", "suicidal",
+        ),
+        "hindi": (
+            "जीना नहीं चाहती", "जीना नहीं चाहता", "जीना नहीं है",
+            "मर जाना चाहती", "मर जाना चाहता", "मरना चाहती", "मरना चाहता",
+            "खुद को खत्म", "अपनी जान दे", "आत्महत्या", "खुदकुशी",
+            "खुद को नुकसान", "खुद को मार",
+            "jeena nahi chahti", "jeena nahi chahta", "jeena nahi hai",
+            "mar jana chahti", "mar jana chahta", "marna chahti",
+            "marna chahta", "khud ko khatam", "apni jaan de", "aatmahatya",
+            "khudkushi", "khud ko nuksaan", "khud ko hurt", "khud ko maar",
+        ),
+    },
+}
+
+# Verbs that count only for a person: after the verb in English ("hits me"),
+# before it in Hindi ("मुझे मारता", "maa ko maara").
+Condition = Literal["person_after", "person_before"]
+CONDITIONAL_PATTERNS: dict[str, list[tuple[PhraseLanguage, Condition, tuple[str, ...]]]] = {
+    "physical_violence": [
+        ("english", "person_after", (
+            "hit", "hits", "hitting", "beat", "beats", "beating", "slap", "slaps",
+            "slapped", "slapping", "punch", "punches", "punched", "punching",
+            "kick", "kicks", "kicked", "kicking", "push", "pushes", "pushed",
+            "pushing", "shove", "shoved", "choke", "chokes", "choked", "choking",
+            "strangle", "strangled", "hurt", "hurts", "hurting", "attack",
+            "attacks", "attacked", "burned", "burnt", "dragged",
+        )),
+        ("hindi", "person_before", (
+            *_forms("मार पीट", _HI_PAST_AND_HABIT),
+            *_phrases("मार", "रहा रही रहे"), *_phrases("पीट", "रहा रही रहे"),
+            "लात", "धक्का",
+            *_forms("maar peet", _ROMAN_PAST_AND_HABIT),
+            *_phrases("maar", "raha rahi rahe"), *_phrases("peet", "raha rahi rahe"),
+            "laat", "dhakka",
+        )),
+    ],
+    "threat": [
+        ("english", "person_after", ("kill", "kills", "killing", "murder")),
+        ("hindi", "person_before", (
+            *_forms("मार पीट", _HI_FUTURE), *_forms("maar peet", _ROMAN_FUTURE),
+        )),
+    ],
+    "confinement_control": [
+        ("english", "person_after", ("lock", "locks", "locked", "locking")),
+    ],
 }
 
 # May stand between the words of a listed phrase: "darr bahut lagta hai".
@@ -107,7 +257,8 @@ _FILLERS = frozenset(
     canonical_token(word)
     for word in (
         "very so really too quite extremely just bahut bohot itna itni kaafi thoda "
-        "bhi hi toh to sach बहुत इतना इतनी काफी थोड़ा भी ही तो"
+        "bhi hi toh to sach roz har din kabhi बहुत इतना इतनी काफी थोड़ा भी ही तो "
+        "रोज़ हर दिन कभी"
     ).split()
 )
 _PEOPLE_AFTER = frozenset({"me", "us", "her", "him", "them", "my"})
@@ -118,6 +269,55 @@ _PEOPLE_BEFORE = frozenset(
 _SCHOOL_AND_HOBBY = frozenset(
     "homework assignment recipe cooking maths math project exam essay".split()
 )
+
+# Slot words. A possessive counts only with a family word or a belonging.
+_OBJECT_PRONOUNS = frozenset("me us him her them".split())
+_POSSESSIVES = frozenset("my our his her their".split())
+_FAMILY = frozenset(
+    "mother mom mum mummy father dad son sons daughter daughters kid kids child "
+    "children baby family sister brother wife husband parents grandmother "
+    "grandfather friend friends boyfriend girlfriend".split()
+)
+_BELONGINGS = frozenset(
+    "phone mobile passport documents papers money salary wages earnings keys "
+    "card cards id sim messages chats location".split()
+)
+_FUTURE = frozenset("will would shall gonna he'll she'll they'll i'll".split())
+_DATIVE = frozenset(
+    canonical_token(word)
+    for word in (
+        "mujhe mujhko humein use usko unhe unko tujhe tumhe "
+        "मुझे मुझको हमें उसे उसको उन्हें उनको तुझे तुम्हें"
+    ).split()
+)
+_PERSON_NOUNS = frozenset(
+    canonical_token(word)
+    for word in (
+        "maa mummy papa beti beta bete bachche bachchon bachon bacho bachchi behen "
+        "bhai biwi patni bahu ladki माँ मां मम्मी पापा बेटी बेटा बेटे बच्चे बच्चों "
+        "बच्ची बहन भाई पत्नी बहू लड़की"
+    ).split()
+)
+_GAMES = frozenset(
+    "chess cards game games race match ludo carrom tennis football cricket "
+    "record score".split()
+)
+_SUPPORT_WORDS = frozenset(
+    "me my us cares care helps help listens listen understands believes loves "
+    "visits calls talks talk to for with knows".split()
+)
+_HAVE_WORDS = frozenset("have has had got there there's i've".split())
+_PLEASANT = frozenset(
+    canonical_token(word)
+    for word in (
+        "nice enjoy enjoyed enjoying love loved like liked peaceful relaxing relaxed "
+        "prefer pasand accha achha acha maza sukoon shanti अच्छा पसंद मज़ा सुकून शांति"
+    ).split()
+)
+_ALONE_WORDS = frozenset(
+    canonical_token(word) for word in "alone akela akeli अकेला अकेली".split()
+)
+_NEGATIONS = frozenset(canonical_token(word) for word in NEGATIONS)
 
 MatchStatus = Literal["evidence", "negated", "everyday_meaning"]
 
@@ -138,52 +338,139 @@ class _Pattern(TypedDict):
     phrase: str
     words: list[str]
     language: PhraseLanguage
+    condition: Condition | None
+
+
+def _pattern_words(phrase: str) -> list[str]:
+    words: list[str] = []
+    for part in phrase.split():
+        if part.startswith("<"):
+            words.append(part)
+        else:
+            words += [canonical_token(token) for token in tokenize_text(part)]
+    return words
 
 
 @lru_cache(maxsize=1)
 def _compiled_patterns() -> dict[str, list[_Pattern]]:
-    return {
+    compiled: dict[str, list[_Pattern]] = {
         indicator: [
             {
                 "phrase": phrase,
-                "words": [canonical_token(token) for token in tokenize_text(phrase)],
+                "words": _pattern_words(phrase),
                 "language": language,
+                "condition": None,
             }
             for language, phrases in languages.items()
             for phrase in phrases
         ]
         for indicator, languages in INDICATOR_PATTERNS.items()
     }
+    for indicator, rules in CONDITIONAL_PATTERNS.items():
+        compiled[indicator] += [
+            {
+                "phrase": phrase,
+                "words": _pattern_words(phrase),
+                "language": language,
+                "condition": condition,
+            }
+            for language, condition, phrases in rules
+            for phrase in phrases
+        ]
+    return compiled
+
+
+def _fits(expected: str, words: list[str], position: int) -> int:
+    """How many words at `position` fill `expected`; 0 if they do not."""
+    if position >= len(words):
+        return 0
+    word = words[position]
+    following = words[position + 1] if position + 1 < len(words) else ""
+    if expected == "<f>":
+        return int(word in _FUTURE)
+    if expected == "<p>":
+        if word in _POSSESSIVES and following in _FAMILY:
+            return 2
+        return int(word in _OBJECT_PRONOUNS)
+    if expected == "<t>":
+        return 2 if word in _POSSESSIVES and following in _BELONGINGS else 0
+    return int(word == expected)
 
 
 def _match_end(words: list[str], spans: list[TokenSpan], start: int, pattern) -> int:
     """Return the index after a match that begins at `start`, or 0 for none."""
-    if words[start] != pattern[0]:
-        return 0
-    position = start + 1
-    for expected in pattern[1:]:
-        while (
-            position < len(words)
-            and words[position] != expected
-            and words[position] in _FILLERS
-        ):
-            position += 1
-        if (
-            position >= len(words)
-            or words[position] != expected
-            or spans[position].clause != spans[start].clause
+    position = start
+    for index, expected in enumerate(pattern):
+        if index:
+            while (
+                position < len(words)
+                and not _fits(expected, words, position)
+                and words[position] in _FILLERS
+            ):
+                position += 1
+        size = _fits(expected, words, position)
+        if not size or any(
+            spans[place].clause != spans[start].clause
+            for place in range(position, position + size)
         ):
             return 0
-        position += 1
+        position += size
     return position
 
 
-def _everyday_meaning(words: list[str], start: int, end: int) -> str:
+def _person_condition(
+    words: list[str], spans: list[TokenSpan], start: int, end: int, condition: Condition
+) -> str:
+    """Explain why a verb does not happen to a person, or return ""."""
+    if condition == "person_after":
+        if end < len(words) and spans[end].clause == spans[start].clause and _fits(
+            "<p>", words, end
+        ):
+            return ""
+        return 'No person is named as the one it happens to, as in "beat the traffic".'
+    for place in range(max(0, start - 4), start):
+        if spans[place].clause != spans[start].clause:
+            continue
+        if words[place] in _DATIVE or (
+            words[place] in {"ko", "को"} and place and words[place - 1] in _PERSON_NOUNS
+        ):
+            return ""
+    return 'No person is named as the one it happens to, as in "ball ko maara".'
+
+
+def _threat_wording(words: list[str], spans: list[TokenSpan], start: int) -> bool:
+    """True for "will hit me" or "wants to hit me": counted as a threat or intent."""
+    return any(
+        spans[place].clause == spans[start].clause
+        and (words[place] in _FUTURE or words[place] == "to")
+        for place in range(max(0, start - 2), start)
+    )
+
+
+def _sentence_words(words: list[str], spans: list[TokenSpan], text: str, index: int) -> list[str]:
+    """The words of the sentence that holds word `index`."""
+    breaks = ".!?।\n"
+
+    def sentence_of(place: int) -> int:
+        return sum(character in breaks for character in text[: spans[place].start])
+
+    own = sentence_of(index)
+    return [word for place, word in enumerate(words) if sentence_of(place) == own]
+
+
+def _everyday_meaning(
+    words: list[str], spans: list[TokenSpan], text: str, start: int, end: int
+) -> str:
     """Explain why a match is probably an ordinary use, or return ""."""
     phrase = " ".join(words[start:end])
     before = words[max(0, start - 3) : start]
     after = words[end : end + 3]
     following = after[0] if after else ""
+    rest_of_clause = [
+        word
+        for word, span in zip(words[end:], spans[end:])
+        if span.clause == spans[start].clause
+    ]
 
     if phrase == "following" and not (
         _PEOPLE_AFTER.intersection(after[:1]) or _PEOPLE_BEFORE.intersection(before)
@@ -193,6 +480,22 @@ def _everyday_meaning(words: list[str], start: int, end: int) -> str:
         return '"Upset stomach" describes an illness.'
     if phrase == "alone" and (before[-1:] == ["let"] or following == "time"):
         return '"Let alone" and "alone time" are everyday expressions.'
+    if phrase in _ALONE_WORDS:
+        sentence = _sentence_words(words, spans, text, start)
+        pleasant = [
+            place for place, word in enumerate(sentence)
+            if word in _PLEASANT
+            and not _NEGATIONS.intersection(sentence[max(0, place - 2) : place])
+        ]
+        if pleasant:
+            return "The sentence describes being alone as pleasant."
+    if phrase in {"nobody", "no one"} and not (
+        _HAVE_WORDS.intersection(before[-2:]) or _SUPPORT_WORDS.intersection(rest_of_clause)
+    ):
+        return (
+            'Here "nobody" describes an event, as in "nobody was hurt", not a '
+            "lack of support."
+        )
     if phrase == "afraid" and following in {"so", "not"}:
         return '"I\'m afraid so" is a polite expression.'
     if phrase == "darr" and {"byaj", "interest", "vikas"}.intersection(before):
@@ -206,6 +509,14 @@ def _everyday_meaning(words: list[str], start: int, end: int) -> str:
     ):
         if _SCHOOL_AND_HOBBY.intersection(words[end : end + 6]):
             return "The sentence asks for help with an everyday task."
+    if words[start : start + 2] in (["won't", "let"], ["wouldn't", "let"]) and following == "down":
+        return '"Won\'t let me down" means "will not disappoint me".'
+    if words[start] in {"beat", "beats", "beating"} and _GAMES.intersection(words[end : end + 4]):
+        return "The sentence is about winning a game."
+    if words[start] == "killing" and before[-1:] and before[-1] in {
+        "is", "are", "was", "were", "it's", "that's", "this",
+    }:
+        return '"It is killing me" is often a figure of speech.'
     return ""
 
 
@@ -227,8 +538,19 @@ def find_indicator_matches(text: str) -> list[IndicatorMatch]:
                 start += 1
                 continue
             end, _, pattern = max(found, key=lambda item: item[:2])
+            if (
+                indicator == "physical_violence"
+                and pattern["condition"] == "person_after"
+                and _threat_wording(words, spans, start)
+                and not _person_condition(words, spans, start, end, "person_after")
+            ):
+                # "He will hit me" is a threat; the threat rules mark it.
+                start = end
+                continue
             status: MatchStatus = "evidence"
-            note = _everyday_meaning(words, start, end)
+            note = _everyday_meaning(words, spans, text, start, end)
+            if pattern["condition"] and not note:
+                note = _person_condition(words, spans, start, end, pattern["condition"])
             if is_negated(spans, start, end, pattern["language"]):
                 status = "negated"
                 note = "A nearby negation probably reverses the meaning."

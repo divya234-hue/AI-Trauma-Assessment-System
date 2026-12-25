@@ -21,7 +21,7 @@ The prototype may organize information and list support options for a human prof
 - The system must not assign a severity, risk, or priority level to a person.
 - Any future score would need evaluation by qualified mental-health professionals before real-world use.
 
-**In the app:** the only number is a count of how many of the six indicator types matched. The original plan called this an experimental Stress Vulnerability Index (SVI), and the code still uses that name. The Low, Moderate, High, and Critical labels in that plan were deliberately not built.
+**In the app:** the only number is a count of how many of eight indicator types matched. Self-harm wording is a ninth type that is never counted. The original plan called this an experimental Stress Vulnerability Index (SVI), and the code still uses that name. The Low, Moderate, High, and Critical labels in that plan were deliberately not built.
 
 ## Human review and urgent help
 
@@ -30,7 +30,7 @@ The prototype may organize information and list support options for a human prof
 - Support options such as counselling, legal aid, medical assistance, police, witness protection, or emergency support are for a professional to choose.
 - Urgent help must never wait for an AI result. Professionals must follow applicable helpline procedures and use their judgment.
 
-**In the app:** operators submit cases and reviewers judge them, and a review cannot be completed without a written human conclusion. Reviewers can disagree with any indicator, and the original result stays visible beside their decision. The analysis does not suggest support options; the reviewer selects them.
+**In the app:** when self-harm wording matches, even if a rule set it aside as negated, the result says first that a person must read the text now and links 112, Tele MANAS and the Support Resources page. It describes the words only: no score, risk level or method details are shown. Operators submit cases and reviewers judge them, and a review cannot be completed without a written human conclusion. Reviewers can disagree with any indicator, and the original result stays visible beside their decision. The analysis does not suggest support options; the reviewer selects them.
 
 ## Data restrictions
 

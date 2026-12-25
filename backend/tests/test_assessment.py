@@ -15,7 +15,8 @@ class SVICalculatorTests(unittest.TestCase):
 
         self.assertEqual(result["score"], 2)
         self.assertEqual(result["indicators_counted"], ["fear", "urgent_request"])
-        self.assertEqual(result["maximum_possible_score"], 6)
+        # Nine indicators; self-harm wording is never counted.
+        self.assertEqual(result["maximum_possible_score"], 8)
         self.assertIsNone(result["risk_category"])
         self.assertTrue(result["human_review_required"])
         self.assertFalse(result["clinically_validated"])

@@ -113,7 +113,7 @@ The AI engine knows nothing about HTTP or the database, so it can be tested and 
 
 | Task | Method | Trained for this project? |
 |---|---|---|
-| Indicators: fear, distress, threat, isolation, helplessness, urgent request | Phrase matching with listed spelling variants, negation and context rules | No |
+| Indicators: fear, distress, threat, isolation, helplessness, urgent request, physical violence, confinement and control, self-harm wording | Phrase matching with listed spelling variants, negation and context rules | No |
 | Language identification | Script and common-word rules | No |
 | Emotion-related words | Word lists that skip nearby negations | No |
 | Speech to text | Whisper `large-v3-turbo`, used unchanged | No |
@@ -135,7 +135,15 @@ The rules are transparent by design, so explanations are exact and not added aft
 
 **Transcription:** with the language selected, 3.4–7.3% of words were wrong across 120 computer-generated Hindi and Hinglish recordings. Real speech would be worse and has not been measured.
 
-**Text rules:** accuracy on unseen text has not been measured. They pass all 12 bundled examples and 42 of 42 spelling, negation and context cases, but both sets were written together with the rules.
+**Text rules:** they pass all 12 bundled examples and 42 of 42 spelling, negation and context cases, but both sets were written together with the rules. A separate set of 96 sentences (32 each in English, Hindi and Hinglish, half with no indicator) was frozen before the version 3.0.0 rules were written:
+
+| Holdout, 96 sentences | Version 2.0.0 | Version 3.0.0 |
+|---|---|---|
+| Precision | 0.62 | 0.91 |
+| Recall | 0.25 | 0.94 |
+| Sentences exactly right | 49 | 88 |
+
+Weak spots on that set: *urgent request* (precision 0.50) and *helplessness* (0.50) still fire on everyday requests such as help with homework, and English is the weakest language (precision 0.83). **These numbers are optimistic.** The sentences are synthetic and were written by the same AI assistant that wrote the rules, so they share its style; no person has checked the labels. On the experimental-model training and validation sentences, the share of distress sentences with any indicator rose from 21% to 30% (164 of 555), so most distress wording is still not matched; 3% of non-distress sentences match (17 of 555). Details are in [AI methodology](docs/ai-methodology.md#holdout-set).
 
 **Experimental models,** on 120 new synthetic sentences used once:
 
@@ -315,6 +323,7 @@ Your own database and backups go in `data/processed/`, and downloaded speech mod
 
 - **Accounts suit one computer.** There is no HTTPS, two-factor sign-in or e-mail reset, and an administrator can review a case they entered themselves.
 - **The rules are phrase matching.** They miss context, sarcasm, dialect and unlisted spelling. No match never means that someone is well.
+- **Self-harm wording only calls a person.** When it matches, even if it looks negated, the result asks a person to read the text now and links the support contacts. It is never counted or scored, and it is not a risk assessment.
 - **The trained models know only synthetic sentences** with one style of writing, and can be confidently wrong.
 - **Transcription makes mistakes,** and has been measured only with computer-generated voices.
 - **The Hindi text has not been checked by a fluent speaker.** Reviewer pages are in English only.

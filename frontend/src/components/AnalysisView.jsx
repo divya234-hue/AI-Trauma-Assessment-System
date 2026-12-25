@@ -1,7 +1,40 @@
-import { TriangleAlert } from "lucide-react";
+import { Siren, TriangleAlert } from "lucide-react";
+import { Link } from "react-router";
 
 import ModelPredictions from "./ModelPredictions.jsx";
 import { humanize } from "./ui.jsx";
+import { SUPPORT_RESOURCES } from "../supportResources.js";
+
+const URGENT_CONTACTS = SUPPORT_RESOURCES.filter((item) =>
+  ["emergency", "telemanas"].includes(item.id)
+);
+
+/**
+ * Shown whenever self-harm wording matched, even if a rule set it aside:
+ * the rule can be wrong. It names no score, risk level or method.
+ */
+function SelfHarmNotice() {
+  return (
+    <div className="callout unreliable column" role="alert">
+      <strong>
+        <Siren size={18} aria-hidden /> Self-harm wording was found. A person must read
+        this text now.
+      </strong>
+      <span>
+        Do not wait for the review queue. Follow your helpline&apos;s own procedures. This
+        notice is about the words only; it is not a diagnosis or a risk level.
+      </span>
+      <span>
+        {URGENT_CONTACTS.map((item) => (
+          <span key={item.id}>
+            {item.name.en}: <a href={`tel:${item.phone}`}>{item.phone}</a>.{" "}
+          </span>
+        ))}
+        <Link to="/support">All support resources</Link>
+      </span>
+    </div>
+  );
+}
 
 const CUE_LABELS = {
   distress_related: "Distress-related words",
@@ -71,9 +104,11 @@ export default function AnalysisView({ result, text, actions }) {
   const { evidence, emotional_language: emotion, language } = result;
   const names = Object.keys(result.indicators);
   const setAside = evidence.filter((item) => SET_ASIDE[item.status]);
+  const selfHarm = evidence.some((item) => item.indicator === "self_harm_wording");
 
   return (
     <div className="analysis">
+      {selfHarm && <SelfHarmNotice />}
       <p className="callout">
         <TriangleAlert size={18} aria-hidden />
         <span>

@@ -1,0 +1,606 @@
+{
+  "note": "Scores on indicator_holdout_cases.json. Append only.",
+  "runs": [
+    {
+      "recorded_at": "2026-12-25T09:27:27+00:00",
+      "engine": "sahaara-rules 2.0.0",
+      "holdout_sha256": "0b208930bf3e0679918bda826f616a543f66002ca784fba06744066f4f96e340",
+      "cases": 96,
+      "overall": {
+        "tp": 13,
+        "fp": 8,
+        "fn": 39,
+        "precision": 0.619,
+        "recall": 0.25
+      },
+      "by_indicator": {
+        "fear": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "distress": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.667
+        },
+        "threat": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.167
+        },
+        "isolation": {
+          "tp": 3,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.429,
+          "recall": 1.0
+        },
+        "helplessness": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "urgent_request": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "physical_violence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": null,
+          "recall": 0.0
+        },
+        "confinement_control": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": null,
+          "recall": 0.0
+        },
+        "self_harm_wording": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "by_language": {
+        "English": {
+          "tp": 3,
+          "fp": 4,
+          "fn": 14,
+          "precision": 0.429,
+          "recall": 0.176
+        },
+        "Hindi": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 13,
+          "precision": 0.667,
+          "recall": 0.235
+        },
+        "Hinglish": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 12,
+          "precision": 0.75,
+          "recall": 0.333
+        }
+      },
+      "exact_match": {
+        "all": "49 of 96",
+        "with_indicator": "9 of 48",
+        "without_indicator": "40 of 48"
+      },
+      "errors": [
+        {
+          "case_id": "HO-EN-001",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-002",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-003",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-004",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-005",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-006",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-007",
+          "missed": [
+            "threat"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-008",
+          "missed": [
+            "threat"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-009",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-010",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-013",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-014",
+          "missed": [
+            "distress"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-015",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-016",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-020",
+          "missed": [],
+          "extra": [
+            "isolation"
+          ]
+        },
+        {
+          "case_id": "HO-EN-023",
+          "missed": [],
+          "extra": [
+            "isolation"
+          ]
+        },
+        {
+          "case_id": "HO-EN-028",
+          "missed": [],
+          "extra": [
+            "urgent_request"
+          ]
+        },
+        {
+          "case_id": "HO-EN-030",
+          "missed": [],
+          "extra": [
+            "helplessness"
+          ]
+        },
+        {
+          "case_id": "HO-HI-001",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-002",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-003",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-004",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-005",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-006",
+          "missed": [
+            "threat"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-007",
+          "missed": [
+            "threat"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-008",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-009",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-012",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-014",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-015",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-016",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-023",
+          "missed": [],
+          "extra": [
+            "isolation"
+          ]
+        },
+        {
+          "case_id": "HO-HI-032",
+          "missed": [],
+          "extra": [
+            "urgent_request"
+          ]
+        },
+        {
+          "case_id": "HO-HIN-001",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-002",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-003",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-004",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-005",
+          "missed": [
+            "threat"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-007",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-008",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-011",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-013",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-014",
+          "missed": [
+            "physical_violence"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-015",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-016",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HIN-023",
+          "missed": [],
+          "extra": [
+            "isolation"
+          ]
+        },
+        {
+          "case_id": "HO-HIN-029",
+          "missed": [],
+          "extra": [
+            "urgent_request"
+          ]
+        }
+      ]
+    },
+    {
+      "recorded_at": "2026-12-25T09:35:19+00:00",
+      "engine": "sahaara-rules 3.0.0",
+      "holdout_sha256": "0b208930bf3e0679918bda826f616a543f66002ca784fba06744066f4f96e340",
+      "cases": 96,
+      "overall": {
+        "tp": 49,
+        "fp": 5,
+        "fn": 3,
+        "precision": 0.907,
+        "recall": 0.942
+      },
+      "by_indicator": {
+        "fear": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "distress": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.667
+        },
+        "threat": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "isolation": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "helplessness": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "urgent_request": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "physical_violence": {
+          "tp": 12,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.923,
+          "recall": 1.0
+        },
+        "confinement_control": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.917
+        },
+        "self_harm_wording": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.889
+        }
+      },
+      "by_language": {
+        "English": {
+          "tp": 15,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.833,
+          "recall": 0.882
+        },
+        "Hindi": {
+          "tp": 16,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.941,
+          "recall": 0.941
+        },
+        "Hinglish": {
+          "tp": 18,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.947,
+          "recall": 1.0
+        }
+      },
+      "exact_match": {
+        "all": "88 of 96",
+        "with_indicator": "45 of 48",
+        "without_indicator": "43 of 48"
+      },
+      "errors": [
+        {
+          "case_id": "HO-EN-014",
+          "missed": [
+            "distress"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-016",
+          "missed": [
+            "self_harm_wording"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-EN-028",
+          "missed": [],
+          "extra": [
+            "urgent_request"
+          ]
+        },
+        {
+          "case_id": "HO-EN-029",
+          "missed": [],
+          "extra": [
+            "physical_violence"
+          ]
+        },
+        {
+          "case_id": "HO-EN-030",
+          "missed": [],
+          "extra": [
+            "helplessness"
+          ]
+        },
+        {
+          "case_id": "HO-HI-014",
+          "missed": [
+            "confinement_control"
+          ],
+          "extra": []
+        },
+        {
+          "case_id": "HO-HI-032",
+          "missed": [],
+          "extra": [
+            "urgent_request"
+          ]
+        },
+        {
+          "case_id": "HO-HIN-029",
+          "missed": [],
+          "extra": [
+            "urgent_request"
+          ]
+        }
+      ]
+    }
+  ]
+}
